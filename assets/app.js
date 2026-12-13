@@ -334,15 +334,18 @@ async function load(name) {
   return response.json();
 }
 
-const extra = { week: 'daily-games.json', games: 'games-collection.json' }[page];
+/* «Құрал» беті дайын HTML: оған дерек жүктелмейді */
+if (page !== 'kural') {
+  const extra = { week: 'daily-games.json', games: 'games-collection.json' }[page];
 
-Promise.all([load('weeks.json'), load('kmzh.json'), extra ? load(extra) : null])
-  .then(([weeks, kmzh, more]) => {
-    ({ week: renderWeek, kmzh: renderKmzh, plan: renderPlan, games: renderGames })[page](weeks, kmzh, more);
-    const print = document.getElementById('print');
-    if (print) print.addEventListener('click', () => window.print());
-  })
-  .catch((error) => {
-    console.error(error);
-    view.innerHTML = '<section class="card note"><h2>Деректер жүктелмеді</h2><p>Сайтты файл ретінде емес, веб-сервер арқылы ашыңыз.</p></section>';
-  });
+  Promise.all([load('weeks.json'), load('kmzh.json'), extra ? load(extra) : null])
+    .then(([weeks, kmzh, more]) => {
+      ({ week: renderWeek, kmzh: renderKmzh, plan: renderPlan, games: renderGames })[page](weeks, kmzh, more);
+      const print = document.getElementById('print');
+      if (print) print.addEventListener('click', () => window.print());
+    })
+    .catch((error) => {
+      console.error(error);
+      view.innerHTML = '<section class="card note"><h2>Деректер жүктелмеді</h2><p>Сайтты файл ретінде емес, веб-сервер арқылы ашыңыз.</p></section>';
+    });
+}

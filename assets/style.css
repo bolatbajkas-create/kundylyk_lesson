@@ -92,6 +92,8 @@ main {
   cursor: pointer;
 }
 .btn.primary { background: var(--ink); color: #FFFFFF; }
+.btn.big { min-height: 56px; padding: 0 28px; font-size: 18px; }
+.file-info { margin-top: 12px; }
 
 .link {
   display: inline-flex;
@@ -278,6 +280,12 @@ table.mini { min-width: 0; border-top: 1px solid var(--line); }
   .facts.has-safety .fact:not(.wide) { grid-column: auto; }
 }
 
+@media (min-width: 640px) and (max-width: 900px) {
+  .top-in { padding: 10px 20px; gap: 8px 12px; }
+  .nav { gap: 2px; }
+  .nav a { padding: 0 9px; }
+}
+
 @media (max-width: 639.98px) {
   body { padding-bottom: 68px; }
   .top-in { padding: 14px 20px; justify-content: space-between; }
@@ -290,7 +298,7 @@ table.mini { min-width: 0; border-top: 1px solid var(--line); }
     bottom: 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     background: var(--surface);
     border-top: 1px solid var(--line);
