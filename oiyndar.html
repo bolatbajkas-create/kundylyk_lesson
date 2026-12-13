@@ -25,19 +25,6 @@
 </header>
 <main id="view"><p class="lead">Жүктелуде…</p></main>
 <noscript><p>Сайт JavaScript арқылы жұмыс істейді.</p></noscript>
-<template id="collection">
-  <div class="card no-print">
-    <p class="strong">Мектептің «Ойындар» жинағы (~290 әдіс-ойын) — барлық ойынның толық сипаттамасы.</p>  </div>
-</template>
-<script>
-  /* app.js бетті кейін салады: тақырып шыққанда блокты оның астына қоямыз. */
-  new MutationObserver((changes, observer) => {
-    const head = document.querySelector('#view > .head-text');
-    if (!head) return;
-    head.after(document.getElementById('collection').content.cloneNode(true));
-    observer.disconnect();
-  }).observe(document.getElementById('view'), { childList: true });
-</script>
 <script src="assets/app.js"></script>
 </body>
 </html>

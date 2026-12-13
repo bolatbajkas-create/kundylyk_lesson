@@ -55,10 +55,11 @@ function dayCard(day, week) {
   if (day.weekly) {
     const game = week.games.weekly;
     body += `<div class="stack"><span class="small">Қызықты қоңырау, 15 мин</span>
-      ${gameLink(game, game.kind === 'Шарды жарайық' ? 'Шарды жарайық: ' + game.title : game.title)}${external(game)}</div>`;
+      ${gameLink(game, game.title)}${external(game)}</div>`;
   }
   if (day.classGame) {
-    body += `<p class="small">Сынып ойыны: «${esc(day.classGame)}»</p>`;
+    body += `<div class="stack"><span class="small">Сынып ойыны, 15 мин</span>
+      <a class="link" href="#card-${esc(day.name)}" data-card="card-${esc(day.name)}">${esc(day.classGame)}</a></div>`;
   }
   if (day.quiz) {
     const game = week.games.friday;
@@ -70,7 +71,42 @@ function dayCard(day, week) {
   </div>`;
 }
 
-function renderWeek(weeks, kmzh) {
+/* ---------- күнделікті ойын карточкалары ---------- */
+
+/* docx-та бөлімдер бір абзацта тұр: мәтін өзгермейді, тек көрсетуде жаңа жолдан басталады. */
+const splitSections = (s) => s.replace(/ (?=(?:Не керек|Барысы|Қауіпсіздік \/ бағалау|Қорытынды \/ бағалау):)/g, '\n');
+
+function dailySection(daily, week) {
+  const cards = daily.cards.filter((c) => c.n === week.n);
+  const month = daily.months.find((m) => m.name === week.month);
+  if (!cards.length || !month) return '';
+  return `<section class="stack daily" style="gap:10px">
+    <h2>Күнделікті ойындар, 15 мин</h2>
+    ${cards.map((c) => `<details class="fold" id="card-${esc(c.day)}">
+      <summary><span class="small">${esc(c.day)}</span><span class="strong">${esc(c.title)}</span><span class="small">${esc(c.place)}</span></summary>
+      <p class="pre">${esc(splitSections(c.text))}</p>
+    </details>`).join('')}
+    <details class="fold">
+      <summary><span class="strong">Ойын күнінің жоспары (15 мин) және жалпы ережелер</span></summary>
+      <table class="mini">
+        <thead><tr>${month.planHead.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${month.plan.map((row) => `<tr>${row.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+      <h3>Жалпы ережелер</h3>
+      ${daily.commonRules.concat(month.rules).map((r) => `<p class="pre">${esc(r)}</p>`).join('')}
+      ${month.note ? `<p class="small">${esc(month.note)}</p>` : ''}
+    </details>
+  </section>`;
+}
+
+/* Күн ұяшығындағы ойын атын басқанда сәйкес карточка ашылады. */
+view.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-card]');
+  const card = link && document.getElementById(link.dataset.card);
+  if (card) card.open = true;
+});
+
+function renderWeek(weeks, kmzh, daily) {
   const current = currentWeek(weeks);
   const week = pick(weeks, 'apta', current);
   const lesson = kmzh[week.n - 1];
@@ -80,7 +116,7 @@ function renderWeek(weeks, kmzh) {
   const schedule = week.days.length
     ? `<section class="week-grid" aria-label="Апта кестесі">${week.days.map((d) => dayCard(d, week)).join('')}</section>`
     : `<section class="card note"><h2>Резерв апта</h2><p>${esc(lesson.dateNote)}</p>
-       ${gameLink(weekly, 'Шарды жарайық: ' + weekly.title)}${gameLink(friday, friday.title)}</section>`;
+       ${weekly ? gameLink(weekly, weekly.title) : ''}${gameLink(friday, friday.title)}</section>`;
 
   const relative = week.n === current.n ? '' : '<a class="link no-print" href="index.html">Осы аптаға оралу</a>';
   document.title = `${week.month}, ${week.week}-апта — Құндылықтар`;
@@ -98,6 +134,7 @@ function renderWeek(weeks, kmzh) {
       </div>
     </section>
     ${schedule}
+    ${dailySection(daily, week)}
     <section class="two">
       <div class="card">
         <h2>Сынып сағатының барысы</h2>
@@ -172,7 +209,7 @@ function renderKmzh(weeks, kmzh) {
     </section>
     <section class="card no-print">
       <h2>Осы аптаның ойындары</h2>
-      ${gameLink(weekly, `Дүйсенбі–бейсенбі: ${weekly.title}`)}
+      ${weekly ? gameLink(weekly, `Дүйсенбі–бейсенбі: ${weekly.title}`) : ''}
       ${gameLink(friday, `Жұма викторинасы: ${friday.title}`)}
       <a class="link" href="index.html?apta=${week.n}">Апта кестесін ашу</a>
     </section>`;
@@ -223,16 +260,28 @@ function renderPlan(weeks) {
 
 /* ---------- Ойындар ---------- */
 
-function renderGames(weeks) {
+function collectionView(collection) {
+  return `${collection.intro.map((p) => `<p>${esc(p)}</p>`).join('')}
+    ${collection.groups.map((g) => `<details class="fold">
+      <summary><span class="strong">${esc(g.name)}</span><span class="small">${esc(g.months.join(', '))}</span></summary>
+      ${g.intro.map((p) => `<p class="pre">${esc(p)}</p>`).join('')}
+      <div class="table-scroll"><table class="mini">
+        <thead><tr>${g.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${g.rows.map((row) => `<tr>${row.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+    </details>`).join('')}`;
+}
+
+function renderGames(weeks, kmzh, collection) {
   const current = currentWeek(weeks);
-  const filters = [['all', 'Барлығы'], ['weekly', 'Дс–Бс ойындары'], ['quiz', 'Жұма викториналары'], ['monthly', 'Айдың ойындары']];
+  const filters = [['all', 'Барлығы'], ['weekly', 'Дс–Бс ойындары'], ['quiz', 'Жұма викториналары'], ['monthly', 'Айдың ойындары'], ['collection', 'Ойындар жинағы']];
   let selected = 'all';
 
   const row = (type, when, game, isNow) => ({ type, when, game, isNow });
   const months = byMonth(weeks).map((m) => {
     const rows = [];
     for (const w of m.weeks) {
-      rows.push(row('weekly', `${w.week}-апта, Дс–Бс`, w.games.weekly, w.n === current.n));
+      if (w.games.weekly) rows.push(row('weekly', `${w.week}-апта, Дс–Бс`, w.games.weekly, w.n === current.n));
       rows.push(row('quiz', `${w.week}-апта, жұма`, w.games.friday, w.n === current.n));
     }
     if (m.weeks[0].games.monthly) rows.push(row('monthly', 'Ай бойы', m.weeks[0].games.monthly, false));
@@ -251,7 +300,7 @@ function renderGames(weeks) {
 
   const draw = () => {
     for (const b of view.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b.dataset.filter === selected));
-    document.getElementById('list').innerHTML = months.map((m) => {
+    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection) : months.map((m) => {
       const rows = m.rows.filter((r) => selected === 'all' || r.type === selected);
       if (!rows.length) return '';
       return `<section class="game-month"><h2>${esc(m.name)}</h2><ul class="games">${rows.map((r) => `
@@ -286,9 +335,11 @@ async function load(name) {
   return response.json();
 }
 
-Promise.all([load('weeks.json'), load('kmzh.json')])
-  .then(([weeks, kmzh]) => {
-    ({ week: renderWeek, kmzh: renderKmzh, plan: renderPlan, games: renderGames })[page](weeks, kmzh);
+const extra = { week: 'daily-games.json', games: 'games-collection.json' }[page];
+
+Promise.all([load('weeks.json'), load('kmzh.json'), extra ? load(extra) : null])
+  .then(([weeks, kmzh, more]) => {
+    ({ week: renderWeek, kmzh: renderKmzh, plan: renderPlan, games: renderGames })[page](weeks, kmzh, more);
     const print = document.getElementById('print');
     if (print) print.addEventListener('click', () => window.print());
   })

@@ -259,6 +259,18 @@ tbody th .sub { display: block; font-weight: 400; color: var(--muted); }
 .game-title { flex: 1 1 240px; font-size: 16px; font-weight: 600; }
 .games .btn { min-height: 44px; border-radius: 8px; font-size: 15px; padding: 0 16px; }
 
+/* ---------- ашылатын карточкалар ---------- */
+
+h3 { margin: 0; font-size: 16px; }
+.fold { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; scroll-margin-top: 16px; }
+.fold[open] { padding-bottom: 16px; }
+.fold summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; padding: 8px 0; cursor: pointer; }
+.fold > :not(summary) { margin-top: 10px; }
+.pre { white-space: pre-wrap; font-size: 16px; }
+.table-scroll { overflow-x: auto; }
+table.mini { min-width: 0; border-top: 1px solid var(--line); }
+.mini th, .mini td { padding: 8px 10px; border-right: 0; white-space: pre-wrap; }
+
 /* ---------- телефон ---------- */
 
 @media (max-width: 900px) {
@@ -295,6 +307,7 @@ tbody th .sub { display: block; font-weight: 400; color: var(--muted); }
   .lead { font-size: 14px; }
   .card { padding: 16px; }
   .facts { grid-template-columns: 1fr; }
+  .fold { padding: 0 14px; }
   .fact.wide { grid-column: auto; }
 
   /* апта кестесі жолдарға айналады */

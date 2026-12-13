@@ -26,7 +26,7 @@
     "date": "2026-09-01",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мынандай адамды табыңыз"
    },
@@ -35,7 +35,7 @@
     "date": "2026-09-02",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Қос шеңберде танысу"
    },
@@ -44,7 +44,7 @@
     "date": "2026-09-03",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Екі лагерь"
    },
@@ -59,12 +59,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Білімге құштарлық",
-    "href": "oiyndar/qyrkuiek-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Білім — қазына викторинасы",
@@ -97,7 +92,7 @@
     "date": "2026-09-07",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Аяқталмаған сөйлем"
    },
@@ -106,7 +101,7 @@
     "date": "2026-09-08",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жылдам фото"
    },
@@ -115,7 +110,7 @@
     "date": "2026-09-09",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Үй шаруасы эстафетасы"
    },
@@ -124,7 +119,7 @@
     "date": "2026-09-10",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Калейдоскоп"
    },
@@ -139,12 +134,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Үйдегі сүйеніш",
-    "href": "oiyndar/qyrkuiek-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Отбасы — тірек викторинасы",
@@ -177,7 +167,7 @@
     "date": "2026-09-14",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Дарабоз"
    },
@@ -186,7 +176,7 @@
     "date": "2026-09-15",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Құмырсқа илеуі"
    },
@@ -195,7 +185,7 @@
     "date": "2026-09-16",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Шебердің қолы"
    },
@@ -204,7 +194,7 @@
     "date": "2026-09-17",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Екі қолды жұмысқа жұмылдыру"
    },
@@ -219,12 +209,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Асықпай, сапалы істеу",
-    "href": "oiyndar/qyrkuiek-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Мұқият еңбек викторинасы",
@@ -257,7 +242,7 @@
     "date": "2026-09-21",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мамандық таңдау"
    },
@@ -266,7 +251,7 @@
     "date": "2026-09-22",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мамандықты қимылмен көрсет"
    },
@@ -275,7 +260,7 @@
     "date": "2026-09-23",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Еңбек эстафетасы"
    },
@@ -284,7 +269,7 @@
     "date": "2026-09-24",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Табыс баспалдағы"
    },
@@ -299,12 +284,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Еңбек — мінез айнасы",
-    "href": "oiyndar/qyrkuiek-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Бастаған істі аяқтау викторинасы",
@@ -337,7 +317,7 @@
     "date": "2026-09-28",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Көршіңмен талқыла"
    },
@@ -346,7 +326,7 @@
     "date": "2026-09-29",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Орамал тастау"
    },
@@ -355,7 +335,7 @@
     "date": "2026-09-30",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Сақина салу"
    },
@@ -364,7 +344,7 @@
     "date": "2026-10-01",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Тұлғаны танып біл"
    },
@@ -379,12 +359,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Отанның бақытына үлес",
-    "href": "oiyndar/qazan-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Отан викторинасы",
@@ -417,7 +392,7 @@
     "date": "2026-10-05",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ақындар мен жазушылар"
    },
@@ -426,7 +401,7 @@
     "date": "2026-10-06",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бес тас"
    },
@@ -435,7 +410,7 @@
     "date": "2026-10-07",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Туған өлке картасы"
    },
@@ -444,7 +419,7 @@
     "date": "2026-10-08",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Соқыр теке"
    },
@@ -459,12 +434,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Өлкеңді тану",
-    "href": "oiyndar/qazan-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Туған жер викторинасы",
@@ -497,7 +467,7 @@
     "date": "2026-10-12",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Нан туралы мақалдар"
    },
@@ -506,7 +476,7 @@
     "date": "2026-10-13",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Шежіре эстафетасы"
    },
@@ -515,7 +485,7 @@
     "date": "2026-10-14",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Киіз үй құрастыр"
    },
@@ -524,7 +494,7 @@
     "date": "2026-10-15",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ән шырқау"
    },
@@ -539,12 +509,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Үйдегі отаншылдық",
-    "href": "oiyndar/qazan-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Отбасы мен Отан викторинасы",
@@ -577,7 +542,7 @@
     "date": "2026-10-19",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мен кіммін?"
    },
@@ -586,7 +551,7 @@
     "date": "2026-10-20",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Рәміздер пазлы"
    },
@@ -595,7 +560,7 @@
     "date": "2026-10-21",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Республика уақыт таспасы"
    },
@@ -604,7 +569,7 @@
     "date": "2026-10-22",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Әнұран әдебі"
    },
@@ -619,12 +584,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Тәуелсіз елдің азаматы",
-    "href": "oiyndar/qazan-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Республика күні викторинасы",
@@ -657,7 +617,7 @@
     "date": "2026-11-02",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Балалар философиясы"
    },
@@ -666,7 +626,7 @@
     "date": "2026-11-03",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Құндылықтар спектрі"
    },
@@ -675,7 +635,7 @@
     "date": "2026-11-04",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бұрыштар тәсілі"
    },
@@ -684,7 +644,7 @@
     "date": "2026-11-05",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Айналмалы бекеттер"
    },
@@ -699,12 +659,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Қатені мойындау",
-    "href": "oiyndar/qarasha-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Әділдік пен жауапкершілік викторинасы",
@@ -732,7 +687,7 @@
     "date": "2026-11-09",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жүз теңге"
    },
@@ -741,7 +696,7 @@
     "date": "2026-11-10",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Әділ таразы"
    },
@@ -750,7 +705,7 @@
     "date": "2026-11-11",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Екі жақты тыңда"
    },
@@ -759,7 +714,7 @@
     "date": "2026-11-12",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Би кеңесі"
    },
@@ -774,12 +729,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Бидің тура төрелігі",
-    "href": "oiyndar/qarasha-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "«Тура биде туған жоқ» викторинасы",
@@ -807,7 +757,7 @@
     "date": "2026-11-16",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жақсылық тамшысы"
    },
@@ -816,7 +766,7 @@
     "date": "2026-11-17",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Қарама-қарсы саптар"
    },
@@ -825,7 +775,7 @@
     "date": "2026-11-18",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Біз де"
    },
@@ -834,7 +784,7 @@
     "date": "2026-11-19",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Сұрақты ұстап ал!"
    },
@@ -849,12 +799,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Адамгершілік пен жауапты іс",
-    "href": "oiyndar/qarasha-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Жауапкершілік және адамгершілік викторинасы",
@@ -882,7 +827,7 @@
     "date": "2026-11-23",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Әділ төреші"
    },
@@ -891,7 +836,7 @@
     "date": "2026-11-24",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Әділ эстафета"
    },
@@ -900,7 +845,7 @@
     "date": "2026-11-25",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бір қадам алға"
    },
@@ -909,7 +854,7 @@
     "date": "2026-11-26",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Таймайтын жол"
    },
@@ -924,12 +869,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Әділдікте тұрақтылық",
-    "href": "oiyndar/qarasha-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Әділдік викторинасы",
@@ -1257,7 +1197,7 @@
     "date": "2027-01-11",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Нұсқауды орында"
    },
@@ -1266,7 +1206,7 @@
     "date": "2027-01-12",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бағдаршам"
    },
@@ -1275,7 +1215,7 @@
     "date": "2027-01-13",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ереже эстафетасы"
    },
@@ -1284,7 +1224,7 @@
     "date": "2027-01-14",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ең зейінді"
    },
@@ -1299,12 +1239,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Уақытында дайын болу",
-    "href": "oiyndar/qantar-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Талап пен ереже",
@@ -1337,7 +1272,7 @@
     "date": "2027-01-18",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Қолыңды төмен ұста"
    },
@@ -1346,7 +1281,7 @@
     "date": "2027-01-19",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Өзгертулерді тап!"
    },
@@ -1355,7 +1290,7 @@
     "date": "2027-01-20",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Сәлемдесу әдебі"
    },
@@ -1364,7 +1299,7 @@
     "date": "2027-01-21",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Қателескен мұғалім"
    },
@@ -1379,12 +1314,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Әдеп пен өзін ұстау",
-    "href": "oiyndar/qantar-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Әдеп пен тәртіп",
@@ -1417,7 +1347,7 @@
     "date": "2027-01-25",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Рөлдік ойын"
    },
@@ -1426,7 +1356,7 @@
     "date": "2027-01-26",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Құқық па, міндет пе?"
    },
@@ -1435,7 +1365,7 @@
     "date": "2027-01-27",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бір ереже — бір көрініс"
    },
@@ -1444,7 +1374,7 @@
     "date": "2027-01-28",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Кезек сақта"
    },
@@ -1459,12 +1389,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Құқық пен міндет",
-    "href": "oiyndar/qantar-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Заң және құқық",
@@ -1493,12 +1418,7 @@
   "lessonDate": null,
   "days": [],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Қоғамдық орындағы тәртіп",
-    "href": "oiyndar/qantar-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Қоғамдық тәртіп",
@@ -1531,7 +1451,7 @@
     "date": "2027-02-01",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жаңалық ашамыз"
    },
@@ -1540,7 +1460,7 @@
     "date": "2027-02-02",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Тірі мүсін"
    },
@@ -1549,7 +1469,7 @@
     "date": "2027-02-03",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ғажайып көрме"
    },
@@ -1558,7 +1478,7 @@
     "date": "2027-02-04",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жаңа ойын ойлап тап"
    },
@@ -1573,12 +1493,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Пайдалы іс жасау",
-    "href": "oiyndar/aqpan-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Жасампаз адам ойыны",
@@ -1606,7 +1521,7 @@
     "date": "2027-02-08",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ойлаудың алты қалпағы"
    },
@@ -1615,7 +1530,7 @@
     "date": "2027-02-09",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Егер..., онда не болар еді?"
    },
@@ -1624,7 +1539,7 @@
     "date": "2027-02-10",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Сөздерден әңгіме эстафетасы"
    },
@@ -1633,7 +1548,7 @@
     "date": "2027-02-11",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Асық ату"
    },
@@ -1648,12 +1563,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Шығармашыл ойлау",
-    "href": "oiyndar/aqpan-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Шығармашыл ой ойыны",
@@ -1681,7 +1591,7 @@
     "date": "2027-02-15",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Диаманта"
    },
@@ -1690,7 +1600,7 @@
     "date": "2027-02-16",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ұйқасын тап! эстафетасы"
    },
@@ -1699,7 +1609,7 @@
     "date": "2027-02-17",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Құпиясы жоқ қабырға"
    },
@@ -1708,7 +1618,7 @@
     "date": "2027-02-18",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ырғақ оркестрі"
    },
@@ -1723,12 +1633,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Өнер мен талант",
-    "href": "oiyndar/aqpan-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Өнер — өрге бастар жол ойыны",
@@ -1756,7 +1661,7 @@
     "date": "2027-02-22",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Кері ой қозғау"
    },
@@ -1765,7 +1670,7 @@
     "date": "2027-02-23",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Өнертапқыштар жәрмеңкесі"
    },
@@ -1774,7 +1679,7 @@
     "date": "2027-02-24",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Қағаз ұшақ сынағы"
    },
@@ -1783,7 +1688,7 @@
     "date": "2027-02-25",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жетістік ағашы"
    },
@@ -1798,12 +1703,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Жаңаны меңгеру",
-    "href": "oiyndar/aqpan-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Жаңашылдық ойыны",
@@ -1831,7 +1731,7 @@
     "date": "2027-03-01",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Сүйікті адамыңа тілегенді өзгелерге тіле!"
    },
@@ -1840,7 +1740,7 @@
     "date": "2027-03-02",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Қос шеңбердегі комплименттер"
    },
@@ -1849,7 +1749,7 @@
     "date": "2027-03-03",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Айна"
    },
@@ -1858,7 +1758,7 @@
     "date": "2027-03-04",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Шеңбердегі доп"
    },
@@ -1873,12 +1773,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Ата-анаға құрмет",
-    "href": "oiyndar/nauryz-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Алғыс пен құрмет",
@@ -1915,7 +1810,7 @@
     "date": "2027-03-09",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ана тілі эстафетасы"
    },
@@ -1924,7 +1819,7 @@
     "date": "2027-03-10",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ел байлығы бекеттері"
    },
@@ -1933,7 +1828,7 @@
     "date": "2027-03-11",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ұран жаз"
    },
@@ -1948,12 +1843,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Тәуелсіздікке жауапкершілік",
-    "href": "oiyndar/nauryz-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Тәуелсіздік пен жауапкершілік",
@@ -1981,7 +1871,7 @@
     "date": "2027-03-15",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Аквариум"
    },
@@ -1990,7 +1880,7 @@
     "date": "2027-03-16",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Шындық па, жалған ба?"
    },
@@ -1999,7 +1889,7 @@
     "date": "2027-03-17",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Тура жол"
    },
@@ -2008,7 +1898,7 @@
     "date": "2027-03-18",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Тоғызқұмалақ"
    },
@@ -2023,12 +1913,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Ар-намыс пен адалдық",
-    "href": "oiyndar/nauryz-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Ар-намыс пен Конституция",
@@ -2056,7 +1941,7 @@
     "date": "2027-03-29",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Наурызкөже: жеті дәм"
    },
@@ -2065,7 +1950,7 @@
     "date": "2027-03-30",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Наурыз тілектері"
    },
@@ -2074,7 +1959,7 @@
     "date": "2027-03-31",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ұлттық ойындар бекеттері"
    },
@@ -2083,7 +1968,7 @@
     "date": "2027-04-01",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Көктем келді"
    },
@@ -2098,12 +1983,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Ел мен ұлттық құндылық",
-    "href": "oiyndar/nauryz-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Наурыз — ұлттық құндылық",
@@ -2131,7 +2011,7 @@
     "date": "2027-04-05",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Айқын мақсат қоя отырып"
    },
@@ -2140,7 +2020,7 @@
     "date": "2027-04-06",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Кейінге қалдырма"
    },
@@ -2149,7 +2029,7 @@
     "date": "2027-04-07",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ұшқыр қолдар"
    },
@@ -2158,7 +2038,7 @@
     "date": "2027-04-08",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бір минут — бір пайдалы іс"
    },
@@ -2173,12 +2053,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Еріншектікті жеңу",
-    "href": "oiyndar/saur-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Адал еңбек викторинасы",
@@ -2206,7 +2081,7 @@
     "date": "2027-04-12",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "SMART мақсат"
    },
@@ -2215,7 +2090,7 @@
     "date": "2027-04-13",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Тепе-теңдік сынағы"
    },
@@ -2224,7 +2099,7 @@
     "date": "2027-04-14",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бітпейтін тізбек"
    },
@@ -2233,7 +2108,7 @@
     "date": "2027-04-15",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жеңіске қадам"
    },
@@ -2248,12 +2123,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Қиын істе шыдамдылық",
-    "href": "oiyndar/saur-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Табандылық викторинасы",
@@ -2281,7 +2151,7 @@
     "date": "2027-04-19",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Табыстылық ассоциациясы"
    },
@@ -2290,7 +2160,7 @@
     "date": "2027-04-20",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мамандар бекеттері"
    },
@@ -2299,7 +2169,7 @@
     "date": "2027-04-21",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мамандықты тап"
    },
@@ -2308,7 +2178,7 @@
     "date": "2027-04-22",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Болашақ маманмен сұхбат"
    },
@@ -2323,12 +2193,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Болашақ мамандық",
-    "href": "oiyndar/saur-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Мамандық пен маман викторинасы",
@@ -2356,7 +2221,7 @@
     "date": "2027-04-26",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жәшіктегі кітаптар"
    },
@@ -2365,7 +2230,7 @@
     "date": "2027-04-27",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Кейіпкерлер тірі суреті"
    },
@@ -2374,7 +2239,7 @@
     "date": "2027-04-28",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Кітап эстафетасы"
    },
@@ -2383,7 +2248,7 @@
     "date": "2027-04-29",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Кітап алмасу жәрмеңкесі"
    },
@@ -2398,12 +2263,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Оқу арқылы өсу",
-    "href": "oiyndar/saur-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Кітап пен білім викторинасы",
@@ -2440,7 +2300,7 @@
     "date": "2027-05-04",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Телетайп"
    },
@@ -2449,7 +2309,7 @@
     "date": "2027-05-05",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Сәлеметсің бе!"
    },
@@ -2458,7 +2318,7 @@
     "date": "2027-05-06",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": true,
     "classGame": "Карусель"
    },
@@ -2473,12 +2333,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Жылы сөз бен ортақтық",
-    "href": "oiyndar/mamyr-1-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Бірлік пен жылы сөз викторинасы",
@@ -2515,7 +2370,7 @@
     "date": "2027-05-11",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Әйнек арқылы сөйлесу"
    },
@@ -2524,7 +2379,7 @@
     "date": "2027-05-12",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Иық тірескен шеңбер"
    },
@@ -2533,7 +2388,7 @@
     "date": "2027-05-13",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Ардагерге гүл"
    },
@@ -2548,12 +2403,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Ұйымшылдық",
-    "href": "oiyndar/mamyr-2-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Аманат пен ортақ іс викторинасы",
@@ -2581,7 +2431,7 @@
     "date": "2027-05-17",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Пазлдар"
    },
@@ -2590,7 +2440,7 @@
     "date": "2027-05-18",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Мадақтау"
    },
@@ -2599,7 +2449,7 @@
     "date": "2027-05-19",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Жағымды тілектер алқасы"
    },
@@ -2608,7 +2458,7 @@
     "date": "2027-05-20",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Арқаға жазылған комплименттер"
    },
@@ -2623,12 +2473,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Түсіністік пен татулық",
-    "href": "oiyndar/mamyr-3-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Татуласу мен эмпатия викторинасы",
@@ -2656,7 +2501,7 @@
     "date": "2027-05-24",
     "holiday": "",
     "lesson": true,
-    "weekly": true,
+    "weekly": false,
     "quiz": false,
     "classGame": "Бұл кім?"
    },
@@ -2665,7 +2510,7 @@
     "date": "2027-05-25",
     "holiday": "",
     "lesson": false,
-    "weekly": true,
+    "weekly": false,
     "quiz": true,
     "classGame": "Мозаика: жыл естеліктері"
    },
@@ -2698,12 +2543,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Шарды жарайық",
-    "title": "Жылды татулықпен аяқтау",
-    "href": "oiyndar/mamyr-4-apta-shar.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Тату сынып викторинасы",
