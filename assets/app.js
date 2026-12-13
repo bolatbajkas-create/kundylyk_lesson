@@ -111,7 +111,7 @@ function renderWeek(weeks, kmzh, daily) {
   const week = pick(weeks, 'apta', current);
   const lesson = kmzh[week.n - 1];
   week.lessonTitle = lesson.title;
-  const { weekly, friday, monthly } = week.games;
+  const { weekly, friday } = week.games;
 
   const schedule = week.days.length
     ? `<section class="week-grid" aria-label="Апта кестесі">${week.days.map((d) => dayCard(d, week)).join('')}</section>`
@@ -149,7 +149,6 @@ function renderWeek(weeks, kmzh, daily) {
           <span class="small">Үйде сұрауға болатын сұрақ</span>
           <span class="strong">${esc(week.question)}</span>
         </div>
-        ${monthly ? `<div class="divider stack"><span class="small">Айдың ойыны</span>${gameLink(monthly, monthly.title)}</div>` : ''}
       </div>
     </section>`;
 }
@@ -275,7 +274,7 @@ function collectionView(collection) {
 
 function renderGames(weeks, kmzh, collection) {
   const current = currentWeek(weeks);
-  const filters = [['all', 'Барлығы'], ['weekly', 'Дс–Бс ойындары'], ['quiz', 'Жұма викториналары'], ['monthly', 'Айдың ойындары'], ['collection', 'Ойындар жинағы']];
+  const filters = [['all', 'Барлығы'], ['weekly', 'Дс–Бс ойындары'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы']];
   let selected = 'all';
 
   const row = (type, when, game, isNow) => ({ type, when, game, isNow });
@@ -285,7 +284,6 @@ function renderGames(weeks, kmzh, collection) {
       if (w.games.weekly) rows.push(row('weekly', `${w.week}-апта, Дс–Бс`, w.games.weekly, w.n === current.n));
       rows.push(row('quiz', `${w.week}-апта, жұма`, w.games.friday, w.n === current.n));
     }
-    if (m.weeks[0].games.monthly) rows.push(row('monthly', 'Ай бойы', m.weeks[0].games.monthly, false));
     return { name: m.name, rows };
   });
 

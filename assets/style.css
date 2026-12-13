@@ -256,7 +256,6 @@ tbody th .sub { display: block; font-weight: 400; color: var(--muted); }
 .when { width: 140px; font-size: 14px; color: var(--muted); }
 .tag { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--soft); }
 .tag.quiz { background: #FFF1CC; color: #5C4306; }
-.tag.monthly { background: var(--ink); color: #FFFFFF; }
 .game-title { flex: 1 1 240px; font-size: 16px; font-weight: 600; }
 .games .btn { min-height: 44px; border-radius: 8px; font-size: 15px; padding: 0 16px; }
 
