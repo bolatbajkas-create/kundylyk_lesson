@@ -184,10 +184,11 @@ function renderKmzh(weeks, kmzh) {
       </div>
       <div class="actions"><button class="btn primary" type="button" id="print">Басып шығару</button></div>
     </div>
-    <section class="facts">
+    <section class="facts${lesson.safety ? ' has-safety' : ''}">
       <div class="fact"><span class="small">Құндылық</span><span class="strong">${esc(lesson.value)}</span></div>
       <div class="fact"><span class="small">Апта дәйексөзі</span><span class="strong">«${esc(lesson.quote)}»</span></div>
       <div class="fact wide"><span class="small">Мақсаты</span><span>${esc(lesson.goal)}</span></div>
+      ${lesson.safety ? `<div class="fact wide"><span class="small">Қауіпсіздік сабағы</span><span>${esc(lesson.safety)}</span></div>` : ''}
     </section>
     <section class="stack" style="gap:14px">
       <div class="table-head"><h2>Сабақтың барысы</h2>${bar(lesson.stages)}</div>
