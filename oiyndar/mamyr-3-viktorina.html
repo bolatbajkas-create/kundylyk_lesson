@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Татуласу мен эмпатия викторинасы</title>
+<style>
+:root{--ink:#2b2d42;--p1:#7b61ff;--p2:#ff6fb5;--sun:#ffd23f;--mint:#2ec4b6;--ok:#1f9d63;--bad:#e5484d;--card:#ffffff;--soft:#f1edff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#c9f0ff 0%,#e6dcff 45%,#ffe3f1 100%);background-attachment:fixed;overflow-x:hidden}
+#app{max-width:880px;margin:0 auto;padding:14px}
+.screen{display:none}
+.screen.active{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 10px 0 rgba(123,97,255,.18),0 18px 40px rgba(60,40,140,.15)}
+.hero{text-align:center;padding:30px 20px}
+.hero .big{font-size:clamp(60px,14vw,100px);line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+h1{margin:10px 0 6px;font-size:clamp(28px,6vw,44px);background:linear-gradient(90deg,var(--p1),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote{display:inline-block;margin:10px 0 14px;padding:12px 18px;background:var(--soft);border-radius:18px;font-size:clamp(17px,3.4vw,22px);font-weight:700;color:var(--p1)}
+.rules{text-align:left;max-width:520px;margin:12px auto 20px;font-size:clamp(16px,2.8vw,19px);line-height:1.55}
+.rules li{margin:4px 0}
+.btn{border:none;border-radius:18px;padding:14px 24px;font-size:clamp(17px,3vw,21px);font-weight:800;color:#fff;background:linear-gradient(180deg,#8f78ff,var(--p1));box-shadow:0 6px 0 #5a43d6;cursor:pointer;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5a43d6}
+.btn:disabled{background:#c9c4dd;box-shadow:0 6px 0 #aaa5c2;cursor:default;color:#fff}
+.btn.alt{background:linear-gradient(180deg,#ffd86b,var(--sun));color:#5b4300;box-shadow:0 6px 0 #d1a500}
+.btn.alt:active{box-shadow:0 2px 0 #d1a500}
+.btn.mint{background:linear-gradient(180deg,#52d9cc,var(--mint));box-shadow:0 6px 0 #1b9a8f}
+.btn.mint:active{box-shadow:0 2px 0 #1b9a8f}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hud .pill{background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 4px 0 rgba(123,97,255,.15)}
+.hud .grow{flex:1}
+.icon{border:none;background:#fff;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer;box-shadow:0 4px 0 rgba(123,97,255,.2)}
+.icon:active{transform:translateY(3px)}
+.progress{height:16px;background:#fff;border-radius:999px;overflow:hidden;margin-bottom:14px;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--p1),var(--p2));border-radius:999px;transition:width .5s ease}
+.tag{display:inline-block;background:var(--sun);color:#5b4300;font-weight:800;font-size:14px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.q{font-size:clamp(20px,4.2vw,29px);font-weight:800;line-height:1.3;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;border:3px solid #e1dcf7;background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:10px;font-size:clamp(16px,3vw,21px);font-weight:700;color:var(--ink);cursor:pointer;transition:transform .1s,background .15s}
+.opt:hover:not(:disabled){background:var(--soft);transform:translateX(3px)}
+.opt.good{border-color:var(--ok);background:#dff6ea;color:#0e6b40}
+.opt.bad{border-color:var(--bad);background:#fde6e7;color:#a3262a;animation:shake .35s}
+.opt:disabled{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .opt{text-align:center;font-size:clamp(20px,4vw,28px);padding:22px 10px}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols>div{display:grid;gap:10px;align-content:start}
+.tile{border:3px solid #e1dcf7;background:#fff;border-radius:16px;padding:12px 10px;text-align:center;font-weight:700;font-size:clamp(15px,2.8vw,19px);cursor:pointer;user-select:none;min-height:56px;display:flex;align-items:center;justify-content:center}
+.tile.sel{border-color:var(--sun);background:#fff6cf;transform:scale(1.03)}
+.tile.done{border-color:var(--ok);background:#dff6ea;color:#0e6b40;cursor:default}
+.tile.wrong{border-color:var(--bad);background:#fde6e7;animation:shake .35s}
+.slot{min-height:76px;border:3px dashed var(--p1);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft)}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;min-height:58px}
+.chip{border:3px solid var(--p1);background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:800;font-size:clamp(16px,3vw,21px);cursor:pointer;user-select:none;touch-action:none}
+.chip.sel{background:#fff6cf;border-color:var(--sun);transform:scale(1.06)}
+.chip.lifted{opacity:.35}
+.chip.shake{animation:shake .35s;border-color:var(--bad);background:#fde6e7}
+.chip.placed{border-color:var(--ok);background:#dff6ea;color:#0e6b40;cursor:default;touch-action:auto}
+.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-50%) scale(1.1) rotate(-3deg);z-index:99;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bucket{min-height:150px;border:3px dashed var(--p1);border-radius:20px;padding:10px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
+.bucket h3{margin:0 0 2px;text-align:center;font-size:clamp(17px,3.2vw,22px)}
+.bucket.fair{border-color:var(--ok);background:#eafaf2}
+.bucket.unfair{border-color:var(--bad);background:#fff0f0}
+.bucket.over{transform:scale(1.02);box-shadow:0 0 0 4px rgba(255,210,63,.6)}
+.fb{min-height:30px;margin-top:14px;padding:0;font-weight:800;font-size:clamp(16px,3vw,20px)}
+.fb.ok{color:var(--ok);padding:10px 14px;background:#dff6ea;border-radius:14px}
+.fb.bad{color:#a3262a;padding:10px 14px;background:#fde6e7;border-radius:14px}
+.fb.info{color:#5b4300;padding:10px 14px;background:#fff3c4;border-radius:14px}
+.actions{display:flex;justify-content:flex-end;gap:12px;margin-top:16px;flex-wrap:wrap}
+.score-pop{animation:scorepop .5s}
+@keyframes scorepop{40%{transform:scale(1.35)}}
+.end{text-align:center;position:relative;overflow:hidden}
+.stars{font-size:clamp(44px,10vw,72px);letter-spacing:6px}
+.stars span{display:inline-block;animation:starin .6s both}
+.stars span:nth-child(2){animation-delay:.2s}
+.stars span:nth-child(3){animation-delay:.4s}
+@keyframes starin{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.total{font-size:clamp(34px,8vw,56px);font-weight:900;color:var(--p1);margin:8px 0}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(720deg);opacity:.9}}
+footer{text-align:center;font-size:14px;color:#5d5a7a;padding:14px}
+@media (max-width:520px){.card{padding:16px;border-radius:20px}.buckets,.cols{gap:8px}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section id="start" class="screen active">
+    <div class="card hero">
+      <div class="big">🤗</div>
+      <h1>Татуласу мен эмпатия викторинасы</h1>
+      <div class="quote">«Жалғанда ойлап тұрсаң бірлік керек, бірлікті ойлау үшін тірлік керек.»</div>
+      <ul class="rules">
+        <li>🎯 10 түрлі тапсырма: таңда, жұптастыр, сүйреп апар, сөйлем құра.</li>
+        <li>⭐ Бірінші рет дұрыс тапсаң — 10 ұпай, екінші рет — 5 ұпай.</li>
+        <li>💡 Қателессең, көмек көресің және қайта байқап көресің.</li>
+        <li>🔊 Дыбысты жоғарыдағы батырмамен қосып-өшіруге болады.</li>
+      </ul>
+      <button class="btn" id="btn-start">Ойынды бастау 🚀</button>
+    </div>
+  </section>
+
+  <section id="play" class="screen">
+    <div class="hud">
+      <span class="pill" id="counter">Тапсырма 1 / 10</span>
+      <span class="pill" id="score">⭐ 0</span>
+      <span class="grow"></span>
+      <button class="icon" id="btn-sound" title="Дыбыс">🔊</button>
+      <button class="icon" id="btn-restart" title="Қайта бастау">🔄</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="card">
+      <span class="tag" id="tag"></span>
+      <h2 class="q" id="q"></h2>
+      <div id="body"></div>
+      <div class="fb" id="fb"></div>
+      <div class="actions">
+        <button class="btn mint" id="check" style="display:none">Тексеру ✔️</button>
+        <button class="btn alt" id="next" disabled>Келесі тапсырма ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="card end">
+      <div class="confetti" id="confetti"></div>
+      <div class="stars" id="stars"></div>
+      <h1 id="end-title">Тамаша!</h1>
+      <div class="total" id="end-score">0 / 100</div>
+      <p id="end-text" style="font-size:clamp(17px,3vw,21px);font-weight:700"></p>
+      <div class="quote">«Жалғанда ойлап тұрсаң бірлік керек, бірлікті ойлау үшін тірлік керек.»</div><br>
+      <button class="btn" id="btn-again">Қайта ойнау 🔁</button>
+    </div>
+  </section>
+
+  <footer>Сынып сағаты · Құндылықтар · Айдың құндылығы: бірлік және ынтымақ</footer>
+</div>
+
+<script>
+/* ============ ТАПСЫРМАЛАР ДЕРЕКТЕРІ ============ */
+const TASKS = [
+  {"type": "choice", "q": "Эмпатия дегеніміз не?", "opts": ["Өзге адамның сезімін түсінуге тырысу", "Әрқашан өзінікін дұрыс деу", "Біреудің қатесіне күлу", "Ешкіммен сөйлеспеу"], "a": 0, "hint": "Өзіңді сол адамның орнына қойып көр."},
+
+  {"type": "tf", "q": "Кешірім сұрау — батылдықтың белгісі.", "a": true, "hint": "Өз қатесін мойындау үшін батылдық керек."},
+
+  {"type": "tf", "q": "Ренжіскен соң бірінші болып сөйлескен адам ұтылады.", "a": false, "hint": "Татуласуға қадам жасаған адам достықты сақтайды."},
+
+  {"type": "match", "q": "Сөзді мағынасымен жұптастыр", "pairs": [["Эмпатия", "өзгенің сезімін түсіну"], ["Татуласу", "ренішті қойып, қайта дос болу"], ["Кешірім", "қатені кешу немесе кешуді өтіну"], ["Төзімділік", "өзгешелікті сабырмен қабылдау"]]},
+
+  {"type": "order", "q": "Апта дәйексөзін дұрыс ретпен құра", "words": ["Жалғанда", "ойлап", "тұрсаң", "бірлік", "керек,", "бірлікті", "ойлау", "үшін", "тірлік", "керек."], "hint": "Дәйексөз «Жалғанда» сөзімен басталады, «керек.» сөзімен аяқталады."},
+
+  {"type": "choice", "q": "Досың бүгін үнсіз, көңілсіз отыр. Не істейсің?", "opts": ["Жайлап жағдайын сұрап, тыңдауға дайын екенімді айтамын", "Бәрінің алдында «неге жыларман болдың?» деймін", "Байқамаған болып кетемін", "Күлдіру үшін мазақтаймын"], "a": 0, "hint": "Алдымен сезімін түсін, мәжбүрлеме."},
+
+  {"type": "sort", "q": "Әрекетті сүйреп апарып, дұрыс жәшікке сал", "buckets": ["🕊️ Татуластырады", "🔥 Араздықты өршітеді"], "items": [["Сабырмен екі жақты тыңдау", 0], ["«Мен ренжідім, себебі…» деп ашық айту", 0], ["Сөзді әрі қарай өсек етіп тарату", 1], ["Қатесін мойындап, кешірім сұрау", 0], ["Айқайлап, кінәлау", 1], ["Ескі ренішті үнемі еске салу", 1]], "hint": "Тыңдау, ашық айту және мойындау татуластырады."},
+
+  {"type": "tf", "q": "Екі адам бір жағдайды әртүрлі сезінуі мүмкін.", "a": true, "hint": "Сондықтан алдымен әрқайсысын тыңдаған дұрыс."},
+
+  {"type": "choice", "q": "Екі сыныптасың ренжісіп қалды. Қалай көмектесесің?", "opts": ["Екеуін де тыңдап, тыныш сөйлесуге шақырамын, қиын болса мұғалімге айтамын", "Бірінің жағына шығып, екіншісін кінәлаймын", "Дауды телефонға түсіріп таратамын", "Қыза түссін деп айдап саламын"], "a": 0, "hint": "Бейтарап бол, қажет болса ересектен көмек сұра."},
+
+  {"type": "choice", "q": "«Жалғанда ойлап тұрсаң бірлік керек, бірлікті ойлау үшін тірлік керек» дегенді қалай түсінесің?", "opts": ["Бірлік керек, ал оған жету үшін нақты іс-әрекет жасау қажет", "Бірлік туралы ойлау жеткілікті, іс керек емес", "Бірлік өздігінен келеді", "Тірлік пен бірліктің байланысы жоқ"], "a": 0, "hint": "Дәйексөздің екінші бөлігі не керектігін айтады?"}
+];
+
+const TYPE_LABEL = {choice:'🎯 Дұрыс жауапты таңда', tf:'✅ Дұрыс па, бұрыс па?', match:'🧩 Жұптастыр', order:'🔤 Сөйлем құра', sort:'📦 Сүйреп апар'};
+const PRAISE = ['Тамаша! 🌟','Жарайсың! 👏','Өте жақсы! 🎉','Дәл таптың! ✅','Күшті! 💪'];
+
+/* ============ КӨМЕКШІ ФУНКЦИЯЛАР ============ */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
+
+/* ============ ДЫБЫС (Web Audio API) ============ */
+let AC = null, soundOn = true;
+function ctx(){
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+  if (AC && AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function beep(freq, t0, dur, type, vol){
+  if (!soundOn) return;
+  const c = ctx(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), s = c.currentTime + t0;
+  o.type = type || 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, s);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, s + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+  o.connect(g); g.connect(c.destination); o.start(s); o.stop(s + dur + 0.05);
+}
+const sfx = {
+  tap(){ beep(480, 0, .07, 'sine', .08); },
+  ok(){ beep(660, 0, .15); beep(880, .12, .22); },
+  bad(){ beep(200, 0, .28, 'sawtooth', .07); },
+  win(){ [523, 659, 784, 1047, 1319].forEach((f, i) => beep(f, i * .13, .28)); }
+};
+
+/* ============ ОЙЫН ЖАҒДАЙЫ ============ */
+let order = [], idx = 0, score = 0, attempts = 0, mistakes = 0, solved = false, cur = null;
+
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); window.scrollTo(0, 0); }
+
+function startGame(){
+  order = shuffle(TASKS); idx = 0; score = 0;
+  show('play'); loadTask();
+}
+
+function updateHud(){
+  $('counter').textContent = `Тапсырма ${idx + 1} / ${order.length}`;
+  $('score').textContent = `⭐ ${score}`;
+  $('bar').style.width = ((idx + (solved ? 1 : 0)) / order.length * 100) + '%';
+}
+
+function setFb(text, kind){ const f = $('fb'); f.textContent = text; f.className = 'fb' + (kind ? ' ' + kind : ''); }
+
+function loadTask(){
+  cur = order[idx]; attempts = 0; mistakes = 0; solved = false;
+  setFb('', '');
+  $('next').disabled = true;
+  $('next').textContent = idx === order.length - 1 ? 'Нәтижені көру 🏆' : 'Келесі тапсырма ➜';
+  $('check').style.display = 'none';
+  $('tag').textContent = TYPE_LABEL[cur.type];
+  $('q').textContent = cur.q;
+  $('body').innerHTML = '';
+  RENDER[cur.type](cur, $('body'));
+  updateHud();
+}
+
+function finish(points, msg, kind){
+  solved = true; score += points;
+  setFb(msg + (points ? `  +${points} ұпай` : ''), kind || 'ok');
+  if (points) sfx.ok();
+  $('next').disabled = false;
+  $('check').style.display = 'none';
+  updateHud();
+  const s = $('score'); s.classList.remove('score-pop'); void s.offsetWidth; s.classList.add('score-pop');
+}
+
+/* Бір жауапты тапсырмалар үшін: ең көбі 2 әрекет */
+function judge(ok, hint, reveal){
+  if (solved) return false;
+  attempts++;
+  if (ok) { finish(attempts === 1 ? 10 : 5, praise()); return true; }
+  sfx.bad();
+  if (attempts >= 2) { reveal(); finish(0, 'Дұрыс жауабы көрсетілді. 💡 ' + hint, 'info'); }
+  else setFb('Тағы бір рет ойлан. 💡 ' + hint, 'bad');
+  return false;
+}
+
+const pointsByMistakes = m => m === 0 ? 10 : (m <= 2 ? 5 : 3);
+
+/* ============ ТАПСЫРМА ТҮРЛЕРІ ============ */
+const RENDER = {};
+
+/* 1. Таңдау */
+RENDER.choice = (t, box) => {
+  const btns = [];
+  shuffle(t.opts.map((_, i) => i)).forEach(i => {
+    const b = el('button', 'opt', t.opts[i]);
+    b.onclick = () => {
+      if (solved || b.disabled) return;
+      sfx.tap();
+      const ok = (i === t.a);
+      if (ok) b.classList.add('good'); else { b.classList.add('bad'); b.disabled = true; }
+      judge(ok, t.hint, () => btns.forEach(x => { if (x.i === t.a) x.b.classList.add('good'); }));
+      if (solved) btns.forEach(x => x.b.disabled = true);
+    };
+    btns.push({b, i}); box.appendChild(b);
+  });
+};
+
+/* 2. Дұрыс / Бұрыс */
+RENDER.tf = (t, box) => {
+  const wrap = el('div', 'two'); box.appendChild(wrap);
+  const bt = el('button', 'opt', '✅ Дұрыс'), bf = el('button', 'opt', '❌ Бұрыс');
+  [[bt, true], [bf, false]].forEach(([b, val]) => {
+    b.onclick = () => {
+      if (solved || b.disabled) return;
+      sfx.tap();
+      const ok = (val === t.a);
+      if (ok) b.classList.add('good'); else { b.classList.add('bad'); b.disabled = true; }
+      judge(ok, t.hint, () => (t.a ? bt : bf).classList.add('good'));
+      if (solved) { bt.disabled = bf.disabled = true; }
+    };
+    wrap.appendChild(b);
+  });
+};
+
+/* 3. Жұптастыру */
+RENDER.match = (t, box) => {
+  const cols = el('div', 'cols'), L = el('div'), R = el('div');
+  cols.append(L, R); box.appendChild(cols);
+  let sel = null, done = 0;
+  const mk = (txt, i, side) => {
+    const d = el('div', 'tile', txt); d.dataset.i = i; d.dataset.side = side;
+    d.onclick = () => {
+      if (solved || d.classList.contains('done')) return;
+      sfx.tap();
+      if (!sel || sel.dataset.side === side) {
+        if (sel) sel.classList.remove('sel');
+        sel = d; d.classList.add('sel'); return;
+      }
+      const a = sel, b = d; sel = null; a.classList.remove('sel');
+      if (a.dataset.i === b.dataset.i) {
+        a.classList.add('done'); b.classList.add('done'); done++; setFb('Дұрыс жұп! ✅', 'ok');
+        if (done === t.pairs.length) finish(pointsByMistakes(mistakes), praise() + ' Барлық жұп табылды.');
+      } else {
+        mistakes++; sfx.bad();
+        [a, b].forEach(x => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 400); });
+        setFb('Бұл жұп емес. 💡 Сөздің мағынасын ойлан.', 'bad');
+      }
+    };
+    return d;
+  };
+  shuffle(t.pairs.map((p, i) => ({txt: p[0], i}))).forEach(o => L.appendChild(mk(o.txt, o.i, 'l')));
+  shuffle(t.pairs.map((p, i) => ({txt: p[1], i}))).forEach(o => R.appendChild(mk(o.txt, o.i, 'r')));
+};
+
+/* 4. Сөйлем құрау */
+RENDER.order = (t, box) => {
+  const slot = el('div', 'slot'), pool = el('div', 'pool');
+  box.append(slot, pool);
+  const place = c => { if (solved) return; sfx.tap(); (c.parentNode === pool ? slot : pool).appendChild(c); setFb('', ''); };
+  let mixed = shuffle(t.words);
+  if (mixed.join(' ') === t.words.join(' ')) mixed = mixed.reverse();
+  mixed.forEach(w => { const c = el('span', 'chip', w); c.onclick = () => place(c); pool.appendChild(c); });
+  const chk = $('check'); chk.style.display = '';
+  chk.onclick = () => {
+    if (solved) return;
+    if (pool.children.length) { setFb('Барлық сөзді қолдан. 🙂', 'bad'); return; }
+    const got = [...slot.children].map(c => c.textContent).join(' ');
+    judge(got === t.words.join(' '), t.hint, () => {
+      slot.innerHTML = '';
+      t.words.forEach(w => slot.appendChild(el('span', 'chip placed', w)));
+    });
+  };
+};
+
+/* 5. Сүйреп апару (тінтуір, саусақ немесе: сөзді бас, сосын жәшікті бас) */
+RENDER.sort = (t, box) => {
+  const bwrap = el('div', 'buckets'), pool = el('div', 'pool');
+  box.append(bwrap, pool);
+  const zones = t.buckets.map((name, i) => {
+    const z = el('div', 'bucket ' + (i === 0 ? 'fair' : 'unfair')); z.dataset.b = i;
+    z.appendChild(el('h3', '', name)); bwrap.appendChild(z); return z;
+  });
+  let picked = null, placedCount = 0;
+
+  const drop = (chip, zone) => {
+    if (solved || chip.classList.contains('placed')) return;
+    const want = +chip.dataset.b, got = +zone.dataset.b;
+    if (want === got) {
+      chip.classList.remove('sel'); chip.classList.add('placed'); zone.appendChild(chip); picked = null; placedCount++;
+      sfx.tap(); setFb('Дұрыс! ✅', 'ok');
+      if (placedCount === t.items.length) finish(pointsByMistakes(mistakes), praise() + ' Бәрін дұрыс орналастырдың.');
+    } else {
+      mistakes++; sfx.bad();
+      chip.classList.add('shake'); setTimeout(() => chip.classList.remove('shake'), 400);
+      setFb('Бұл жәшікке сәйкес емес. 💡 ' + t.hint, 'bad');
+    }
+  };
+
+  zones.forEach(z => z.addEventListener('click', e => {
+    if (picked && !solved) { const c = picked; picked = null; c.classList.remove('sel'); drop(c, z); }
+  }));
+
+  shuffle(t.items).forEach(it => {
+    const chip = el('span', 'chip', it[0]); chip.dataset.b = it[1];
+    let pid = null, sx = 0, sy = 0, dragging = false, ghost = null;
+    const cleanup = () => { if (ghost) { ghost.remove(); ghost = null; } chip.classList.remove('lifted'); zones.forEach(z => z.classList.remove('over')); dragging = false; pid = null; };
+    chip.addEventListener('pointerdown', e => {
+      if (solved || chip.classList.contains('placed')) return;
+      pid = e.pointerId; sx = e.clientX; sy = e.clientY; dragging = false;
+      try { chip.setPointerCapture(pid); } catch (err) {}
+    });
+    chip.addEventListener('pointermove', e => {
+      if (e.pointerId !== pid) return;
+      if (!dragging && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+        dragging = true;
+        ghost = chip.cloneNode(true); ghost.classList.add('ghost'); ghost.classList.remove('sel');
+        document.body.appendChild(ghost); chip.classList.add('lifted');
+      }
+      if (dragging) {
+        ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const z = under && under.closest ? under.closest('.bucket') : null;
+        zones.forEach(x => x.classList.toggle('over', x === z));
+      }
+    });
+    chip.addEventListener('pointerup', e => {
+      if (e.pointerId !== pid) return;
+      if (dragging) {
+        const under = document.elementFromPoint(e.clientX, e.clientY);
+        const z = under && under.closest ? under.closest('.bucket') : null;
+        cleanup();
+        if (z) drop(chip, z);
+      } else {
+        pid = null; sfx.tap();
+        if (picked && picked !== chip) picked.classList.remove('sel');
+        picked = (picked === chip) ? null : chip;
+        chip.classList.toggle('sel', picked === chip);
+      }
+    });
+    chip.addEventListener('pointercancel', cleanup);
+    pool.appendChild(chip);
+  });
+  const hint = el('p', '', '👆 Сөйлемді сүйреп апар немесе алдымен сөйлемді, сосын жәшікті бас.');
+  hint.style.cssText = 'margin:10px 0 0;color:#5d5a7a;font-weight:700;font-size:15px';
+  box.appendChild(hint);
+};
+
+/* ============ ҚОРЫТЫНДЫ ============ */
+function endGame(){
+  const max = order.length * 10, pct = score / max;
+  const stars = pct >= .85 ? 3 : pct >= .6 ? 2 : 1;
+  $('stars').innerHTML = '';
+  for (let i = 0; i < 3; i++) { const s = el('span', '', i < stars ? '⭐' : '☆'); $('stars').appendChild(s); }
+  $('end-score').textContent = `${score} / ${max}`;
+  $('end-title').textContent = stars === 3 ? "Татулық елшісі! 🏆" : stars === 2 ? 'Өте жақсы! 🎉' : 'Жақсы бастама! 🌱';
+  $('end-text').textContent = stars === 3
+    ? "Сен өзгенің сезімін түсініп, татуласудың жолын білесің. Осы қасиетіңді сақта!"
+    : stars === 2
+      ? 'Көп тапсырманы дұрыс орындадың. Қайта ойнап, 3 жұлдызға жетіп көр!'
+      : "Бір-бірімізді түсінуді бірге үйренеміз. Қайта ойнап, көбірек ұпай жина!";
+  const cf = $('confetti'); cf.innerHTML = '';
+  const colors = ['#7b61ff', '#ff6fb5', '#ffd23f', '#2ec4b6', '#ff8a3d'];
+  for (let i = 0; i < 44; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    p.style.animationDelay = (Math.random() * .8) + 's';
+    cf.appendChild(p);
+  }
+  show('end'); sfx.win();
+}
+
+/* ============ БАСҚАРУ БАТЫРМАЛАРЫ ============ */
+$('btn-start').onclick = () => { ctx(); startGame(); };
+$('btn-again').onclick = startGame;
+$('btn-restart').onclick = startGame;
+$('btn-sound').onclick = () => { soundOn = !soundOn; $('btn-sound').textContent = soundOn ? '🔊' : '🔇'; if (soundOn) sfx.tap(); };
+$('next').onclick = () => {
+  if (!solved) return;
+  if (idx >= order.length - 1) endGame(); else { idx++; loadTask(); }
+};
+</script>
+</body>
+</html>

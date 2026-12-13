@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Әділдік пен жауапкершілік викторинасы</title>
+<style>
+  :root{ --accent: #5b7cfa; --accent2: #8a5bfa; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px;color:#2b2b40}
+  .card{background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.25);
+    width:100%;max-width:640px;padding:26px 22px;position:relative;overflow:hidden}
+  h1{font-size:1.65rem;text-align:center;margin-bottom:10px;line-height:1.25}
+  .sub{text-align:center;color:#666;margin-bottom:18px;font-size:1rem}
+  .big-emoji{font-size:3.6rem;text-align:center;margin:6px 0 10px}
+  button{font-family:inherit;cursor:pointer;border:none;outline:none}
+  .btn{display:block;width:100%;padding:16px;border-radius:16px;font-size:1.1rem;font-weight:700;
+    color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .12s}
+  .btn:active{transform:scale(.97)}
+  .instr{background:#f4f4fb;border-radius:16px;padding:16px;margin-bottom:18px;font-size:1rem;line-height:1.5}
+  .instr b{color:var(--accent)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;font-size:.95rem}
+  .score{background:var(--accent);color:#fff;padding:6px 14px;border-radius:30px}
+  .snd{background:#eee;border-radius:50%;width:40px;height:40px;font-size:1.1rem}
+  .progress{height:12px;background:#ececf6;border-radius:30px;overflow:hidden;margin-bottom:18px}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+  .q{font-size:1.25rem;font-weight:700;margin-bottom:18px;line-height:1.4}
+  .opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:11px;border-radius:14px;
+    background:#f4f4fb;font-size:1.05rem;font-weight:600;border:2px solid transparent;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{background:#d7f5dd;border-color:#36c26a;animation:pop .35s}
+  .opt.wrong{background:#fde1e1;border-color:#e3564f}
+  .opt.disabled{pointer-events:none;opacity:.85}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .fb{margin:4px 0 14px;padding:14px;border-radius:14px;font-size:1rem;line-height:1.45;display:none}
+  .fb.ok{background:#e6f9ec;color:#1a7d44;display:block}
+  .fb.no{background:#fdeaea;color:#b23b35;display:block}
+  .hidden{display:none}
+  .result-emoji{font-size:4.2rem;text-align:center;margin:8px 0}
+  .result-score{text-align:center;font-size:2.4rem;font-weight:800;color:var(--accent);margin-bottom:6px}
+  .result-msg{text-align:center;font-size:1.1rem;color:#555;margin-bottom:20px;line-height:1.5}
+  .confetti{position:absolute;top:-20px;font-size:1.4rem;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(120vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <!-- START -->
+  <div id="start">
+    <div class="big-emoji">⚖️</div>
+    <h1>Әділдік пен жауапкершілік викторинасы</h1>
+    <p class="sub">Қараша, 1-апта · 5–9 сынып</p>
+    <div class="instr">
+      <b>Нұсқаулық:</b> Әр сұраққа бір дұрыс жауап бар. Дұрыс жауап — <b>10 ұпай</b>.
+      Барлығы <b>10 сұрақ</b>, ең көбі <b>100 ұпай</b>. Сәттілік тілейміз!
+    </div>
+    <button class="btn" onclick="startGame()">▶ Ойынды бастау</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="hidden">
+    <div class="topbar">
+      <span id="qnum">1 / 10</span>
+      <span class="score" id="score">0 ұпай</span>
+      <button class="snd" id="sndBtn" onclick="toggleSound()" title="Дыбыс">🔊</button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="q" id="question"></div>
+    <div id="options"></div>
+    <div class="fb" id="feedback"></div>
+    <button class="btn hidden" id="nextBtn" onclick="nextQuestion()">Келесі →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hidden">
+    <div class="result-emoji" id="rEmoji">🏆</div>
+    <div class="result-score" id="rScore"></div>
+    <div class="result-msg" id="rMsg"></div>
+    <button class="btn" onclick="restart()">🔄 Қайта ойнау</button>
+  </div>
+</div>
+
+<script>
+const QUIZ = [{"q": "«Әділдік» деген не?", "options": ["Әр адамға лайығын, тең бөлу", "Күштіге көмектесу", "Досыңды жеңдіру"], "answer": 0, "why": "Әділдік — әр адамға тең, лайықты қарау."}, {"q": "«Жауапкершілік» деген не?", "options": ["Өз ісің мен сөзіңе жауап беру", "Басқаны кінәлау", "Міндеттен қашу"], "answer": 0, "why": "Жауапкершілік — өз әрекетіңнің салдарын мойындау."}, {"q": "Кезекшілікте сен ғана жұмыс істедің, досың тек қарап тұрды. Бұл қандай жағдай?", "options": ["Әділетсіздік", "Әділдік", "Жауапкершілік"], "answer": 0, "why": "Жұмыс тең бөлінбесе — әділетсіздік."}, {"q": "Сынып ақшасын байқаусызда жоғалттың. Ең жауапты әрекет қайсы?", "options": ["Шынын айтып, түзетуге тырысу", "Үндемей қалу", "Басқаға аудару"], "answer": 0, "why": "Қатені мойындау — жауапкершіліктің нағыз көрінісі."}, {"q": "Әділ төреші (би) не істейді?", "options": ["Екі жақты да тыңдап, ереже бойынша шешеді", "Танысын жақтайды", "Қатты айқайлағанды қолдайды"], "answer": 0, "why": "Әділ төреші ешкімді жақтамай, екі жақты тыңдайды."}, {"q": "Берген уәдеңді орындау — бұл не?", "options": ["Жауапкершілік", "Әлсіздік", "Міндетсіздік"], "answer": 0, "why": "Уәдеге адалдық — жауапкершіліктің белгісі."}, {"q": "«Әділдік пен жауапкершілік — біртұтас ұғым» дегенді қалай түсінесің?", "options": ["Әділ болу үшін өз әрекетіңе жауап беру керек", "Екеуінің бір-біріне қатысы жоқ", "Тек үлкендерге керек"], "answer": 0, "why": "Әділ шешім — жауапкершілікпен бірге жүреді."}, {"q": "Топтық жұмыста әділ бөлу қалай болады?", "options": ["Әркімге шамасына қарай тең міндет", "Бәрін бір адам істейді", "Ешкім ештеңе істемейді"], "answer": 0, "why": "Әділ бөлу — әркімге лайық үлес беру."}, {"q": "Қатеңді мойындау — әлсіздік пе, жауапкершілік пе?", "options": ["Жауапкершілік", "Әлсіздік", "Ұят"], "answer": 0, "why": "Қатені мойындау — ержүректік пен жауапкершілік."}, {"q": "Әділетсіздік көрсең не істейсің?", "options": ["Тура айтып, әлсізге көмектесемін", "Көрмегенсіп өтемін", "Күштінің жағына шығамын"], "answer": 0, "why": "Әділдік — әділетсіздікке үнсіз қарамау."}];
+let order=[], cur=0, score=0, answered=false, sound=true, actx=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function beep(freq,dur,type){
+  if(!sound)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type||'sine';o.frequency.value=freq;o.connect(g);g.connect(actx.destination);
+    g.gain.setValueAtTime(.18,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dur);
+    o.start();o.stop(actx.currentTime+dur);}catch(e){}
+}
+function okSound(){beep(660,.12);setTimeout(()=>beep(880,.18),120);}
+function noSound(){beep(200,.25,'square');}
+
+function startGame(){
+  order=shuffle([...Array(QUIZ.length).keys()]);
+  cur=0;score=0;
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion(){
+  answered=false;
+  const q=QUIZ[order[cur]];
+  document.getElementById('qnum').textContent=(cur+1)+' / '+QUIZ.length;
+  document.getElementById('score').textContent=score+' ұпай';
+  document.getElementById('bar').style.width=((cur)/QUIZ.length*100)+'%';
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('feedback').className='fb';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('nextBtn').classList.add('hidden');
+  const opts=document.getElementById('options');opts.innerHTML='';
+  const idx=shuffle([...Array(q.options.length).keys()]);
+  idx.forEach(i=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=q.options[i];
+    b.onclick=()=>choose(b,i===q.answer,q);
+    opts.appendChild(b);
+  });
+}
+function choose(btn,correct,q){
+  if(answered)return;answered=true;
+  const all=document.querySelectorAll('.opt');
+  all.forEach(o=>o.classList.add('disabled'));
+  const fb=document.getElementById('feedback');
+  if(correct){
+    btn.classList.add('correct');score+=10;okSound();
+    fb.className='fb ok';fb.textContent='✅ Дұрыс! '+q.why;
+  }else{
+    btn.classList.add('wrong');noSound();
+    all.forEach(o=>{if(o.textContent===q.options[q.answer])o.classList.add('correct');});
+    fb.className='fb no';fb.textContent='❌ Қате. Дұрыс жауабы: «'+q.options[q.answer]+'». '+q.why;
+  }
+  document.getElementById('score').textContent=score+' ұпай';
+  document.getElementById('bar').style.width=((cur+1)/QUIZ.length*100)+'%';
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextQuestion(){
+  cur++;
+  if(cur>=QUIZ.length){showResult();}else{renderQuestion();}
+}
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result');r.classList.remove('hidden');
+  document.getElementById('rScore').textContent=score+' / 100 ұпай';
+  let msg,em;
+  if(score>=90){em='🏆';msg='Керемет! Сен бұл тақырыпты тамаша меңгергенсің!';}
+  else if(score>=70){em='🌟';msg='Жарайсың! Нәтижең жақсы, аз ғана қайталау жеткілікті.';}
+  else if(score>=50){em='👍';msg='Жаман емес! Тақырыпты тағы бір қарап шықсаң, одан да жақсы боласың.';}
+  else{em='📚';msg='Қайталап көрейік — әр сұрақтан жаңа нәрсе үйренеміз!';}
+  document.getElementById('rEmoji').textContent=em;
+  document.getElementById('rMsg').textContent=msg;
+  if(score>=70){okSound();confetti();}
+}
+function confetti(){
+  const em=['🎉','⭐','🎊','✨','🥳'];const card=document.querySelector('.card');
+  for(let i=0;i<30;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.textContent=em[Math.floor(Math.random()*em.length)];
+    c.style.left=Math.random()*100+'%';
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    c.style.animationDelay=(Math.random()*.6)+'s';
+    card.appendChild(c);setTimeout(()=>c.remove(),4600);
+  }
+}
+function restart(){startGame();}
+function toggleSound(){sound=!sound;document.getElementById('sndBtn').textContent=sound?'🔊':'🔇';}
+</script>
+</body>
+</html>

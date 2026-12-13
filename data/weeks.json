@@ -1,0 +1,2716 @@
+[
+ {
+  "n": 1,
+  "month": "Қыркүйек",
+  "week": 1,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Білім — қымбат қазына, қанағат тұтпа азына",
+  "promise": "Күн сайын үй тапсырмасын бір уақытта, бір орында орындауға",
+  "question": "«Бүгін не жаңа үйрендің?»",
+  "start": "2026-09-01",
+  "end": "2026-09-04",
+  "dates": "1–4 қыркүйек",
+  "lessonDate": "2026-09-01",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-08-31",
+    "holiday": "Оқу жылы басталмаған",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-09-01",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мынандай адамды табыңыз"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-09-02",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қос шеңберде танысу"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-09-03",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Екі лагерь"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-09-04",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Білімге құштарлық",
+    "href": "oiyndar/qyrkuiek-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Білім — қазына викторинасы",
+    "href": "oiyndar/qyrkuiek-1-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Еңбекқорлық ойыны",
+    "href": "oiyndar/enbekqorlyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 2,
+  "month": "Қыркүйек",
+  "week": 2,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Жанұям — қорғаным, ата-анам — тірегім!",
+  "promise": "Үйде бір міндетті (ыдыс жуу, орнымды жинау) өзім орындауға",
+  "question": "«Бүгін үйде кімге қалай көмектестің?»",
+  "start": "2026-09-07",
+  "end": "2026-09-11",
+  "dates": "7–11 қыркүйек",
+  "lessonDate": "2026-09-07",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-09-07",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Аяқталмаған сөйлем"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-09-08",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жылдам фото"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-09-09",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Үй шаруасы эстафетасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-09-10",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Калейдоскоп"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-09-11",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Үйдегі сүйеніш",
+    "href": "oiyndar/qyrkuiek-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Отбасы — тірек викторинасы",
+    "href": "oiyndar/qyrkuiek-2-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Еңбекқорлық ойыны",
+    "href": "oiyndar/enbekqorlyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 3,
+  "month": "Қыркүйек",
+  "week": 3,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Ақырын жүріп анық бас, еңбегің кетпес далаға!",
+  "promise": "Бір тапсырманы асықпай, мұқият, қатесіз орындауға",
+  "question": "«Бүгін қай ісіңді асықпай істедің?»",
+  "start": "2026-09-14",
+  "end": "2026-09-18",
+  "dates": "14–18 қыркүйек",
+  "lessonDate": "2026-09-14",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-09-14",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Дарабоз"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-09-15",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Құмырсқа илеуі"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-09-16",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Шебердің қолы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-09-17",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Екі қолды жұмысқа жұмылдыру"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-09-18",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Асықпай, сапалы істеу",
+    "href": "oiyndar/qyrkuiek-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Мұқият еңбек викторинасы",
+    "href": "oiyndar/qyrkuiek-3-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Еңбекқорлық ойыны",
+    "href": "oiyndar/enbekqorlyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 4,
+  "month": "Қыркүйек",
+  "week": 4,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Еңбек — жай ғана қызмет емес, адам болмысының айнасы.",
+  "promise": "Бастаған ісімді аяғына дейін жеткізуге",
+  "question": "«Бүгін қандай істі аяқтадың? Қайсысы қиын болды?»",
+  "start": "2026-09-21",
+  "end": "2026-09-25",
+  "dates": "21–25 қыркүйек",
+  "lessonDate": "2026-09-21",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-09-21",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мамандық таңдау"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-09-22",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мамандықты қимылмен көрсет"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-09-23",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Еңбек эстафетасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-09-24",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Табыс баспалдағы"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-09-25",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Еңбек — мінез айнасы",
+    "href": "oiyndar/qyrkuiek-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Бастаған істі аяқтау викторинасы",
+    "href": "oiyndar/qyrkuiek-4-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Еңбекқорлық ойыны",
+    "href": "oiyndar/enbekqorlyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 5,
+  "month": "Қазан",
+  "week": 1,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Ел-жұртымның бақыты аталатын, сөнбесін мәңгі сенің, Отан, атың!",
+  "promise": "Туған елім туралы бір жаңа дерек үйреніп, отбасыма айтып беруге",
+  "question": "«Бүгін елімізге қатысты не білдің?»",
+  "start": "2026-09-28",
+  "end": "2026-10-02",
+  "dates": "28 қыркүйек – 2 қазан",
+  "lessonDate": "2026-09-28",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-09-28",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Көршіңмен талқыла"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-09-29",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Орамал тастау"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-09-30",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Сақина салу"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-10-01",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Тұлғаны танып біл"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-10-02",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Отанның бақытына үлес",
+    "href": "oiyndar/qazan-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Отан викторинасы",
+    "href": "oiyndar/qazan-1-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Отаншылдық ойыны",
+    "href": "oiyndar/otanshyldyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 6,
+  "month": "Қазан",
+  "week": 2,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Туған жердей жер болмас, туған елдей ел болмас!",
+  "promise": "Тұрған жерімнің (аула, мектеп) тазалығына үлес қосуға",
+  "question": "«Бүгін айналаңды тазалауға не істедің?»",
+  "start": "2026-10-05",
+  "end": "2026-10-09",
+  "dates": "5–9 қазан",
+  "lessonDate": "2026-10-05",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-10-05",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ақындар мен жазушылар"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-10-06",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бес тас"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-10-07",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Туған өлке картасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-10-08",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Соқыр теке"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-10-09",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Өлкеңді тану",
+    "href": "oiyndar/qazan-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Туған жер викторинасы",
+    "href": "oiyndar/qazan-2-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Отаншылдық ойыны",
+    "href": "oiyndar/otanshyldyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 7,
+  "month": "Қазан",
+  "week": 3,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Отанды сүю — отбасынан басталады!",
+  "promise": "Отбасымның үлкенімен 10 минут әңгімелесіп, оның әңгімесін тыңдауға",
+  "question": "«Үлкендердің қандай әңгімесі есіңде қалды?»",
+  "start": "2026-10-12",
+  "end": "2026-10-16",
+  "dates": "12–16 қазан",
+  "lessonDate": "2026-10-12",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-10-12",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Нан туралы мақалдар"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-10-13",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Шежіре эстафетасы"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-10-14",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Киіз үй құрастыр"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-10-15",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ән шырқау"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-10-16",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Үйдегі отаншылдық",
+    "href": "oiyndar/qazan-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Отбасы мен Отан викторинасы",
+    "href": "oiyndar/qazan-3-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Отаншылдық ойыны",
+    "href": "oiyndar/otanshyldyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 8,
+  "month": "Қазан",
+  "week": 4,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Отаным — алтын бесігім!",
+  "promise": "Отан туралы бір мақал-мәтелді үйреніп, мағынасын үйде түсіндіруге",
+  "question": "«Бұл мақал не туралы деп ойлайсың?»",
+  "start": "2026-10-19",
+  "end": "2026-10-23",
+  "dates": "19–23 қазан",
+  "lessonDate": "2026-10-19",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-10-19",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мен кіммін?"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-10-20",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Рәміздер пазлы"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-10-21",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Республика уақыт таспасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-10-22",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Әнұран әдебі"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-10-23",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Тәуелсіз елдің азаматы",
+    "href": "oiyndar/qazan-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Республика күні викторинасы",
+    "href": "oiyndar/qazan-4-viktorina.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Отаншылдық ойыны",
+    "href": "oiyndar/otanshyldyq-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 9,
+  "month": "Қараша",
+  "week": 1,
+  "value": "Әділдік және жауапкершілік",
+  "quote": "Әділдік пен жауапкершілік — біртұтас ұғым!",
+  "promise": "Қателігімді көрсем, оны мойындап, түзетуге",
+  "question": "«Бүгін қандай қатені түзеттің?»",
+  "start": "2026-11-02",
+  "end": "2026-11-06",
+  "dates": "2–6 қараша",
+  "lessonDate": "2026-11-02",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-11-02",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Балалар философиясы"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-11-03",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Құндылықтар спектрі"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-11-04",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бұрыштар тәсілі"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-11-05",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Айналмалы бекеттер"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-11-06",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Қатені мойындау",
+    "href": "oiyndar/qarasha-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Әділдік пен жауапкершілік викторинасы",
+    "href": "oiyndar/adildik-jauapkershilik-viktorinasy-qarasha-1.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 10,
+  "month": "Қараша",
+  "week": 2,
+  "value": "Әділдік және жауапкершілік",
+  "quote": "Тура биде туған жоқ!",
+  "promise": "Біреуді кінәлаудан бұрын екі жақты да тыңдауға",
+  "question": "«Бүгін біреуді бірден кінәламай тыңдадың ба?»",
+  "start": "2026-11-09",
+  "end": "2026-11-13",
+  "dates": "9–13 қараша",
+  "lessonDate": "2026-11-09",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-11-09",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жүз теңге"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-11-10",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Әділ таразы"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-11-11",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Екі жақты тыңда"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-11-12",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Би кеңесі"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-11-13",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Бидің тура төрелігі",
+    "href": "oiyndar/qarasha-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "«Тура биде туған жоқ» викторинасы",
+    "href": "oiyndar/tura-bi-viktorinasy-qarasha-2.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 11,
+  "month": "Қараша",
+  "week": 3,
+  "value": "Әділдік және жауапкершілік",
+  "quote": "Жауапкершілік — адамгершілік қасиеттің көрінісі",
+  "promise": "Берген уәдемді уақытында орындауға",
+  "question": "«Бүгін қандай уәдеңді орындадың?»",
+  "start": "2026-11-16",
+  "end": "2026-11-20",
+  "dates": "16–20 қараша",
+  "lessonDate": "2026-11-16",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-11-16",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жақсылық тамшысы"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-11-17",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қарама-қарсы саптар"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-11-18",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Біз де"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-11-19",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Сұрақты ұстап ал!"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-11-20",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Адамгершілік пен жауапты іс",
+    "href": "oiyndar/qarasha-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Жауапкершілік және адамгершілік викторинасы",
+    "href": "oiyndar/jauapkershilik-adamgershilik-viktorinasy-qarasha-3.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 12,
+  "month": "Қараша",
+  "week": 4,
+  "value": "Әділдік және жауапкершілік",
+  "quote": "Әділетте берік болсаң аяғың таймайды!",
+  "promise": "Ережені бұзбай, дұрысын айтуға (өтірік айтпауға)",
+  "question": "«Бүгін қай жерде әділ болуға тырыстың?»",
+  "start": "2026-11-23",
+  "end": "2026-11-27",
+  "dates": "23–27 қараша",
+  "lessonDate": "2026-11-23",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-11-23",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Әділ төреші"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-11-24",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Әділ эстафета"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-11-25",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бір қадам алға"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-11-26",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Таймайтын жол"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-11-27",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Әділдікте тұрақтылық",
+    "href": "oiyndar/qarasha-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Әділдік викторинасы",
+    "href": "oiyndar/adildik-viktorinasy.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 13,
+  "month": "Желтоқсан",
+  "week": 1,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Бірлігі күшті ел озады",
+  "promise": "Бір сыныптасыма көмектесуге немесе жаңа досты ойынға қосуға",
+  "question": "«Бүгін кімге көмектестің? Кімді қостың?»",
+  "start": "2026-11-30",
+  "end": "2026-12-04",
+  "dates": "30 қараша – 4 желтоқсан",
+  "lessonDate": "2026-11-30",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-11-30",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ортақ мақал"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-12-01",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Үзілмейтін тізбек"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-12-02",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Үнсіз қатар"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-12-03",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Шарды бірге апар"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-12-04",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Апталық ойын",
+    "title": "Бірге — күшті",
+    "href": "oiyndar/zheltoqsan-1-apta-oiyny.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Бірлік викторинасы",
+    "href": "oiyndar/zheltoqsan-1-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 14,
+  "month": "Желтоқсан",
+  "week": 2,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Ынтымақ жүрген жерде ырыс бірге жүреді",
+  "promise": "Дау туса, ұрыспай келісім табуға",
+  "question": "«Бүгін келісім табу қиын болған сәт болды ма?»",
+  "start": "2026-12-07",
+  "end": "2026-12-11",
+  "dates": "7–11 желтоқсан",
+  "lessonDate": "2026-12-07",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-12-07",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жылы сөз шеңбері"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-12-08",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Тату шеңбер"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-12-09",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жол көрсетуші"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-12-10",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қол соғу толқыны"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-12-11",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Апталық ойын",
+    "title": "Ынтымақтың құпиясы",
+    "href": "oiyndar/zheltoqsan-2-apta-oiyny.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Ынтымақ викторинасы",
+    "href": "oiyndar/zheltoqsan-2-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 15,
+  "month": "Желтоқсан",
+  "week": 3,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Бірлік болмай тірлік болмас",
+  "promise": "Топтық жұмыста өз міндетімді толық орындауға",
+  "question": "«Бүгін ортақ іске қандай үлес қостың?»",
+  "start": "2026-12-14",
+  "end": "2026-12-18",
+  "dates": "14–18 желтоқсан",
+  "lessonDate": "2026-12-14",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-12-14",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ортақ әңгіме"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-12-15",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бірге мұнара"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-12-16",
+    "holiday": "Тәуелсіздік күні",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-12-17",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Таяқшаны түсірме"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-12-18",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Апталық ойын",
+    "title": "Бірлік — тірліктің негізі",
+    "href": "oiyndar/zheltoqsan-3-apta-oiyny.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Бірлік — тірлік викторинасы",
+    "href": "oiyndar/birlik-tirlik-viktorinasy.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 16,
+  "month": "Желтоқсан",
+  "week": 4,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Ынтымақ — бұзылмайтын қорған",
+  "promise": "Сыныптасым туралы жақсы сөз айтуға, ғайбат айтпауға",
+  "question": "«Бүгін біреуге қандай жылы сөз айттың?»",
+  "start": "2026-12-21",
+  "end": "2026-12-25",
+  "dates": "21–25 желтоқсан",
+  "lessonDate": "2026-12-21",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2026-12-21",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Алғыс хаттары"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2026-12-22",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Екеуміз бірге"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2026-12-23",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мақалды іздеп тап"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2026-12-24",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Біздің қорған"
+   },
+   {
+    "name": "Жұма",
+    "date": "2026-12-25",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Апталық ойын",
+    "title": "Ынтымақ қорғаны",
+    "href": "oiyndar/zheltoqsan-4-apta-oiyny.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Ынтымақ — қорған викторинасы",
+    "href": "oiyndar/yntymak-qorgan-viktorinasy.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 17,
+  "month": "Қаңтар",
+  "week": 1,
+  "value": "Заң және тәртіп",
+  "quote": "Талап бар жерде тәртіп бар",
+  "promise": "Сабаққа уақытында келіп, құралдарымды алдын ала дайындауға",
+  "question": "«Ертеңгі сабаққа қалай дайындалдың?»",
+  "start": "2027-01-11",
+  "end": "2027-01-15",
+  "dates": "11–15 қаңтар",
+  "lessonDate": "2027-01-11",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-01-11",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Нұсқауды орында"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-01-12",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бағдаршам"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-01-13",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ереже эстафетасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-01-14",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ең зейінді"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-01-15",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Уақытында дайын болу",
+    "href": "oiyndar/qantar-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Талап пен ереже",
+    "href": "oiyndar/qantar-1-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Тәртіп сақшылары",
+    "href": "oiyndar/zan-tartip-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 18,
+  "month": "Қаңтар",
+  "week": 2,
+  "value": "Заң және тәртіп",
+  "quote": "Тәртіп — тәрбие бастауы",
+  "promise": "Сабақта басқаны бөлмей, қол көтеріп сөйлеуге",
+  "question": "«Бүгін сабақта өзіңді қалай ұстадың?»",
+  "start": "2027-01-18",
+  "end": "2027-01-22",
+  "dates": "18–22 қаңтар",
+  "lessonDate": "2027-01-18",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-01-18",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қолыңды төмен ұста"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-01-19",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Өзгертулерді тап!"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-01-20",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Сәлемдесу әдебі"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-01-21",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қателескен мұғалім"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-01-22",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Әдеп пен өзін ұстау",
+    "href": "oiyndar/qantar-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Әдеп пен тәртіп",
+    "href": "oiyndar/qantar-2-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Тәртіп сақшылары",
+    "href": "oiyndar/zan-tartip-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 19,
+  "month": "Қаңтар",
+  "week": 3,
+  "value": "Заң және тәртіп",
+  "quote": "Әділ заң — аспан тірегі",
+  "promise": "Мектеп ережесінің біреуін таңдап, апта бойы бұзбауға",
+  "question": "«Қай ережені таңдадың, ол не үшін керек?»",
+  "start": "2027-01-25",
+  "end": "2027-01-29",
+  "dates": "25–29 қаңтар",
+  "lessonDate": "2027-01-25",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-01-25",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Рөлдік ойын"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-01-26",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Құқық па, міндет пе?"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-01-27",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бір ереже — бір көрініс"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-01-28",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Кезек сақта"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-01-29",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Құқық пен міндет",
+    "href": "oiyndar/qantar-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Заң және құқық",
+    "href": "oiyndar/qantar-3-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Тәртіп сақшылары",
+    "href": "oiyndar/zan-tartip-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 20,
+  "month": "Қаңтар",
+  "week": 4,
+  "value": "Заң және тәртіп",
+  "quote": "Тәртіпсіз ел болмайды",
+  "promise": "Қоғамдық орында (көшеде, көлікте) тәртіпті сақтауға",
+  "question": "«Бүгін қоғамдық орында қандай ережені сақтадың?»",
+  "start": null,
+  "end": null,
+  "dates": "Резерв апта, күні белгіленбеген",
+  "lessonDate": null,
+  "days": [],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Қоғамдық орындағы тәртіп",
+    "href": "oiyndar/qantar-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Қоғамдық тәртіп",
+    "href": "oiyndar/qantar-4-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": {
+    "kind": "Айдың ойыны",
+    "title": "Тәртіп сақшылары",
+    "href": "oiyndar/zan-tartip-oiyny.html",
+    "local": true
+   }
+  }
+ },
+ {
+  "n": 21,
+  "month": "Ақпан",
+  "week": 1,
+  "value": "Жасампаздық және жаңашылдық",
+  "quote": "Жасампаздық — бәрімізге өнеге",
+  "promise": "Бір пайдалы іс жасап (жасау, жөндеу, жинау), басқаға үлгі болуға",
+  "question": "«Бүгін қандай пайдалы іс жасадың?»",
+  "start": "2027-02-01",
+  "end": "2027-02-05",
+  "dates": "1–5 ақпан",
+  "lessonDate": "2027-02-01",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-02-01",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жаңалық ашамыз"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-02-02",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Тірі мүсін"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-02-03",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ғажайып көрме"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-02-04",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жаңа ойын ойлап тап"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-02-05",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Пайдалы іс жасау",
+    "href": "oiyndar/aqpan-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Жасампаз адам ойыны",
+    "href": "oiyndar/aqpan-1-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 22,
+  "month": "Ақпан",
+  "week": 2,
+  "value": "Жасампаздық және жаңашылдық",
+  "quote": "Шығармашыл бала — ойлы бала",
+  "promise": "Бір тапсырманы әдеттегіден басқаша тәсілмен орындауға",
+  "question": "«Бүгін қандай жаңа тәсіл ойлап таптың?»",
+  "start": "2027-02-08",
+  "end": "2027-02-12",
+  "dates": "8–12 ақпан",
+  "lessonDate": "2027-02-08",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-02-08",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ойлаудың алты қалпағы"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-02-09",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Егер..., онда не болар еді?"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-02-10",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Сөздерден әңгіме эстафетасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-02-11",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Асық ату"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-02-12",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Шығармашыл ойлау",
+    "href": "oiyndar/aqpan-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Шығармашыл ой ойыны",
+    "href": "oiyndar/aqpan-2-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 23,
+  "month": "Ақпан",
+  "week": 3,
+  "value": "Жасампаздық және жаңашылдық",
+  "quote": "Өнерлі бала өрге жүзер",
+  "promise": "Бір өнерге (сурет, ән, қолөнер) күн сайын 10 минут бөлуге",
+  "question": "«Бүгін өнерің бойынша не істедің?»",
+  "start": "2027-02-15",
+  "end": "2027-02-19",
+  "dates": "15–19 ақпан",
+  "lessonDate": "2027-02-15",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-02-15",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Диаманта"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-02-16",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ұйқасын тап! эстафетасы"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-02-17",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Құпиясы жоқ қабырға"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-02-18",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ырғақ оркестрі"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-02-19",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Өнер мен талант",
+    "href": "oiyndar/aqpan-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Өнер — өрге бастар жол ойыны",
+    "href": "oiyndar/aqpan-3-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 24,
+  "month": "Ақпан",
+  "week": 4,
+  "value": "Жасампаздық және жаңашылдық",
+  "quote": "Жаңашылдық — заман талабы",
+  "promise": "Жаңа бір дағды немесе құралды үйреніп, үйдегілерге көрсетуге",
+  "question": "«Бүгін маған не үйреттің?»",
+  "start": "2027-02-22",
+  "end": "2027-02-26",
+  "dates": "22–26 ақпан",
+  "lessonDate": "2027-02-22",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-02-22",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Кері ой қозғау"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-02-23",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Өнертапқыштар жәрмеңкесі"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-02-24",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қағаз ұшақ сынағы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-02-25",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жетістік ағашы"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-02-26",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Жаңаны меңгеру",
+    "href": "oiyndar/aqpan-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Жаңашылдық ойыны",
+    "href": "oiyndar/aqpan-4-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 25,
+  "month": "Наурыз",
+  "week": 1,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Патриотизм — ата-анаңды құрметтей білуің...",
+  "promise": "Ата-анама құрмет көрсетуге: сөзін бөлмеуге, көмектесуге",
+  "question": "«Бүгін ата-анаңа қандай құрмет көрсеттің?»",
+  "start": "2027-03-01",
+  "end": "2027-03-05",
+  "dates": "1–5 наурыз",
+  "lessonDate": "2027-03-01",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-03-01",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Сүйікті адамыңа тілегенді өзгелерге тіле!"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-03-02",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Қос шеңбердегі комплименттер"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-03-03",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Айна"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-03-04",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Шеңбердегі доп"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-03-05",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Ата-анаға құрмет",
+    "href": "oiyndar/nauryz-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Алғыс пен құрмет",
+    "href": "oiyndar/nauryz-1-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 26,
+  "month": "Наурыз",
+  "week": 2,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Тәуелсіздік — тәтті сөз ғана емес, ұлттық жауапкершілік",
+  "promise": "Өз міндетімді адал орындауға, ана тілімде таза сөйлеуге",
+  "question": "«Бүгін өз міндетіңді қалай атқардың?»",
+  "start": "2027-03-08",
+  "end": "2027-03-12",
+  "dates": "8–12 наурыз",
+  "lessonDate": "2027-03-09",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-03-08",
+    "holiday": "Халықаралық әйелдер күні",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-03-09",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ана тілі эстафетасы"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-03-10",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ел байлығы бекеттері"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-03-11",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ұран жаз"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-03-12",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Тәуелсіздікке жауапкершілік",
+    "href": "oiyndar/nauryz-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Тәуелсіздік пен жауапкершілік",
+    "href": "oiyndar/nauryz-2-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 27,
+  "month": "Наурыз",
+  "week": 3,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Ар-намыс қана тәуелсіздікке тірек бола алады",
+  "promise": "Өтірік айтпауға, көшіруге бармауға",
+  "question": "«Бүгін шындықты айту қиын болған сәт болды ма?»",
+  "start": "2027-03-15",
+  "end": "2027-03-19",
+  "dates": "15–19 наурыз",
+  "lessonDate": "2027-03-15",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-03-15",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Аквариум"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-03-16",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Шындық па, жалған ба?"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-03-17",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Тура жол"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-03-18",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Тоғызқұмалақ"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-03-19",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Ар-намыс пен адалдық",
+    "href": "oiyndar/nauryz-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Ар-намыс пен Конституция",
+    "href": "oiyndar/nauryz-3-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 28,
+  "month": "Наурыз",
+  "week": 4,
+  "value": "Тәуелсіздік және отаншылдық",
+  "quote": "Патриотизмі жоқ халық жаны жоқ тәнмен тең",
+  "promise": "Отан үшін бір кішкентай іс жасауға (аулаға қамқорлық, үлкенге көмек)",
+  "question": "«Елге пайда келтіру үшін не істедің?»",
+  "start": "2027-03-29",
+  "end": "2027-04-02",
+  "dates": "29 наурыз – 2 сәуір",
+  "lessonDate": "2027-03-29",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-03-29",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Наурызкөже: жеті дәм"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-03-30",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Наурыз тілектері"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-03-31",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ұлттық ойындар бекеттері"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-04-01",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Көктем келді"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-04-02",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Ел мен ұлттық құндылық",
+    "href": "oiyndar/nauryz-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Наурыз — ұлттық құндылық",
+    "href": "oiyndar/nauryz-4-apta-oiyny.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 29,
+  "month": "Сәуір",
+  "week": 1,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Еңбек — қуаныш, жалқаулық — айырылмас азап.",
+  "promise": "Күнделікті бір ісімді кейінге қалдырмай, бірден орындауға",
+  "question": "«Бүгін қай істі кейінге қалдырмадың?»",
+  "start": "2027-04-05",
+  "end": "2027-04-09",
+  "dates": "5–9 сәуір",
+  "lessonDate": "2027-04-05",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-04-05",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Айқын мақсат қоя отырып"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-04-06",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Кейінге қалдырма"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-04-07",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ұшқыр қолдар"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-04-08",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бір минут — бір пайдалы іс"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-04-09",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Еріншектікті жеңу",
+    "href": "oiyndar/saur-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Адал еңбек викторинасы",
+    "href": "oiyndar/saur-1-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 30,
+  "month": "Сәуір",
+  "week": 2,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Көп еңбек еткенге бақыт басын иеді.",
+  "promise": "Қиын тапсырмаға қосымша уақыт бөліп, соңына жеткізуге",
+  "question": "«Бүгін ең қиын тапсырмаң қайсы болды?»",
+  "start": "2027-04-12",
+  "end": "2027-04-16",
+  "dates": "12–16 сәуір",
+  "lessonDate": "2027-04-12",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-04-12",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "SMART мақсат"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-04-13",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Тепе-теңдік сынағы"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-04-14",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бітпейтін тізбек"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-04-15",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жеңіске қадам"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-04-16",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Қиын істе шыдамдылық",
+    "href": "oiyndar/saur-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Табандылық викторинасы",
+    "href": "oiyndar/saur-2-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 31,
+  "month": "Сәуір",
+  "week": 3,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Болашағы зор мамандықтар жоқ, тек болашағы зор мамандар бар",
+  "promise": "Бір маманның жұмысы туралы білім алып, отбасыммен талқылауға",
+  "question": "«Қай мамандықтың жұмысы туралы білдің?»",
+  "start": "2027-04-19",
+  "end": "2027-04-23",
+  "dates": "19–23 сәуір",
+  "lessonDate": "2027-04-19",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-04-19",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Табыстылық ассоциациясы"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-04-20",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мамандар бекеттері"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-04-21",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мамандықты тап"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-04-22",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Болашақ маманмен сұхбат"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-04-23",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Болашақ мамандық",
+    "href": "oiyndar/saur-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Мамандық пен маман викторинасы",
+    "href": "oiyndar/saur-3-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 32,
+  "month": "Сәуір",
+  "week": 4,
+  "value": "Еңбекқорлық және кәсіби біліктілік",
+  "quote": "Білікті білім жинап кәсіп етер, білімнің дәмін татып өсіп өнер",
+  "promise": "Бір кітаптың бір тарауын (23.04 Кітап күніне орай) оқып, не түсінгенімді айтуға",
+  "question": "«Не оқыдың, не ұнады?»",
+  "start": "2027-04-26",
+  "end": "2027-04-30",
+  "dates": "26–30 сәуір",
+  "lessonDate": "2027-04-26",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-04-26",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жәшіктегі кітаптар"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-04-27",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Кейіпкерлер тірі суреті"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-04-28",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Кітап эстафетасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-04-29",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Кітап алмасу жәрмеңкесі"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-04-30",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Оқу арқылы өсу",
+    "href": "oiyndar/saur-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Кітап пен білім викторинасы",
+    "href": "oiyndar/saur-4-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 33,
+  "month": "Мамыр",
+  "week": 1,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Күннің көзі ортақ, жақсының сөзі ортақ",
+  "promise": "Күн сайын бір адамға жылы сөз айтуға",
+  "question": "«Бүгін кімге жылы сөз айттың?»",
+  "start": "2027-05-03",
+  "end": "2027-05-07",
+  "dates": "3–7 мамыр",
+  "lessonDate": "2027-05-04",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-05-03",
+    "holiday": "01.05 мерекесінен ауыстырылған демалыс",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-05-04",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Телетайп"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-05-05",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Сәлеметсің бе!"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-05-06",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": true,
+    "classGame": "Карусель"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-05-07",
+    "holiday": "Отан қорғаушы күні",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Жылы сөз бен ортақтық",
+    "href": "oiyndar/mamyr-1-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Бірлік пен жылы сөз викторинасы",
+    "href": "oiyndar/mamyr-1-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 34,
+  "month": "Мамыр",
+  "week": 2,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Бірлік жоқ болса ұйым жоқ, ұйым жоқ болса күнің жоқ",
+  "promise": "Сыныптың ортақ ісіне (көрме, жиын, тазалау) белсенді қатысуға",
+  "question": "«Ортақ іске қандай үлес қостың?»",
+  "start": "2027-05-10",
+  "end": "2027-05-14",
+  "dates": "10–14 мамыр",
+  "lessonDate": "2027-05-11",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-05-10",
+    "holiday": "09.05 мерекесінен ауыстырылған демалыс",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-05-11",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Әйнек арқылы сөйлесу"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-05-12",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Иық тірескен шеңбер"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-05-13",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Ардагерге гүл"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-05-14",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Ұйымшылдық",
+    "href": "oiyndar/mamyr-2-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Аманат пен ортақ іс викторинасы",
+    "href": "oiyndar/mamyr-2-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 35,
+  "month": "Мамыр",
+  "week": 3,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Жалғанда ойлап тұрсаң бірлік керек, бірлікті ойлау үшін тірлік керек.",
+  "promise": "Біреумен араздасып қалсам, бірінші болып татуласуға тырысуға",
+  "question": "«Бүгін кімді түсінуге тырыстың?»",
+  "start": "2027-05-17",
+  "end": "2027-05-21",
+  "dates": "17–21 мамыр",
+  "lessonDate": "2027-05-17",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-05-17",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Пазлдар"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-05-18",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Мадақтау"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-05-19",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Жағымды тілектер алқасы"
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-05-20",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Арқаға жазылған комплименттер"
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-05-21",
+    "holiday": "",
+    "lesson": false,
+    "weekly": false,
+    "quiz": true,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Түсіністік пен татулық",
+    "href": "oiyndar/mamyr-3-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Татуласу мен эмпатия викторинасы",
+    "href": "oiyndar/mamyr-3-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ },
+ {
+  "n": 36,
+  "month": "Мамыр",
+  "week": 4,
+  "value": "Бірлік және ынтымақ",
+  "quote": "Тату елге тыныштық пен тоқшылық нәсіп.",
+  "promise": "Оқу жылын қорытып, сыныптастарыма жақсы тілек айтуға",
+  "question": "«Осы жылда сыныптастарыңнан не үйрендің?»",
+  "start": "2027-05-24",
+  "end": "2027-05-25",
+  "dates": "24–25 мамыр",
+  "lessonDate": "2027-05-24",
+  "days": [
+   {
+    "name": "Дүйсенбі",
+    "date": "2027-05-24",
+    "holiday": "",
+    "lesson": true,
+    "weekly": true,
+    "quiz": false,
+    "classGame": "Бұл кім?"
+   },
+   {
+    "name": "Сейсенбі",
+    "date": "2027-05-25",
+    "holiday": "",
+    "lesson": false,
+    "weekly": true,
+    "quiz": true,
+    "classGame": "Мозаика: жыл естеліктері"
+   },
+   {
+    "name": "Сәрсенбі",
+    "date": "2027-05-26",
+    "holiday": "Жазғы каникул",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Бейсенбі",
+    "date": "2027-05-27",
+    "holiday": "Жазғы каникул",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   },
+   {
+    "name": "Жұма",
+    "date": "2027-05-28",
+    "holiday": "Жазғы каникул",
+    "lesson": false,
+    "weekly": false,
+    "quiz": false,
+    "classGame": ""
+   }
+  ],
+  "games": {
+   "weekly": {
+    "kind": "Шарды жарайық",
+    "title": "Жылды татулықпен аяқтау",
+    "href": "oiyndar/mamyr-4-apta-shar.html",
+    "local": true
+   },
+   "friday": {
+    "kind": "Викторина",
+    "title": "Тату сынып викторинасы",
+    "href": "oiyndar/mamyr-4-viktorina.html",
+    "local": true
+   },
+   "monthly": null
+  }
+ }
+]

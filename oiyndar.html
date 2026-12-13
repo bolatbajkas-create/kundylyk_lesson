@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ойындар — Құндылықтар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-page="games">
+<header class="top">
+  <div class="top-in">
+    <span class="brand">Құндылықтар</span>
+    <nav class="nav" aria-label="Негізгі мәзір">
+      <a href="index.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Осы апта</a>
+      <a href="jospar.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="long">9 айдың жоспары</span><span class="short">9 ай</span></a>
+      <a href="oiyndar.html" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="6"/><path d="M12 16v5"/></svg>Ойындар</a>
+      <a href="kmzh.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>ҚМЖ</a>
+    </nav>
+    <span class="school">5–9 сынып</span>
+  </div>
+</header>
+<main id="view"><p class="lead">Жүктелуде…</p></main>
+<noscript><p>Сайт JavaScript арқылы жұмыс істейді.</p></noscript>
+<template id="collection">
+  <div class="card no-print">
+    <p class="strong">Мектептің «Ойындар» жинағы (~290 әдіс-ойын) — барлық ойынның толық сипаттамасы.</p>  </div>
+</template>
+<script>
+  /* app.js бетті кейін салады: тақырып шыққанда блокты оның астына қоямыз. */
+  new MutationObserver((changes, observer) => {
+    const head = document.querySelector('#view > .head-text');
+    if (!head) return;
+    head.after(document.getElementById('collection').content.cloneNode(true));
+    observer.disconnect();
+  }).observe(document.getElementById('view'), { childList: true });
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
