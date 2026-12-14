@@ -269,7 +269,7 @@ function collectionView(collection) {
 
 function renderGames(weeks, kmzh, collection) {
   const current = currentWeek(weeks);
-  const filters = [['all', 'Барлығы'], ['extra', 'Қосымша ойындар'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы']];
+  const filters = [['all', 'Барлығы'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы']];
   let selected = 'all';
 
   const row = (type, when, game, isNow) => ({ type, when, game, isNow });
@@ -300,11 +300,6 @@ function renderGames(weeks, kmzh, collection) {
       <a class="btn" href="${esc(r.game.href)}" target="_blank" rel="noopener" aria-label="Ашу: ${esc(r.game.title)}">Ашу</a>
     </li>`).join('')}</ul>`;
 
-  /* апта кестесіне кірмейтін ойындар */
-  const extraView = () => `<section class="game-month"><h2>Қосымша ойындар</h2>
-    <p class="lead">Апта кестесіне кірмейді, мұғалім қажет кезде өзі қолданады.</p>
-    ${list(collection.extra.map((g) => row('extra', g.when, g, false)))}</section>`;
-
   const monthsView = () => months.map((m) => {
     const rows = m.rows.filter((r) => selected === 'all' || r.type === selected);
     return rows.length ? `<section class="game-month"><h2>${esc(m.name)}</h2>${list(rows)}</section>` : '';
@@ -312,8 +307,7 @@ function renderGames(weeks, kmzh, collection) {
 
   const draw = () => {
     for (const b of view.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b.dataset.filter === selected));
-    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection)
-      : selected === 'extra' ? extraView() : monthsView();
+    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection) : monthsView();
   };
 
   view.querySelector('.filters').addEventListener('click', (e) => {
