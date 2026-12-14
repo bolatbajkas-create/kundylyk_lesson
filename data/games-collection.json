@@ -660,5 +660,31 @@
     ]
    ]
   }
+ ],
+ "extra": [
+  {
+   "when": "Желтоқсан, 1-апта",
+   "kind": "Қосымша ойын",
+   "title": "Бірге — күшті",
+   "href": "oiyndar/qosymsha/zheltoqsan-1-apta-oiyny.html"
+  },
+  {
+   "when": "Желтоқсан, 2-апта",
+   "kind": "Қосымша ойын",
+   "title": "Ынтымақтың құпиясы",
+   "href": "oiyndar/qosymsha/zheltoqsan-2-apta-oiyny.html"
+  },
+  {
+   "when": "Желтоқсан, 3-апта",
+   "kind": "Қосымша ойын",
+   "title": "Бірлік — тірліктің негізі",
+   "href": "oiyndar/qosymsha/zheltoqsan-3-apta-oiyny.html"
+  },
+  {
+   "when": "Желтоқсан, 4-апта",
+   "kind": "Қосымша ойын",
+   "title": "Ынтымақ қорғаны",
+   "href": "oiyndar/qosymsha/zheltoqsan-4-apta-oiyny.html"
+  }
  ]
 }

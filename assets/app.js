@@ -52,11 +52,6 @@ function dayCard(day, week) {
     body += `<div class="stack"><span class="small">Сынып сағаты, 40 мин</span>
       <a class="link" href="kmzh.html?n=${week.n}">ҚМЖ №${week.n}: «${esc(week.lessonTitle)}»</a></div>`;
   }
-  if (day.weekly) {
-    const game = week.games.weekly;
-    body += `<div class="stack"><span class="small">Қызықты қоңырау, 15 мин</span>
-      ${gameLink(game, game.title)}${external(game)}</div>`;
-  }
   if (day.classGame) {
     body += `<div class="stack"><span class="small">Сынып ойыны, 15 мин</span>
       <a class="link" href="#card-${esc(day.name)}" data-card="card-${esc(day.name)}">${esc(day.classGame)}</a></div>`;
@@ -274,14 +269,13 @@ function collectionView(collection) {
 
 function renderGames(weeks, kmzh, collection) {
   const current = currentWeek(weeks);
-  const filters = [['all', 'Барлығы'], ['weekly', 'Дс–Бс ойындары'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы']];
+  const filters = [['all', 'Барлығы'], ['extra', 'Қосымша ойындар'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы']];
   let selected = 'all';
 
   const row = (type, when, game, isNow) => ({ type, when, game, isNow });
   const months = byMonth(weeks).map((m) => {
     const rows = [];
     for (const w of m.weeks) {
-      if (w.games.weekly) rows.push(row('weekly', `${w.week}-апта, Дс–Бс`, w.games.weekly, w.n === current.n));
       rows.push(row('quiz', `${w.week}-апта, жұма`, w.games.friday, w.n === current.n));
     }
     return { name: m.name, rows };
@@ -297,20 +291,29 @@ function renderGames(weeks, kmzh, collection) {
     </div>
     <div id="list" class="stack" style="gap:24px"></div>`;
 
+  const list = (rows) => `<ul class="games">${rows.map((r) => `
+    <li class="${r.isNow ? 'now' : ''}">
+      <span class="when">${esc(r.when)}</span>
+      <span class="tag ${r.type}">${esc(r.game.kind)}</span>
+      <span class="game-title">${esc(r.game.title)}</span>
+      ${external(r.game)}
+      <a class="btn" href="${esc(r.game.href)}" target="_blank" rel="noopener" aria-label="Ашу: ${esc(r.game.title)}">Ашу</a>
+    </li>`).join('')}</ul>`;
+
+  /* апта кестесіне кірмейтін ойындар */
+  const extraView = () => `<section class="game-month"><h2>Қосымша ойындар</h2>
+    <p class="lead">Апта кестесіне кірмейді, мұғалім қажет кезде өзі қолданады.</p>
+    ${list(collection.extra.map((g) => row('extra', g.when, g, false)))}</section>`;
+
+  const monthsView = () => months.map((m) => {
+    const rows = m.rows.filter((r) => selected === 'all' || r.type === selected);
+    return rows.length ? `<section class="game-month"><h2>${esc(m.name)}</h2>${list(rows)}</section>` : '';
+  }).join('');
+
   const draw = () => {
     for (const b of view.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b.dataset.filter === selected));
-    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection) : months.map((m) => {
-      const rows = m.rows.filter((r) => selected === 'all' || r.type === selected);
-      if (!rows.length) return '';
-      return `<section class="game-month"><h2>${esc(m.name)}</h2><ul class="games">${rows.map((r) => `
-        <li class="${r.isNow ? 'now' : ''}">
-          <span class="when">${esc(r.when)}</span>
-          <span class="tag ${r.type}">${esc(r.game.kind)}</span>
-          <span class="game-title">${esc(r.game.title)}</span>
-          ${external(r.game)}
-          <a class="btn" href="${esc(r.game.href)}" target="_blank" rel="noopener" aria-label="Ашу: ${esc(r.game.title)}">Ашу</a>
-        </li>`).join('')}</ul></section>`;
-    }).join('');
+    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection)
+      : selected === 'extra' ? extraView() : monthsView();
   };
 
   view.querySelector('.filters').addEventListener('click', (e) => {

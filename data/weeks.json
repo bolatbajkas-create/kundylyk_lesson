@@ -899,12 +899,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Апталық ойын",
-    "title": "Бірге — күшті",
-    "href": "oiyndar/zheltoqsan-1-apta-oiyny.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Бірлік викторинасы",
@@ -974,12 +969,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Апталық ойын",
-    "title": "Ынтымақтың құпиясы",
-    "href": "oiyndar/zheltoqsan-2-apta-oiyny.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Ынтымақ викторинасы",
@@ -1049,12 +1039,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Апталық ойын",
-    "title": "Бірлік — тірліктің негізі",
-    "href": "oiyndar/zheltoqsan-3-apta-oiyny.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Бірлік — тірлік викторинасы",
@@ -1124,12 +1109,7 @@
    }
   ],
   "games": {
-   "weekly": {
-    "kind": "Апталық ойын",
-    "title": "Ынтымақ қорғаны",
-    "href": "oiyndar/zheltoqsan-4-apta-oiyny.html",
-    "local": true
-   },
+   "weekly": null,
    "friday": {
     "kind": "Викторина",
     "title": "Ынтымақ — қорған викторинасы",
