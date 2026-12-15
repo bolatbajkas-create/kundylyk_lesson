@@ -6,7 +6,6 @@ const view = document.getElementById('view');
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const lower = (s) => s.toLocaleLowerCase('kk');
-/* Сөйлем ортасында тұрғандықтан бірінші әріп кішірейеді; «Отан» өзгермейді. */
 const midSentence = (s) => (s.startsWith('Отан') ? s : lower(s.charAt(0)) + s.slice(1));
 const pad = (n) => String(n).padStart(2, '0');
 const ddmm = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
@@ -39,6 +38,36 @@ function bar(stages) {
   return `<div class="bar" aria-hidden="true" style="grid-template-columns:${cols}">${'<span></span>'.repeat(stages.length)}</div>`;
 }
 
+/* ---------- ою-өрнек пен белгілер ---------- */
+
+/* Қошқар мүйіз жолағы; id әр жолаққа бөлек, әйтпесе SVG pattern қайталанып қалады. */
+function ornament(id) {
+  return `<svg class="oyu" width="100%" height="36" aria-hidden="true">
+    <defs><pattern id="${id}" width="64" height="36" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#E0A526" stroke-width="2" stroke-linecap="round">
+        <path d="M32 31 C32 23 20 25 16 19 C12 13 18 7 24 10 C29 12 28 18 23 17"/>
+        <path d="M32 31 C32 23 44 25 48 19 C52 13 46 7 40 10 C35 12 36 18 41 17"/>
+      </g>
+      <path d="M32 3 l3.5 3.5 -3.5 3.5 -3.5 -3.5z" fill="#E0A526"/>
+    </pattern></defs>
+    <rect width="100%" height="36" fill="url(#${id})"/>
+  </svg>`;
+}
+
+/* Логотип құндылық атауы бойынша таңдалады. Реті — оқу жылы бойынша (қыркүйектен ақпанға дейін). */
+const LOGOS = {
+  'Еңбекқорлық және кәсіби біліктілік': 'v05',
+  'Тәуелсіздік және отаншылдық': 'v01',
+  'Әділдік және жауапкершілік': 'v03',
+  'Бірлік және ынтымақ': 'v02',
+  'Заң және тәртіп': 'v04',
+  'Жасампаздық және жаңашылдық': 'v06',
+};
+
+function logo(value, size, alt = '') {
+  return LOGOS[value] ? `<img src="assets/logo/${LOGOS[value]}.png" width="${size}" height="${size}" alt="${esc(alt)}">` : '';
+}
+
 /* ---------- Осы апта ---------- */
 
 function dayCard(day, week) {
@@ -46,24 +75,26 @@ function dayCard(day, week) {
   const cls = ['day', day.holiday ? 'off' : '', isToday ? 'today' : ''].join(' ').trim();
   let body = '';
   if (day.holiday) {
-    body += `<p class="strong">${esc(day.holiday)}</p><p class="small">Оқу күні емес</p>`;
+    const label = day.holiday === 'Оқу жылы басталмаған' ? 'Оқу күні емес' : 'Демалыс';
+    body += `<div><p class="kicker teal">${label}</p><p>${esc(day.holiday)}</p></div>`;
   }
   if (day.lesson) {
-    body += `<div class="stack"><span class="small">Сынып сағаты, 40 мин</span>
+    body += `<div><p class="kicker red">Сынып сағаты, 40 мин</p>
       <a class="link" href="kmzh.html?n=${week.n}">ҚМЖ №${week.n}: «${esc(week.lessonTitle)}»</a></div>`;
   }
   if (day.classGame) {
-    body += `<div class="stack"><span class="small">Сынып ойыны, 15 мин</span>
+    body += `<div><p class="kicker">Қызықты қоңырау, 15 мин</p>
       <a class="link" href="#card-${esc(day.name)}" data-card="card-${esc(day.name)}">${esc(day.classGame)}</a></div>`;
   }
   if (day.quiz) {
     const game = week.games.friday;
-    body += `<div class="stack"><span class="small">HTML викторина</span>${gameLink(game, game.title)}${external(game)}</div>`;
+    body += `<div><p class="kicker red">Викторина</p><p>${esc(game.title)}</p>
+      <a class="btn navy" href="${esc(game.href)}" target="_blank" rel="noopener" aria-label="Ашу: ${esc(game.title)}">Ашу →</a></div>`;
   }
-  return `<div class="${cls}">
-    <div class="day-head"><span class="day-name">${esc(day.name)}</span><span class="small">${ddmm(day.date)}</span></div>
-    ${body}${isToday ? '<span class="today-mark">Бүгін</span>' : ''}
-  </div>`;
+  return `<article class="${cls}">
+    <div class="day-head"><h3 class="day-name">${esc(day.name)}</h3><span class="small">${ddmm(day.date)}</span></div>
+    ${isToday ? '<span class="badge">Бүгін</span>' : ''}${body}
+  </article>`;
 }
 
 /* ---------- күнделікті ойын карточкалары ---------- */
@@ -72,11 +103,12 @@ function dayCard(day, week) {
 const splitSections = (s) => s.replace(/ (?=(?:Не керек|Барысы|Қауіпсіздік \/ бағалау|Қорытынды \/ бағалау):)/g, '\n');
 
 function dailySection(daily, week) {
-  const cards = daily.cards.filter((c) => c.n === week.n);
+  const off = new Set(week.days.filter((d) => d.holiday).map((d) => d.name));
+  const cards = daily.cards.filter((c) => c.n === week.n && !off.has(c.day));
   const month = daily.months.find((m) => m.name === week.month);
   if (!cards.length || !month) return '';
   return `<section class="stack daily" style="gap:10px">
-    <h2>Күнделікті ойындар, 15 мин</h2>
+    <h2>Қызықты қоңырау, 15 мин</h2>
     ${cards.map((c) => `<details class="fold" id="card-${esc(c.day)}">
       <summary><span class="small">${esc(c.day)}</span><span class="strong">${esc(c.title)}</span><span class="small">${esc(c.place)}</span></summary>
       <p class="pre">${esc(splitSections(c.text))}</p>
@@ -101,6 +133,27 @@ view.addEventListener('click', (e) => {
   if (card) card.open = true;
 });
 
+/* Алты құндылық: ай мен апта нөмірі weeks.json-дағы алғашқы кездесуінен алынады. */
+function valuesSection(weeks, current) {
+  const cards = Object.keys(LOGOS).map((value) => {
+    const first = weeks.find((w) => w.value === value);
+    if (!first) return '';
+    const isNow = value === current.value;
+    return `<a class="value${isNow ? ' now' : ''}" href="index.html?apta=${isNow ? current.n : first.n}">
+      ${logo(value, 80)}
+      ${isNow ? '<span class="badge">Осы апта</span>' : `<span class="kicker">${esc(first.month)}</span>`}
+      <h3>${esc(value)}</h3>
+    </a>`;
+  }).join('');
+  return `<section class="band no-print">
+    <div class="wrap">
+      <h2>Алты құндылық</h2>
+      <p class="sub-lead">Оқу жылы бойы сынып сағатында талқыланатын бағыттар</p>
+      <div class="value-grid">${cards}</div>
+    </div>
+  </section>`;
+}
+
 function renderWeek(weeks, kmzh, daily) {
   const current = currentWeek(weeks);
   const week = pick(weeks, 'apta', current);
@@ -109,43 +162,72 @@ function renderWeek(weeks, kmzh, daily) {
   const { weekly, friday } = week.games;
 
   const schedule = week.days.length
-    ? `<section class="week-grid" aria-label="Апта кестесі">${week.days.map((d) => dayCard(d, week)).join('')}</section>`
-    : `<section class="card note"><h2>Резерв апта</h2><p>${esc(lesson.dateNote)}</p>
-       ${weekly ? gameLink(weekly, weekly.title) : ''}${gameLink(friday, friday.title)}</section>`;
+    ? `<div class="week-grid">${week.days.map((d) => dayCard(d, week)).join('')}</div>`
+    : `<div class="card note"><h3>Резерв апта</h3><p>${esc(lesson.dateNote)}</p>
+       ${weekly ? gameLink(weekly, weekly.title) : ''}${gameLink(friday, friday.title)}</div>`;
+
+  const weeklyStrip = weekly
+    ? `<div class="strip">
+        <div class="strip-text">${logo(week.value, 56)}<div><p class="kicker red">Апталық ойын</p><p class="strip-title">${esc(weekly.title)}</p></div></div>
+        ${gameLink(weekly, 'Ойынды ашу →', 'btn primary')}
+      </div>`
+    : '';
 
   const relative = week.n === current.n ? '' : '<a class="link no-print" href="index.html">Осы аптаға оралу</a>';
   document.title = `${week.month}, ${week.week}-апта — Құндылықтар`;
 
   view.innerHTML = `
-    <section class="head">
-      <div class="head-text">
-        <p class="lead">${esc(week.month)}, ${week.week}-апта, ${esc(week.dates)}. Айдың құндылығы: ${esc(lower(week.value))}</p>
-        <h1 class="quote-title">«${esc(week.quote)}»</h1>
-        ${relative}
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="hero-kicker">${esc(week.month)}, ${week.week}-апта${week.dates ? ' · ' + esc(week.dates) : ''}</p>
+          <h1>${esc(week.value)}</h1>
+          <p class="hero-quote">«${esc(week.quote)}»</p>
+          <div class="actions">
+            <a class="btn primary" href="kmzh.html?n=${week.n}">ҚМЖ №${week.n} ашу →</a>
+            <button class="btn" type="button" id="print">Басып шығару</button>
+          </div>
+          ${relative}
+          <div class="hero-cards">
+            <div class="hero-card">
+              <h2>Аптаның уәдесі</h2>
+              <p>«Мен осы аптада <span class="fill">${esc(midSentence(week.promise))}</span> жауаптымын»</p>
+              <p class="hint">Бұл тек бағыт. Оқушы уәдені өз сөзімен жазады.</p>
+            </div>
+            <div class="hero-card">
+              <h2>Үйдегі сұрақ</h2>
+              <p>${esc(week.question)}</p>
+            </div>
+          </div>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 280 280" aria-hidden="true">
+            <g fill="none" stroke="#E0A526">
+              <circle cx="140" cy="140" r="132" stroke-width="3"/>
+              <circle cx="140" cy="140" r="118" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/>
+              <circle cx="140" cy="140" r="104" stroke-width="1.5"/>
+            </g>
+            <circle cx="140" cy="140" r="96" fill="#F6F1E4"/>
+          </svg>
+          ${logo(week.value, 140, week.value + ' құндылығының белгісі')}
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn primary" href="kmzh.html?n=${week.n}">ҚМЖ №${week.n} ашу</a>
-        <button class="btn" type="button" id="print">Басып шығару</button>
-      </div>
+      ${ornament('oyu-top')}
     </section>
-    ${schedule}
-    ${dailySection(daily, week)}
-    <section class="two">
-      <div class="card">
+    <div class="wrap body">
+      <section class="stack" style="gap:24px">
+        <div class="sec-head"><h2>Апта кестесі</h2><p>Қызықты қоңырау — күн сайын 15 минут</p></div>
+        ${schedule}
+        ${weeklyStrip}
+      </section>
+      ${dailySection(daily, week)}
+      <section class="card">
         <h2>Сынып сағатының барысы</h2>
         ${bar(lesson.stages)}
         <ol class="steps">${lesson.stages.map((s) => `<li><b>${esc(s.name.replace(/^\d\.\s*/, ''))}, ${s.minutes} мин.</b>${s.topic ? ' ' + esc(s.topic) : ''}</li>`).join('')}</ol>
-      </div>
-      <div class="card">
-        <h2>Менің уәдем</h2>
-        <p class="promise">«Мен осы аптада <span>${esc(midSentence(week.promise))}</span> жауаптымын»</p>
-        <p class="small">Бұл тек бағыт. Оқушы уәдені өз сөзімен жазады.</p>
-        <div class="divider stack">
-          <span class="small">Үйде сұрауға болатын сұрақ</span>
-          <span class="strong">${esc(week.question)}</span>
-        </div>
-      </div>
-    </section>`;
+      </section>
+    </div>
+    ${valuesSection(weeks, current)}`;
 }
 
 /* ---------- ҚМЖ ---------- */
@@ -321,7 +403,9 @@ function renderGames(weeks, kmzh, collection) {
 
 /* ---------- футер (барлық бетке ортақ) ---------- */
 
-document.body.insertAdjacentHTML('beforeend', '<footer class="foot">Автор: Болат Байкас</footer>');
+document.body.insertAdjacentHTML('beforeend', `<footer class="foot">${ornament('oyu-bottom')}
+  <div class="wrap foot-in"><span>Құндылықтар · 2026–2027 оқу жылы</span><span>Сынып сағаты мен «Қызықты қоңырау» жоспары</span><span>Автор: Болат Байкас</span></div>
+</footer>`);
 
 /* ---------- іске қосу ---------- */
 
@@ -330,6 +414,9 @@ async function load(name) {
   if (!response.ok) throw new Error(name + ': ' + response.status);
   return response.json();
 }
+
+/* Басып шығару әдепкіде жабық (style.css), қосқыш ашық болса ғана рұқсат (assets/config.js) */
+if (window.CONFIG && window.CONFIG.allowPrint === true) document.body.classList.add('can-print');
 
 /* «Құрал» беті дайын HTML: оған дерек жүктелмейді */
 if (page !== 'kural') {
@@ -343,6 +430,6 @@ if (page !== 'kural') {
     })
     .catch((error) => {
       console.error(error);
-      view.innerHTML = '<section class="card note"><h2>Деректер жүктелмеді</h2><p>Сайтты файл ретінде емес, веб-сервер арқылы ашыңыз.</p></section>';
+      view.innerHTML = '<section class="card note wrap"><h2>Деректер жүктелмеді</h2><p>Сайтты файл ретінде емес, веб-сервер арқылы ашыңыз.</p></section>';
     });
 }
