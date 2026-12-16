@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Білім сайысы — Жасампаз адам</title>
+<link rel="icon" href="data:,">
+<script>
+/* ============================================================
+   СҰРАҚТАР — мұғалім осы тізімді өзгертеді.
+   q — сұрақ, a — ДҰРЫС жауап, w — үш қате жауап, why — түсіндірме.
+   Жауаптардың орны әр ойында өзі араласады.
+   ============================================================ */
+const QUESTIONS = [
+  { q: "«Жасампаздық — бәрімізге өнеге» дегенді қалай түсінесің?",
+    a: "Пайдалы іс жасаған адам өзгелерге үлгі болады",
+    w: ["Үлгі болу үшін тек көп сөйлеу керек", "Жасампаздық тек ересектердің қолынан келеді", "Біреу жасаған затты бұзу да өнеге"],
+    why: "Жасампаздық — пайдалы нәрсе жасау және оны өзгеге көрсету." },
+  { q: "Сыныптағы кітап сөресі құлап тұр. Жасампаз оқушы не істейді?",
+    a: "Сынып жетекшіден рұқсат алып, жөндеуге көмектеседі",
+    w: ["Біреу жөндегенше күтіп жүре береді", "Кітаптарды еденге тастап кетеді", "Суретке түсіріп, күліп қояды"],
+    why: "Бастама көтеру — жасампаздықтың басы." },
+  { q: "Қайсысы жасампаз іске жатады?",
+    a: "Сынған орындықты үлкендермен бірге жөндеу",
+    w: ["Партаға өз атыңды қашап жазу", "Дайын жұмысты өзімдікі деп көрсету", "Бос уақытта себепсіз телефон ақтару"],
+    why: "Жасампаз іс өзгеге пайда әкеледі." },
+  { q: "Үлкен жоба бастағың келеді, бірақ қиын көрінеді. Неден бастайсың?",
+    a: "Кішкентай қадамдарға бөліп, біріншісін орындаймын",
+    w: ["Бірден бас тартып, ұмытып кетемін", "Жоспарсыз бәрін бір күнде жасаймын", "Басқа біреу бастағанша күтемін"],
+    why: "Кішкентай қадам үлкен іске жеткізеді." },
+  { q: "Жасаған бұйымың бірінші рет шықпай қалды. Не істейсің?",
+    a: "Қатесін тауып, қайта жасап көремін",
+    w: ["Ашуланып, бәрін сындырамын", "Енді ешқашан ештеңе жасамаймын", "Құралды кінәлап, тастап кетемін"],
+    why: "Қате — үйренудің бір бөлігі." },
+  { q: "«Білім туралы» Заң бойынша білім алушының қандай құқығы бар?",
+    a: "Білім беру ұйымын басқаруға қатысу",
+    w: ["Мұғалімге баға қойып, жұмыстан шығару", "Сабақ кестесін жалғыз өзі өзгерту", "Ішкі тәртіпті орындамай жүру"],
+    why: "«Білім туралы» ҚР Заңы, 47-бап, 3-тармақтың 5) тармақшасы." },
+  { q: "Мектеп ауласын жақсарту үшін ең пайдалы ұсыныс қайсы?",
+    a: "Ағаш көшетін отырғызып, күтімін кезекпен бөлісу",
+    w: ["Аула туралы тек шағымданып жүру", "Ескі орындықтарды лақтырып тастау", "Барлық жұмысты аула сыпырушыға қалдыру"],
+    why: "Нақты жоспары бар ұсыныс орындалады." },
+  { q: "Досыңның идеясы саған қызық емес болып көрінді. Дұрыс жауап қайсы?",
+    a: "Тыңдап, оны жақсартатын ұсыныс айтамын",
+    w: ["«Түкке тұрмайды» деп бірден айтамын", "Сыртынан басқаларға келемеждеймін", "Идеясын өзімдікі етіп айтамын"],
+    why: "Өзгенің бастамасын қолдау да жасампаздық." },
+  { q: "Үйде жасампаз болудың бір мысалы қайсы?",
+    a: "Бос қораптан керек-жарақ салғыш жасау",
+    w: ["Жаңа затты себепсіз бұзып тастау", "Бөлмедегі шашылған затқа тиіспеу", "Бәрін ата-анадан сатып алдыру"],
+    why: "Қалдық затты пайдаға асыруға болады." },
+  { q: "Топ болып макет жасап жатырсыңдар. Қалай ұйымдастырған дұрыс?",
+    a: "Әркім бір міндет алып, бір-біріне көмектеседі",
+    w: ["Бір адам жасайды, қалғаны қарап отырады", "Бәрі бір бөлшекке таласады", "Ешкім жоспар құрмай, бірден кіріседі"],
+    why: "Ортақ іс міндет бөлінгенде жүреді." },
+  { q: "Жасаған пайдалы ісіңмен өзгеге қалай өнеге боласың?",
+    a: "Қалай жасағанымды көрсетіп, бірге жасауға шақырамын",
+    w: ["Мақтанып, басқаларды кемсітемін", "Ешкімге үйретпей жасырып қоямын", "Тек баға үшін ғана жасаймын"],
+    why: "Үлгі — істі бөлісу арқылы тарайды." },
+  { q: "«Бір пайдалы іс жасаймын» деген апта уәдесіне қайсысы сай?",
+    a: "Жыртылған кітаптың бетін желімдеу",
+    w: ["Пайдалы іс туралы тек ойлану", "Біреудің жасағанын тамашалау", "Уәдені келесі айға қалдыру"],
+    why: "Уәде нақты әрекетпен орындалады." }
+];
+
+/* Шешуші сұрақ — ұпай тең болғанда ғана шығады */
+const TIEBREAK =
+  { q: "Жасампаз адамға ең тән қасиет қайсы?",
+    a: "Бастама көтеріп, істі аяғына дейін жеткізу",
+    w: ["Бастаған ісін жиі тастап кету", "Дайын нәрсені ғана пайдалану", "Қиындықтан әрдайым қашу"],
+    why: "Бастау мен аяқтау — екеуі де маңызды." };
+
+const SECONDS = 20;
+const POINTS = 10;
+</script>
+<style>
+  :root { --blue:#1256c4; --blue-l:#e3eefd; --green:#0b6b34; --green-l:#e0f5e8; --ink:#14213d; --gold:#ffcf33; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); min-height: 100vh;
+         background: #eaf6ff radial-gradient(circle at 20px 20px, #d3ebfb 6px, transparent 7px) 0 0 / 64px 64px; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 3px solid var(--ink); border-radius: 16px; background: #fff; min-height: 48px; padding: 8px 14px; font-weight: 700;
+           touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .screen { display: none; max-width: 1240px; margin: 0 auto; padding: 12px; }
+  .screen.on { display: block; }
+  h1 { font-size: clamp(30px, 6vw, 56px); text-align: center; }
+  .card { background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 14px 18px; box-shadow: 0 6px 0 rgba(20,33,61,.18); }
+  .big { font-size: clamp(20px, 3vw, 28px); padding: 12px 36px; background: var(--gold); }
+  .center { text-align: center; }
+  .meta { text-align: center; font-size: 18px; font-weight: 600; margin: 4px 0 8px; }
+  .quote { text-align: center; font-size: clamp(18px, 2.4vw, 24px); font-weight: 700; color: var(--blue); }
+  .heroes { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 8vw, 90px); }
+  .heroes svg { width: clamp(90px, 14vw, 150px); height: auto; }
+  .rules { padding-left: 22px; font-size: 17px; line-height: 1.5; max-width: 760px; margin: 10px auto; }
+  .names { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+  .names label { font-weight: 700; display: grid; gap: 4px; }
+  .names input { border: 3px solid var(--blue); border-radius: 12px; padding: 8px 12px; min-height: 48px; font-size: 20px; width: 250px; max-width: 80vw; }
+  .names label + label input { border-color: var(--green); }
+
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+  .score { border-radius: 16px; color: #fff; padding: 6px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; min-width: 0; }
+  .score span { overflow-wrap: anywhere; }
+  .score b { font-size: 36px; }
+  .s0 { background: var(--blue); } .s1 { background: var(--green); }
+  .timer { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 7px solid var(--gold); font-size: 34px; font-weight: 800; }
+  .timer.low { border-color: #c62828; color: #c62828; }
+  .tools { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; font-weight: 700; }
+  .question { text-align: center; font-size: clamp(20px, 2.8vw, 34px); font-weight: 800; line-height: 1.25; min-height: 2.5em; display: grid; place-items: center; }
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .team { border-radius: 22px; padding: 10px; border: 3px solid; }
+  .team.t0 { background: var(--blue-l); border-color: var(--blue); } .team.t1 { background: var(--green-l); border-color: var(--green); }
+  .team h2 { font-size: 18px; text-align: center; margin-bottom: 8px; overflow-wrap: anywhere; }
+  .opts { display: grid; gap: 8px; }
+  .opt { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; font-size: clamp(15px, 1.9vw, 22px); min-height: 64px; line-height: 1.2; }
+  .opt kbd { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: #fff; font-size: 17px; font-weight: 800; font-style: normal; background: var(--blue); }
+  .t1 .opt kbd { background: var(--green); }
+  .opt.right { background: #b9f6ca; border-color: var(--green); }
+  .opt.wrong { background: #ffd0d0; border-color: #c62828; }
+  .opt.late { border-style: dashed; }
+  .state { text-align: center; font-weight: 800; min-height: 1.5em; margin-top: 6px; }
+  .reveal { margin-top: 10px; text-align: center; font-size: clamp(16px, 2vw, 21px); display: none; }
+  .reveal.on { display: block; }
+  .reveal button { margin-top: 8px; }
+  .paused .question, .paused .opts { visibility: hidden; }
+
+  .winner { font-size: clamp(24px, 4vw, 40px); font-weight: 800; text-align: center; margin: 8px 0; }
+  .finals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  ol.answers { padding-left: 24px; font-size: 17px; line-height: 1.4; }
+  ol.answers li { margin-bottom: 8px; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  #confetti i { position: absolute; top: -20px; width: 10px; height: 16px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) { #confetti { display: none; } }
+  @media (max-width: 600px) {
+    .screen { padding: 8px; }
+    .score { flex-direction: column; font-size: 14px; padding: 4px; }
+    .score b { font-size: 26px; }
+    .timer { width: 64px; height: 64px; font-size: 26px; border-width: 5px; }
+    .team { padding: 6px; }
+    .opt { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 4px; font-size: 14px; }
+    .opt kbd { width: 24px; height: 24px; font-size: 14px; }
+  }
+  @media (min-width: 900px) and (max-height: 820px) {
+    #play { padding-top: 6px; }
+    .score b { font-size: 30px; }
+    .timer { width: 62px; height: 62px; font-size: 26px; border-width: 5px; }
+    .tools { margin: 4px 0; }
+    #play .card { padding: 8px 14px; }
+    .question { font-size: 26px; min-height: 2.4em; }
+    .teams { margin-top: 6px; }
+    .team { padding: 6px 10px; }
+    .team h2 { margin-bottom: 4px; }
+    .opts { gap: 6px; }
+    .opt { min-height: 50px; padding: 4px 12px; font-size: 20px; }
+    .state { font-size: 15px; margin-top: 2px; }
+    .reveal { margin-top: 6px; font-size: 17px; }
+    .reveal button { margin-top: 4px; min-height: 48px; padding: 6px 30px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<section id="start" class="screen on">
+  <div class="heroes" id="heroes"></div>
+  <h1>Білім сайысы</h1>
+  <p class="meta">Пәні: Сынып сағаты · 5–9 сынып · Тақырыбы: «Жасампаз адам»</p>
+  <p class="quote">«Жасампаздық — бәрімізге өнеге»</p>
+  <p class="meta">«Қызықты қоңырау» · Жасампаздық және жаңашылдық айы</p>
+  <div class="card">
+    <ul class="rules">
+      <li>Екі команда бір сұраққа қатар жауап береді: бірінші дұрыс жауапқа +10 ұпай.</li>
+      <li>Қате жауап берген команда сол сұраққа қайта жауап бермейді.</li>
+      <li>Әр сұраққа 20 секунд. Ұпай тең болса, шешуші сұрақ шығады.</li>
+      <li>Пернелер: бірінші команда — 1, 2, 3, 4; екінші команда — 7, 8, 9, 0.</li>
+    </ul>
+    <div class="names">
+      <label>Бірінші команда<input id="name0" value="Көк команда" maxlength="24"></label>
+      <label>Екінші команда<input id="name1" value="Жасыл команда" maxlength="24"></label>
+    </div>
+    <p class="center"><button class="big" id="go">Бастау</button></p>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <div class="bar">
+    <div class="score s0"><span class="tname0"></span><b id="sc0">0</b></div>
+    <div class="timer" id="timer" role="timer">20</div>
+    <div class="score s1"><span class="tname1"></span><b id="sc1">0</b></div>
+  </div>
+  <div class="tools">
+    <span id="num"></span>
+    <button id="pause">⏸ Кідірту</button>
+    <button id="mute">🔊 Дыбыс</button>
+  </div>
+  <div id="board">
+    <div class="card question" id="question"></div>
+    <div class="teams">
+      <div class="team t0"><h2 class="tname0"></h2><div class="opts" id="opts0"></div><p class="state" id="state0" aria-live="polite"></p></div>
+      <div class="team t1"><h2 class="tname1"></h2><div class="opts" id="opts1"></div><p class="state" id="state1" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div class="card reveal" id="reveal" aria-live="polite">
+    <p><b id="answer"></b></p>
+    <p id="why"></p>
+    <button class="big" id="next">Әрі қарай ➜</button>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <p class="winner" id="winner"></p>
+  <div class="finals">
+    <div class="score s0"><span class="tname0"></span><b id="end0">0</b></div>
+    <div class="score s1"><span class="tname1"></span><b id="end1">0</b></div>
+  </div>
+  <div class="card"><ol class="answers" id="list"></ol></div>
+  <p class="center" style="margin-top:14px"><button class="big" id="again">Қайта ойнау</button></p>
+</section>
+<div id="confetti"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const KEYS = [["1", "2", "3", "4"], ["7", "8", "9", "0"]];
+const LATE_MS = 400; // бірге басылса, екінші басу да белгіленеді
+let list, idx, scores, names, cur, options, picked, open, paused, left, last, tick = null, closedAt, isTie, sound = true, audio = null;
+
+/* ---------- кейіпкерлер (SVG) ---------- */
+const hero = (c) => `<svg viewBox="0 0 120 160" aria-hidden="true">
+  <path d="M25 160V108q0-26 35-26t35 26v52z" fill="#fff" stroke="#14213d" stroke-width="4"/>
+  <path d="M46 85l14 30 14-30z" fill="${c}"/><path d="M60 115v45" stroke="#14213d" stroke-width="3"/>
+  <circle cx="60" cy="48" r="32" fill="#ffd9b3" stroke="#14213d" stroke-width="4"/>
+  <path d="M28 44q2-34 32-34t32 34q-18-4-28-18-10 16-36 18z" fill="#4a2f1b"/>
+  <g fill="none" stroke="${c}" stroke-width="4"><circle cx="48" cy="52" r="9"/><circle cx="72" cy="52" r="9"/><path d="M57 52h6"/></g>
+  <circle cx="48" cy="52" r="3"/><circle cx="72" cy="52" r="3"/><path d="M50 66q10 9 20 0" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M94 108l0 14 14 26q2 6-5 6H86q-7 0-5-6l14-26" fill="#fff" stroke="#14213d" stroke-width="3"/>
+  <path d="M88 138h14l5 12H83z" fill="${c}"/></svg>`;
+$("heroes").innerHTML = hero("#1256c4") + hero("#0b6b34");
+
+/* ---------- дыбыс ---------- */
+function beep(freq, dur, delay = 0) {
+  if (!sound || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + delay;
+  o.frequency.value = freq; o.connect(g); g.connect(audio.destination);
+  g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.start(t); o.stop(t + dur);
+}
+
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const show = (id) => { document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); };
+const setScores = () => [0, 1].forEach((t) => { $("sc" + t).textContent = scores[t]; });
+
+function start() {
+  if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; } }
+  if (audio && audio.state === "suspended") audio.resume();
+  names = [0, 1].map((t) => $("name" + t).value.trim() || ["Көк команда", "Жасыл команда"][t]);
+  [0, 1].forEach((t) => document.querySelectorAll(".tname" + t).forEach((e) => { e.textContent = names[t]; }));
+  list = shuffle(QUESTIONS); idx = 0; scores = [0, 0]; isTie = false;
+  $("confetti").innerHTML = "";
+  setScores(); show("play"); render();
+}
+
+function render() {
+  cur = isTie ? TIEBREAK : list[idx];
+  options = shuffle([cur.a, ...cur.w]);
+  picked = [null, null]; open = true; paused = false; left = SECONDS * 1000;
+  $("play").classList.remove("paused");
+  $("pause").textContent = "⏸ Кідірту"; $("pause").disabled = false;
+  $("reveal").classList.remove("on");
+  $("num").textContent = isTie ? "⚡ Шешуші сұрақ" : `Сұрақ ${idx + 1} / ${list.length}`;
+  $("question").textContent = cur.q;
+  [0, 1].forEach((t) => {
+    $("state" + t).textContent = "";
+    $("opts" + t).replaceChildren(...options.map((text, i) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.type = "button";
+      const k = document.createElement("kbd"); k.textContent = KEYS[t][i];
+      const s = document.createElement("span"); s.textContent = text;
+      b.append(k, s);
+      b.addEventListener("pointerdown", () => press(t, i));
+      b.addEventListener("click", (e) => { if (e.detail === 0) press(t, i); }); // Tab + Enter
+      return b;
+    }));
+  });
+  clearInterval(tick); last = performance.now(); paint(); tick = setInterval(run, 100);
+}
+
+function paint() {
+  const s = Math.max(0, Math.ceil(left / 1000));
+  $("timer").textContent = s;
+  $("timer").classList.toggle("low", s <= 5);
+}
+function run() {
+  const now = performance.now();
+  if (!paused) {
+    const before = Math.ceil(left / 1000);
+    left -= now - last;
+    const after = Math.ceil(left / 1000);
+    if (after < before && after <= 5 && after > 0) beep(440, 0.08);
+    paint();
+    if (left <= 0) finishQuestion(null);
+  }
+  last = now;
+}
+
+function press(t, i) {
+  if (paused || picked[t] !== null) return;
+  const btn = $("opts" + t).children[i];
+  if (!btn) return;
+  if (!open) { // екінші команда сәл кеш қалды: басуы көрінеді, ұпай берілмейді
+    if (closedAt !== null && performance.now() - closedAt <= LATE_MS) {
+      picked[t] = i; btn.classList.add("late");
+      $("state" + t).textContent = "Сәл кеш басылды";
+    }
+    return;
+  }
+  picked[t] = i;
+  if (options[i] === cur.a) {
+    scores[t] += POINTS; setScores();
+    $("state" + t).textContent = "✔ Дұрыс! +" + POINTS;
+    beep(660, 0.15); beep(880, 0.2, 0.12);
+    finishQuestion(t);
+  } else {
+    btn.classList.add("wrong");
+    $("state" + t).textContent = "✖ Қате";
+    beep(180, 0.3);
+    if (picked[0] !== null && picked[1] !== null) finishQuestion(null);
+  }
+}
+
+function finishQuestion(winner) {
+  if (!open) return;
+  open = false; clearInterval(tick);
+  closedAt = winner === null ? null : performance.now();
+  [0, 1].forEach((t) => [...$("opts" + t).children].forEach((b, i) => { if (options[i] === cur.a) b.classList.add("right"); }));
+  $("answer").textContent = (winner === null ? "" : names[winner] + " ұпай алды. ") + "Дұрыс жауап: " + cur.a;
+  $("why").textContent = cur.why;
+  $("pause").disabled = true;
+  $("reveal").classList.add("on");
+  $("next").textContent = (isTie || (idx === list.length - 1 && scores[0] !== scores[1])) ? "Нәтиже ➜"
+    : (idx === list.length - 1 ? "Шешуші сұрақ ➜" : "Әрі қарай ➜");
+  $("next").scrollIntoView({ block: "nearest" });
+}
+
+function next() {
+  if (open) return;
+  if (!isTie && idx < list.length - 1) { idx++; window.scrollTo(0, 0); render(); return; }
+  if (!isTie && scores[0] === scores[1]) { isTie = true; window.scrollTo(0, 0); render(); return; }
+  finishGame();
+}
+
+function finishGame() {
+  clearInterval(tick);
+  const [a, b] = scores;
+  $("winner").textContent = a === b ? "🤝 Тең ойын! Екі команда да жарайды!" : "🏆 Жеңімпаз: " + names[a > b ? 0 : 1];
+  [0, 1].forEach((t) => { $("end" + t).textContent = scores[t]; });
+  const items = isTie ? [...list, TIEBREAK] : list;
+  $("list").replaceChildren(...items.map((x) => {
+    const li = document.createElement("li"), q = document.createElement("div"), ans = document.createElement("b");
+    q.textContent = x.q; ans.textContent = "✔ " + x.a; li.append(q, ans); return li;
+  }));
+  show("end"); salute();
+  [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.3, i * 0.15));
+}
+
+function salute() {
+  const colors = ["#1256c4", "#0b6b34", "#ffcf33", "#e8476f", "#7c4dff"];
+  $("confetti").replaceChildren(...Array.from({ length: 120 }, (_, i) => {
+    const e = document.createElement("i");
+    e.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % 5]};animation-duration:${2 + Math.random() * 3}s;animation-delay:${Math.random() * 1.5}s`;
+    e.addEventListener("animationend", () => e.remove());
+    return e;
+  }));
+}
+
+function togglePause() {
+  if (!open) return;
+  paused = !paused; last = performance.now();
+  $("play").classList.toggle("paused", paused);
+  $("pause").textContent = paused ? "▶ Жалғастыру" : "⏸ Кідірту";
+}
+
+$("go").addEventListener("click", start);
+$("next").addEventListener("click", next);
+$("pause").addEventListener("click", togglePause);
+$("mute").addEventListener("click", () => { sound = !sound; $("mute").textContent = sound ? "🔊 Дыбыс" : "🔇 Дыбыссыз"; });
+$("again").addEventListener("click", () => { $("confetti").innerHTML = ""; show("start"); });
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || !$("play").classList.contains("on")) return;
+  [0, 1].forEach((t) => { const i = KEYS[t].indexOf(e.key); if (i >= 0) press(t, i); });
+});
+</script>
+</body>
+</html>
