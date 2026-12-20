@@ -185,7 +185,7 @@ function renderWeek(weeks, kmzh, daily) {
           <p class="hero-quote">«${esc(week.quote)}»</p>
           <div class="actions">
             <a class="btn primary" href="kmzh.html?n=${week.n}">ҚМЖ №${week.n} ашу →</a>
-            <button class="btn" type="button" id="print">Басып шығару</button>
+            <button class="btn" type="button" id="print">Аптаны басып шығару</button>
           </div>
           ${relative}
           <div class="hero-cards">
@@ -258,7 +258,7 @@ function renderKmzh(weeks, kmzh) {
         ${lesson.topic.replace(/[«»]/g, '') !== lesson.title ? `<p>${esc(lesson.topic)}</p>` : ''}
         ${lesson.dateNote ? `<p class="small">${esc(lesson.dateNote)}</p>` : ''}
       </div>
-      <div class="actions"><button class="btn primary" type="button" id="print">Басып шығару</button></div>
+      <div class="actions"><button class="btn primary" type="button" id="print">ҚМЖ-ны басып шығару</button></div>
     </div>
     <section class="facts${lesson.safety ? ' has-safety' : ''}">
       <div class="fact"><span class="small">Құндылық</span><span class="strong">${esc(lesson.value)}</span></div>
