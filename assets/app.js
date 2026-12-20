@@ -404,6 +404,11 @@ function renderGames(weeks, kmzh, collection) {
 /* ---------- футер (барлық бетке ортақ) ---------- */
 
 document.body.insertAdjacentHTML('beforeend', `<footer class="foot">${ornament('oyu-bottom')}
+  <div class="wrap foot-contact">
+    <h2>Байланыс</h2>
+    <a href="tel:+77789178080">Тел.: +7 778 917 80 80</a>
+    <a href="mailto:bolatbajkas@gmail.com">Эл. пошта: bolatbajkas@gmail.com</a>
+  </div>
   <div class="wrap foot-in"><span>Құндылықтар · 2026–2027 оқу жылы</span><span>Сынып сағаты мен «Қызықты қоңырау» жоспары</span><span>Автор: Болат Байкас</span></div>
 </footer>`);
 

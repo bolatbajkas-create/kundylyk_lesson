@@ -85,6 +85,9 @@ main {
 }
 .foot { background: var(--navy); color: var(--on-navy-soft); font-size: 15px; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; padding-bottom: 28px; }
+.foot-contact { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; }
+.foot-contact h2 { flex-basis: 100%; margin: 0; color: var(--gold-text); }
+.foot-contact a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--navy-line); border-radius: 10px; color: var(--on-navy); text-decoration: none; overflow-wrap: anywhere; }
 
 /* ---------- ортақ блоктар ---------- */
 
@@ -386,6 +389,7 @@ table.mini { min-width: 0; border-top: 1px solid var(--line); }
   .lead { font-size: 14px; }
   .card { padding: 16px; }
   body[data-page="kural"] .actions .btn { width: 100%; }
+  .foot-contact a { width: 100%; }
   .facts { grid-template-columns: 1fr; }
   .fold { padding: 0 14px; }
   .fact.wide, .facts.has-safety .fact { grid-column: auto; }
