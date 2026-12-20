@@ -20,6 +20,140 @@
   ]
  },
  {
+  "name": "Шарды жарайық (апта тақырыбына)",
+  "desc": "Апта тақырыбы бойынша 8 сұрақ, 5–9 сынып; дұрыс жауабы бар шарды басады, 3 жүрек беріледі.",
+  "games": [
+   {
+    "title": "Шарды жарайық — Қыркүйек, 1-апта",
+    "href": "oiyndar/qosymsha/shar/qyrkuiek-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қыркүйек, 2-апта",
+    "href": "oiyndar/qosymsha/shar/qyrkuiek-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қыркүйек, 3-апта",
+    "href": "oiyndar/qosymsha/shar/qyrkuiek-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қыркүйек, 4-апта",
+    "href": "oiyndar/qosymsha/shar/qyrkuiek-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қазан, 1-апта",
+    "href": "oiyndar/qosymsha/shar/qazan-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қазан, 2-апта",
+    "href": "oiyndar/qosymsha/shar/qazan-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қазан, 3-апта",
+    "href": "oiyndar/qosymsha/shar/qazan-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қазан, 4-апта",
+    "href": "oiyndar/qosymsha/shar/qazan-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қараша, 1-апта",
+    "href": "oiyndar/qosymsha/shar/qarasha-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қараша, 2-апта",
+    "href": "oiyndar/qosymsha/shar/qarasha-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қараша, 3-апта",
+    "href": "oiyndar/qosymsha/shar/qarasha-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қараша, 4-апта",
+    "href": "oiyndar/qosymsha/shar/qarasha-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қаңтар, 1-апта",
+    "href": "oiyndar/qosymsha/shar/qantar-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қаңтар, 2-апта",
+    "href": "oiyndar/qosymsha/shar/qantar-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қаңтар, 3-апта",
+    "href": "oiyndar/qosymsha/shar/qantar-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Қаңтар, 4-апта",
+    "href": "oiyndar/qosymsha/shar/qantar-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Ақпан, 1-апта",
+    "href": "oiyndar/qosymsha/shar/aqpan-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Ақпан, 2-апта",
+    "href": "oiyndar/qosymsha/shar/aqpan-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Ақпан, 3-апта",
+    "href": "oiyndar/qosymsha/shar/aqpan-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Ақпан, 4-апта",
+    "href": "oiyndar/qosymsha/shar/aqpan-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Наурыз, 1-апта",
+    "href": "oiyndar/qosymsha/shar/nauryz-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Наурыз, 2-апта",
+    "href": "oiyndar/qosymsha/shar/nauryz-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Наурыз, 3-апта",
+    "href": "oiyndar/qosymsha/shar/nauryz-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Наурыз, 4-апта",
+    "href": "oiyndar/qosymsha/shar/nauryz-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Сәуір, 1-апта",
+    "href": "oiyndar/qosymsha/shar/saur-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Сәуір, 2-апта",
+    "href": "oiyndar/qosymsha/shar/saur-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Сәуір, 3-апта",
+    "href": "oiyndar/qosymsha/shar/saur-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Сәуір, 4-апта",
+    "href": "oiyndar/qosymsha/shar/saur-4-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Мамыр, 1-апта",
+    "href": "oiyndar/qosymsha/shar/mamyr-1-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Мамыр, 2-апта",
+    "href": "oiyndar/qosymsha/shar/mamyr-2-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Мамыр, 3-апта",
+    "href": "oiyndar/qosymsha/shar/mamyr-3-apta-shar.html"
+   },
+   {
+    "title": "Шарды жарайық — Мамыр, 4-апта",
+    "href": "oiyndar/qosymsha/shar/mamyr-4-apta-shar.html"
+   }
+  ]
+ },
+ {
   "name": "Қаңтар",
   "games": [
    {

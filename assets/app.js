@@ -364,7 +364,7 @@ function collectionView(collection) {
 
 /* Жұма викторинасы ретінде қолданылмайтын ойындар (data/extra-games.json) */
 function extraView(groups) {
-  return groups.map((g) => `<section class="game-month"><h2>${esc(g.name)}</h2><ul class="games">${g.games.map((x) => `
+  return groups.map((g) => `<section class="game-month"><h2>${esc(g.name)}</h2>${g.desc ? `<p class="small">${esc(g.desc)}</p>` : ''}<ul class="games">${g.games.map((x) => `
     <li>
       ${x.week ? `<span class="when">${x.week}-апта</span>` : ''}
       <span class="game-title">${esc(x.title)}${x.desc ? `<br><span class="small">${esc(x.desc)}</span>` : ''}</span>
