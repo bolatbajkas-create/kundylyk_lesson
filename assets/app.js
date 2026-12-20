@@ -343,14 +343,21 @@ function renderPlan(weeks) {
 
 /* ---------- Ойындар ---------- */
 
+/* Ойынның толық сипаттамасы; табылмаған ойын бір жолмен қалады */
+function fullText(detail) {
+  if (!detail) return '';
+  const text = detail.card ? splitSections(detail.text) : detail.text;
+  return `<details class="more"><summary>Толық сипаттамасы</summary><div>${esc(text)}</div></details>`;
+}
+
 function collectionView(collection) {
   return `${collection.intro.map((p) => `<p>${esc(p)}</p>`).join('')}
     ${collection.groups.map((g) => `<details class="fold">
       <summary><span class="strong">${esc(g.name)}</span><span class="small">${esc(g.months.join(', '))}</span></summary>
       ${g.intro.map((p) => `<p class="pre">${esc(p)}</p>`).join('')}
-      <div class="table-scroll"><table class="mini">
+      <div class="table-scroll"><table class="mini collection">
         <thead><tr>${g.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${g.rows.map((row) => `<tr>${row.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${g.rows.map((row) => `<tr>${row.map((v, i) => `<td>${esc(v)}${i === row.length - 1 ? fullText(collection.details[row[0]]) : ''}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
     </details>`).join('')}`;
 }

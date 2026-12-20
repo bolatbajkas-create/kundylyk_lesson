@@ -338,6 +338,7 @@ h3 { margin: 0; font-size: 16px; }
 .table-scroll { overflow-x: auto; }
 table.mini { min-width: 0; border-top: 1px solid var(--line); }
 .mini th, .mini td { padding: 8px 10px; border-right: 0; white-space: pre-wrap; }
+.more summary { min-height: 40px; padding: 8px 0; cursor: pointer; font-weight: 600; }
 
 /* ---------- телефон ---------- */
 
@@ -392,6 +393,12 @@ table.mini { min-width: 0; border-top: 1px solid var(--line); }
   .foot-contact a { width: 100%; }
   .facts { grid-template-columns: 1fr; }
   .fold { padding: 0 14px; }
+  .mini.collection, .collection tbody { display: block; }
+  .collection thead { display: none; }
+  .collection tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line-soft); }
+  .mini.collection td { border: 0; padding: 6px 4px; }
+  .collection td:first-child { flex: 1; font-weight: 600; }
+  .collection td:last-child { flex-basis: 100%; }
   .fact.wide, .facts.has-safety .fact { grid-column: auto; }
 
   .month-name { max-width: none; flex-basis: 100%; }
