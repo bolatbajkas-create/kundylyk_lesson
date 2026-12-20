@@ -1976,8 +1976,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Адал еңбек викторинасы",
-    "href": "oiyndar/saur-1-viktorina.html",
+    "title": "Адал еңбек",
+    "href": "oiyndar/saur-1-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
@@ -2326,8 +2326,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Аманат пен ортақ іс викторинасы",
-    "href": "oiyndar/mamyr-2-viktorina.html",
+    "title": "Аманат пен ортақ іс",
+    "href": "oiyndar/mamyr-2-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
@@ -2466,8 +2466,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Тату сынып викторинасы",
-    "href": "oiyndar/mamyr-4-viktorina.html",
+    "title": "Тату сынып",
+    "href": "oiyndar/mamyr-4-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
