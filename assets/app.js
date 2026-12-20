@@ -347,7 +347,7 @@ function renderPlan(weeks) {
 function fullText(detail) {
   if (!detail) return '';
   const text = detail.card ? splitSections(detail.text) : detail.text;
-  return `<details class="more"><summary>Толық сипаттамасы</summary><div>${esc(text)}</div></details>`;
+  return `<details class="more"><summary>Толық сипаттамасы</summary><div>${esc(text)}</div>${detail.safety ? `<p><strong>${esc(detail.safety)}</strong></p>` : ''}</details>`;
 }
 
 function collectionView(collection) {
