@@ -355,9 +355,19 @@ function collectionView(collection) {
     </details>`).join('')}`;
 }
 
-function renderGames(weeks, kmzh, collection) {
+/* Жұма викторинасы ретінде қолданылмайтын ойындар (data/extra-games.json) */
+function extraView(groups) {
+  return groups.map((g) => `<section class="game-month"><h2>${esc(g.name)}</h2><ul class="games">${g.games.map((x) => `
+    <li>
+      <span class="when">${x.week}-апта</span>
+      <span class="game-title">${esc(x.title)}</span>
+      <a class="btn" href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="Ашу: ${esc(x.title)}">Ашу</a>
+    </li>`).join('')}</ul></section>`).join('');
+}
+
+function renderGames(weeks, kmzh, collection, extraGames) {
   const current = currentWeek(weeks);
-  const filters = [['all', 'Барлығы'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы']];
+  const filters = [['all', 'Барлығы'], ['quiz', 'Жұма викториналары'], ['collection', 'Ойындар жинағы'], ['extra', 'Қосымша ойындар']];
   let selected = 'all';
 
   const row = (type, when, game, isNow) => ({ type, when, game, isNow });
@@ -395,7 +405,8 @@ function renderGames(weeks, kmzh, collection) {
 
   const draw = () => {
     for (const b of view.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b.dataset.filter === selected));
-    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection) : monthsView();
+    document.getElementById('list').innerHTML = selected === 'collection' ? collectionView(collection)
+      : selected === 'extra' ? extraView(extraGames) : monthsView();
   };
 
   view.querySelector('.filters').addEventListener('click', (e) => {
@@ -433,9 +444,10 @@ if (window.CONFIG && window.CONFIG.allowPrint === true) document.body.classList.
 if (page !== 'kural') {
   const extra = { week: 'daily-games.json', games: 'games-collection.json' }[page];
 
-  Promise.all([load('weeks.json'), load('kmzh.json'), extra ? load(extra) : null])
-    .then(([weeks, kmzh, more]) => {
-      ({ week: renderWeek, kmzh: renderKmzh, plan: renderPlan, games: renderGames })[page](weeks, kmzh, more);
+  Promise.all([load('weeks.json'), load('kmzh.json'), extra ? load(extra) : null,
+    page === 'games' ? load('extra-games.json') : null])
+    .then(([weeks, kmzh, more, extraGames]) => {
+      ({ week: renderWeek, kmzh: renderKmzh, plan: renderPlan, games: renderGames })[page](weeks, kmzh, more, extraGames);
       const print = document.getElementById('print');
       if (print) print.addEventListener('click', () => window.print());
     })

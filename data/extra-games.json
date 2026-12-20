@@ -1,0 +1,127 @@
+[
+ {
+  "name": "Қаңтар",
+  "games": [
+   {
+    "week": 1,
+    "title": "Талап пен ереже викторинасы",
+    "href": "oiyndar/qantar-1-apta-oiyny.html"
+   },
+   {
+    "week": 2,
+    "title": "Әдеп пен тәртіп викторинасы",
+    "href": "oiyndar/qantar-2-apta-oiyny.html"
+   },
+   {
+    "week": 3,
+    "title": "Заң және құқық викторинасы",
+    "href": "oiyndar/qantar-3-apta-oiyny.html"
+   },
+   {
+    "week": 4,
+    "title": "Қоғамдық тәртіп викторинасы",
+    "href": "oiyndar/qantar-4-apta-oiyny.html"
+   }
+  ]
+ },
+ {
+  "name": "Ақпан",
+  "games": [
+   {
+    "week": 1,
+    "title": "Жасампаз адам викторинасы",
+    "href": "oiyndar/aqpan-1-viktorina.html"
+   },
+   {
+    "week": 2,
+    "title": "Шығармашыл ой викторинасы",
+    "href": "oiyndar/aqpan-2-viktorina.html"
+   },
+   {
+    "week": 3,
+    "title": "Өнер — өрге бастар жол викторинасы",
+    "href": "oiyndar/aqpan-3-viktorina.html"
+   },
+   {
+    "week": 4,
+    "title": "Жаңашылдық викторинасы",
+    "href": "oiyndar/aqpan-4-viktorina.html"
+   }
+  ]
+ },
+ {
+  "name": "Наурыз",
+  "games": [
+   {
+    "week": 1,
+    "title": "Алғыс пен құрмет викторинасы",
+    "href": "oiyndar/nauryz-1-apta-oiyny.html"
+   },
+   {
+    "week": 2,
+    "title": "Тәуелсіздік пен жауапкершілік викторинасы",
+    "href": "oiyndar/nauryz-2-apta-oiyny.html"
+   },
+   {
+    "week": 3,
+    "title": "Ар-намыс пен Конституция викторинасы",
+    "href": "oiyndar/nauryz-3-apta-oiyny.html"
+   },
+   {
+    "week": 4,
+    "title": "Наурыз — ұлттық құндылық викторинасы",
+    "href": "oiyndar/nauryz-4-apta-oiyny.html"
+   }
+  ]
+ },
+ {
+  "name": "Сәуір",
+  "games": [
+   {
+    "week": 1,
+    "title": "Адал еңбек викторинасы",
+    "href": "oiyndar/saur-1-viktorina.html"
+   },
+   {
+    "week": 2,
+    "title": "Табандылық викторинасы",
+    "href": "oiyndar/saur-2-viktorina.html"
+   },
+   {
+    "week": 3,
+    "title": "Мамандық пен маман викторинасы",
+    "href": "oiyndar/saur-3-viktorina.html"
+   },
+   {
+    "week": 4,
+    "title": "Кітап пен білім викторинасы",
+    "href": "oiyndar/saur-4-viktorina.html"
+   }
+  ]
+ },
+ {
+  "name": "Мамыр",
+  "games": [
+   {
+    "week": 1,
+    "title": "Бірлік пен жылы сөз викторинасы",
+    "href": "oiyndar/mamyr-1-viktorina.html"
+   },
+   {
+    "week": 2,
+    "title": "Аманат пен ортақ іс викторинасы",
+    "href": "oiyndar/mamyr-2-viktorina.html"
+   },
+   {
+    "week": 3,
+    "title": "Татуласу мен эмпатия викторинасы",
+    "href": "oiyndar/mamyr-3-viktorina.html"
+   },
+   {
+    "week": 4,
+    "title": "Тату сынып викторинасы",
+    "href": "oiyndar/mamyr-4-viktorina.html"
+   }
+  ]
+ }
+]
