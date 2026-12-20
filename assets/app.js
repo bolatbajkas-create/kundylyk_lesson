@@ -16,6 +16,12 @@ const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate
 
 const WEEKDAYS = ['Жексенбі', 'Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі'];
 
+/* Ойын күні жұмадан ауысқан апталарда (мереке, оқу жылының соңы) «жұма» деп жазылмайды. */
+function quizOnFriday(week) {
+  const day = week.days.find((d) => d.quiz);
+  return !day || new Date(day.date + 'T12:00').getDay() === 5;
+}
+
 /* Бүгінгі апта; демалыс пен каникулда — келесі оқу аптасы. Күні жоқ резервтік апта есепке кірмейді. */
 function currentWeek(weeks) {
   const dated = weeks.filter((w) => w.end);
@@ -287,7 +293,7 @@ function renderKmzh(weeks, kmzh) {
     <section class="card no-print">
       <h2>Осы аптаның ойындары</h2>
       ${weekly ? gameLink(weekly, `Дүйсенбі–бейсенбі: ${weekly.title}`) : ''}
-      ${gameLink(friday, `Жұма викторинасы: ${friday.title}`)}
+      ${gameLink(friday, `${quizOnFriday(week) ? 'Жұма викторинасы' : 'Ойын күні'}: ${friday.title}`)}
       <a class="link" href="index.html?apta=${week.n}">Апта кестесін ашу</a>
     </section>`;
 
@@ -358,7 +364,7 @@ function renderGames(weeks, kmzh, collection) {
   const months = byMonth(weeks).map((m) => {
     const rows = [];
     for (const w of m.weeks) {
-      rows.push(row('quiz', `${w.week}-апта, жұма`, w.games.friday, w.n === current.n));
+      rows.push(row('quiz', `${w.week}-апта, ${quizOnFriday(w) ? 'жұма' : 'ойын күні'}`, w.games.friday, w.n === current.n));
     }
     return { name: m.name, rows };
   });
