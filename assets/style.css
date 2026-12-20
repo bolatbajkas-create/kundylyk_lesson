@@ -116,7 +116,7 @@ main {
 .btn:hover { color: var(--ink); }
 .btn.navy:hover { color: #FFFFFF; }
 .btn.big { min-height: 56px; padding: 0 28px; font-size: 18px; }
-.file-info { margin-top: -4px; }
+.file-info { margin-top: 12px; }
 
 .link {
   display: inline-flex;
