@@ -565,6 +565,13 @@
     font-weight: 900; padding: 10px 22px; border-radius: 999px;
     z-index: 100; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
   }
+  /* Тар экран (телефон): тақталар бірінің астына бірі */
+  @media (max-width: 700px) {
+    #battleScreen { overflow-y: auto; overflow-x: hidden; }
+    .hud { flex-shrink: 0; }
+    .arena { flex: 1 0 160px; min-height: 160px; }
+    .quiz-panel { flex-shrink: 0; height: auto; grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -810,7 +817,7 @@
               ⬆️ JSON импорттау
               <input id="importJsonInput" type="file" accept=".json" style="display:none;" onchange="importJson(event)">
             </label>
-            <button class="btn btn-danger" onclick="resetDefaults()">♻️ Бастапқы 10 тест сұрағына қайтару</button>
+            <button class="btn btn-danger" onclick="resetDefaults()">♻️ Бастапқы 10 сұраққа қайтару</button>
           </div>
         </div>
       </div>
@@ -1907,11 +1914,11 @@ function importJson(ev) {
 }
 
 function resetDefaults() {
-  if (!confirm('Барлық сұрақтарды бастапқы 10 тест сұрағына қайтарасыз ба?')) return;
+  if (!confirm('Барлық сұрақтарды бастапқы 10 сұраққа қайтарасыз ба?')) return;
   localStorage.removeItem(STORAGE_KEY);
   state = defaultState();
   populateModalFields();
-  toast('Бастапқы 10 тест сұрағы қайтарылды!');
+  toast('Бастапқы 10 сұрақ қайтарылды!');
 }
 </script>
 </body>
