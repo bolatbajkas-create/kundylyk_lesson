@@ -154,6 +154,26 @@
   ]
  },
  {
+  "name": "Айдың ойындары (айдың құндылығына)",
+  "games": [
+   {
+    "title": "Еңбек шеберлері",
+    "desc": "Құндылық: Еңбекқорлық және кәсіби біліктілік. Апталық викторина емес, айдың құндылығын бекітеді.",
+    "href": "oiyndar/qosymsha/aidyn-oiyndary/enbekqorlyq-oiyny.html"
+   },
+   {
+    "title": "Отан — алтын бесік",
+    "desc": "Құндылық: Тәуелсіздік және отаншылдық. Апталық викторина емес, айдың құндылығын бекітеді.",
+    "href": "oiyndar/qosymsha/aidyn-oiyndary/otanshyldyq-oiyny.html"
+   },
+   {
+    "title": "Тәртіп сақшылары",
+    "desc": "Құндылық: Заң және тәртіп. Апталық викторина емес, айдың құндылығын бекітеді.",
+    "href": "oiyndar/qosymsha/aidyn-oiyndary/zan-tartip-oiyny.html"
+   }
+  ]
+ },
+ {
   "name": "Қаңтар",
   "games": [
    {
