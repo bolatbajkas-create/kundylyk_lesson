@@ -1,0 +1,928 @@
+/* ==================== НЕГІЗГІ СТИЛЬДЕР ==================== */
+:root {
+  --gold: #f59e0b;
+  --gold-dark: #d97706;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+  --red: #ef4444;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --yellow: #eab308;
+  --dark: #1e293b;
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+  color: var(--dark);
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Дыбыс батырмасы */
+.sound-toggle {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 1.35rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background 0.2s;
+}
+.sound-toggle:hover {
+  transform: scale(1.08);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Экрандар */
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.screen.active {
+  display: flex;
+}
+
+/* ==================== 1. БАСТЫ ЭКРАН ==================== */
+#screen-menu {
+  background: url('assets/images/bg_menu.png') center center / cover no-repeat;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-overlay {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 16px;
+}
+
+.game-header {
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+.badge-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.game-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fef08a;
+  -webkit-text-stroke: 1.5px #78350f;
+}
+
+.subject-subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.6);
+  display: inline-block;
+  padding: 4px 18px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.setup-card {
+  width: min(960px, 95vw);
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 22px 28px;
+  box-shadow: var(--shadow);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 22px;
+  margin-bottom: 16px;
+}
+
+.setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.group-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.segmented-control {
+  display: flex;
+  background: #e2e8f0;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.seg-btn.active {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Шабандоз карточкалары */
+.racers-preview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.racer-card {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.racer-card.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+.racer-card img {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+.racer-card input {
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 6px 8px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+}
+.racer-card input:focus {
+  border-color: var(--blue);
+}
+.racer-role-tag {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 4px;
+  color: #64748b;
+}
+
+/* Батырмалар */
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-lg {
+  padding: 14px 26px;
+  font-size: 1.1rem;
+}
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+}
+.btn-secondary {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+.btn-dark {
+  background: #334155;
+  color: #fff;
+}
+.btn-ghost {
+  background: #e2e8f0;
+  color: #1e293b;
+  padding: 12px 18px;
+  font-size: 1rem;
+}
+
+/* ==================== 2. ОЙЫН ЭКРАНЫ ==================== */
+#screen-game {
+  background: url('assets/images/bg_game.png') center bottom / cover no-repeat;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  z-index: 50;
+}
+
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-subject {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fde68a;
+}
+
+.turn-badge {
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
+  transition: background 0.25s;
+}
+
+.timer-box {
+  background: #dc2626;
+  padding: 5px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.hud-q-counter {
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 5px 12px;
+  border-radius: 10px;
+}
+
+/* Сұрақ панелі */
+.question-panel {
+  width: min(940px, 92vw);
+  margin: 10px auto 0;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20px;
+  padding: 14px 22px 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  border: 3px solid #fff;
+  z-index: 40;
+  position: relative;
+}
+
+.timer-progress-wrap {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.timer-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+  transition: width 0.25s linear;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.q-turn-tag {
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--red);
+}
+
+.q-feedback-msg {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.question-text {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 2.5px solid #cbd5e1;
+  background: #f8fafc;
+  text-align: left;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+.option-btn:disabled {
+  cursor: default;
+}
+
+.opt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.option-btn.correct {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+.option-btn.correct .opt-badge {
+  background: #16a34a;
+  color: #fff;
+}
+
+.option-btn.wrong {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+  animation: shake 0.35s ease;
+}
+.option-btn.wrong .opt-badge {
+  background: #dc2626;
+  color: #fff;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ==================== БӘЙГЕ АЛАҢЫ ЖӘНЕ АТТАР ==================== */
+.race-arena {
+  position: relative;
+  width: 100%;
+  height: 44vh;
+  min-height: 260px;
+  pointer-events: none;
+}
+
+.finish-arch {
+  position: absolute;
+  right: 1.5%;
+  bottom: 12%;
+  height: 34vh;
+  min-height: 210px;
+  width: auto;
+  z-index: 25;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.finish-line-marker {
+  position: absolute;
+  right: 8.5%;
+  bottom: 3%;
+  width: 6px;
+  height: 27vh;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffffff 0px,
+    #ffffff 12px,
+    #dc2626 12px,
+    #dc2626 24px
+  );
+  border-radius: 4px;
+  opacity: 0.75;
+  z-index: 5;
+}
+
+.tracks-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.horse-lane {
+  position: absolute;
+  left: 2%;
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.horse-label {
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.horse-sprite-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.horse-img {
+  height: clamp(105px, 16vh, 165px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
+  animation: idleBob 1.4s ease-in-out infinite;
+}
+
+/* Шабыс анимациясы */
+.horse-lane.galloping .horse-img {
+  animation: gallopRun 0.28s ease-in-out infinite;
+}
+
+.dust-effect {
+  position: absolute;
+  left: -45px;
+  bottom: 4px;
+  height: clamp(45px, 7vh, 75px);
+  width: auto;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s, transform 0.25s;
+}
+
+.horse-lane.galloping .dust-effect {
+  opacity: 0.95;
+  transform: scale(1.05);
+  animation: dustPuff 0.35s ease-out infinite;
+}
+
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes gallopRun {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-3deg); }
+}
+
+@keyframes dustPuff {
+  0% { transform: translateX(0) scale(0.85); opacity: 0.95; }
+  100% { transform: translateX(-18px) scale(1.2); opacity: 0.3; }
+}
+
+/* ==================== МОДАЛДЫ ТЕРЕЗЕЛЕР ==================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  position: relative;
+  z-index: 510;
+}
+
+/* Жеңіс терезесі */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 505;
+}
+
+.victory-card {
+  width: min(560px, 94vw);
+  text-align: center;
+  border: 4px solid #f59e0b;
+}
+
+.victory-trophy {
+  height: 140px;
+  width: auto;
+  margin: -10px auto 8px;
+  animation: trophyFloat 2s ease-in-out infinite;
+}
+
+@keyframes trophyFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.04); }
+}
+
+.victory-title {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #b45309;
+}
+
+.winner-subtitle {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 6px 0 16px;
+}
+
+.podium-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.podium-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  font-weight: 700;
+}
+.podium-row.rank-1 {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 2px solid #f59e0b;
+  font-size: 1.08rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ==================== МҰҒАЛІМ РЕДАКТОРЫ ==================== */
+.editor-card {
+  width: min(1120px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+.editor-hint {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+}
+
+.subject-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 240px;
+}
+.subject-input-wrap label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+}
+.subject-input-wrap input {
+  padding: 8px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.json-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file-upload-label {
+  cursor: pointer;
+}
+
+.editor-body {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.question-form {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.form-field label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.form-field textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.96rem;
+  resize: vertical;
+}
+
+.options-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.opt-row input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+.opt-letter {
+  font-weight: 800;
+  width: 24px;
+  text-align: center;
+}
+.opt-row input[type="text"] {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+.radio-note {
+  font-size: 0.8rem;
+  color: #059669;
+  font-weight: 600;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+.form-buttons .btn {
+  padding: 10px 18px;
+  font-size: 0.98rem;
+}
+
+/* Сұрақтар тізімі */
+.questions-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.list-header input {
+  padding: 7px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  width: 200px;
+}
+
+.editor-questions-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.q-item-card {
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.q-item-content {
+  flex: 1;
+}
+.q-item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.q-item-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+.q-item-opt-tag {
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.q-item-opt-tag.is-correct {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+}
+
+.q-item-actions {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  border: none;
+  background: #f1f5f9;
+  padding: 6px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.icon-btn:hover {
+  background: #e2e8f0;
+}
+.icon-btn.del:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Ереже терезесі */
+.rules-card {
+  width: min(560px, 94vw);
+}
+.rules-list {
+  margin: 14px 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+@media (max-width: 820px) {
+  .setup-grid, .editor-body, .options-grid {
+    grid-template-columns: 1fr;
+  }
+  .racers-preview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

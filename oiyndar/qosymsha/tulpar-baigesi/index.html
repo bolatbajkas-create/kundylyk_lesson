@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Тұлпар бәйгесі — Интерактивті викторина</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP CONTROLS -->
+  <div class="top-controls">
+    <div class="lang-group">
+      <a class="back-link" href="../../../oiyndar.html">← Платформаға оралу</a>
+    </div>
+    <div class="icon-group">
+      <button class="icon-btn" id="sound-btn" title="Дыбыс" type="button">🔊</button>
+      <button class="icon-btn" id="fs-btn" title="Толық экран" type="button">⛶</button>
+      <button class="icon-btn" id="pause-btn" title="Кідірту" type="button" style="display:none;">⏸</button>
+    </div>
+  </div>
+
+  <!-- 1. MENU SCREEN -->
+  <section id="menu-screen" class="screen active">
+    <div class="menu-overlay"></div>
+    <div class="menu-card">
+      <h1 class="game-title" data-i18n="title">Тұлпар бәйгесі</h1>
+      <p class="game-subtitle" data-i18n="subtitle">Интерактивті 3-жолақты білім викторинасы</p>
+
+      <div class="section-label" data-i18n="chooseRider">Шабандозды таңда</div>
+      <div class="rider-grid">
+        <div class="rider-card selected" data-rider="blue">
+          <img src="assets/rider_blue.png" alt="Көк шапан шабандоз" />
+          <div class="rider-name" data-i18n="r1">Айбар</div>
+          <div class="rider-horse" data-i18n="h1">Торы ат</div>
+        </div>
+        <div class="rider-card" data-rider="red">
+          <img src="assets/rider_red.png" alt="Қызыл шапан шабандоз" />
+          <div class="rider-name" data-i18n="r2">Нұрсұлтан</div>
+          <div class="rider-horse" data-i18n="h2">Ақбоз ат</div>
+        </div>
+        <div class="rider-card" data-rider="green">
+          <img src="assets/rider_green.png" alt="Жасыл шапан шабандоз" />
+          <div class="rider-name" data-i18n="r3">Ерасыл</div>
+          <div class="rider-horse" data-i18n="h3">Қара ат</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="start-btn" type="button" data-i18n="start">Бәйгені бастау →</button>
+
+      <div class="menu-actions-row">
+        <button class="btn-secondary" id="teacher-btn" type="button">✏️ <span data-i18n="teacher">Мұғалім панелі</span></button>
+        <button class="btn-secondary" id="settings-btn" type="button">⚙️ <span data-i18n="settings">Баптаулар</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GAME SCREEN -->
+  <section id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <div class="question-banner">
+      <div class="q-meta">
+        <span id="q-progress">Сұрақ 1 / 10</span>
+        <span id="q-stars-top">⭐ 0</span>
+      </div>
+      <div class="q-text" id="q-text">...</div>
+    </div>
+
+    <div class="hud-speed">
+      <div class="speed-val" id="hud-speed-val">36 км/сағ</div>
+      <div class="dist-val" id="hud-dist-val">0 м</div>
+    </div>
+
+    <div class="hud-stars" id="hud-stars">⭐ 0 / 10</div>
+
+    <div class="feedback-toast" id="feedback-toast"></div>
+
+    <div class="lane-buttons">
+      <button class="lane-btn" data-lane="0" type="button"><span class="lane-key">1</span><span class="lane-label"></span></button>
+      <button class="lane-btn active-lane" data-lane="1" type="button"><span class="lane-key">2</span><span class="lane-label"></span></button>
+      <button class="lane-btn" data-lane="2" type="button"><span class="lane-key">3</span><span class="lane-label"></span></button>
+    </div>
+  </section>
+
+  <!-- 3. EDITOR SCREEN -->
+  <section id="editor-screen" class="screen">
+    <div class="editor-wrap">
+      <div class="editor-header">
+        <h2>✏️ Мұғалім панелі (<span id="ed-count">10</span> сұрақ)</h2>
+        <div class="editor-toolbar">
+          <button class="btn-small success" id="ed-export-btn" type="button">⬇ JSON жүктеу</button>
+          <label class="btn-small" style="cursor:pointer;">
+            ⬆ JSON импорт
+            <input type="file" id="ed-import-input" accept=".json" hidden />
+          </label>
+          <button class="btn-small danger" id="ed-reset-btn" type="button">↺ Бастапқы 10</button>
+          <button class="btn-small" id="ed-back-btn" type="button">← Мәзірге</button>
+        </div>
+      </div>
+
+      <form class="editor-form" id="question-form">
+        <input type="hidden" id="ed-index" value="-1" />
+        <input type="text" id="ed-question" placeholder="Сұрақ мәтінін жазыңыз..." required />
+        <div class="editor-options-grid">
+          <input type="text" id="ed-opt-0" placeholder="1-жауап (қызыл)" required />
+          <input type="text" id="ed-opt-1" placeholder="2-жауап (көк)" required />
+          <input type="text" id="ed-opt-2" placeholder="3-жауап (жасыл)" required />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <select id="ed-correct" style="flex:1; min-width:180px;">
+            <option value="0">Дұрыс жауап: 1-нұсқа (қызыл)</option>
+            <option value="1">Дұрыс жауап: 2-нұсқа (көк)</option>
+            <option value="2">Дұрыс жауап: 3-нұсқа (жасыл)</option>
+          </select>
+          <button class="btn-small success" id="ed-submit-btn" type="submit" style="padding:10px 20px; font-size:15px;">+ Сұрақ қосу</button>
+        </div>
+      </form>
+
+      <div class="question-list" id="question-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. RESULT SCREEN -->
+  <section id="result-screen" class="screen">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="result-card">
+      <h2 data-i18n="resultTitle" style="color:#ffe26a; font-size:28px;">Мәреге жеттіңіз!</h2>
+      <div class="result-stars" id="result-stars">★★★</div>
+      <div class="result-score" id="result-score">10 / 10</div>
+      <div class="result-stats" id="result-stats">100% • 120 м</div>
+      <button class="btn-primary" id="replay-btn" type="button" data-i18n="playAgain">Қайта ойнау</button>
+      <button class="btn-secondary" id="result-home-btn" type="button" style="width:100%; margin-top:10px;" data-i18n="home">Басты мәзір</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-card">
+      <h2>⚙️ <span data-i18n="settings">Баптаулар</span></h2>
+      <div class="section-label" data-i18n="bgLabel">Ойын фоны (3 түрлі)</div>
+      <div class="bg-selector">
+        <div class="bg-option selected" data-bg="spring">
+          <img src="assets/bg_spring.jpg" alt="Көктемгі жайлау" />
+          <span data-i18n="spring">Көктемгі жайлау</span>
+        </div>
+        <div class="bg-option" data-bg="autumn">
+          <img src="assets/bg_autumn.jpg" alt="Алтын күз" />
+          <span data-i18n="autumn">Алтын күз</span>
+        </div>
+        <div class="bg-option" data-bg="winter">
+          <img src="assets/bg_winter.jpg" alt="Қысқы дала" />
+          <span data-i18n="winter">Қысқы дала</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="speed">Жылдамдық</span>
+        <select id="set-speed">
+          <option value="slow" data-i18n="slow">Баяу (бастауыш)</option>
+          <option value="normal" data-i18n="normal">Орташа</option>
+          <option value="fast" data-i18n="fast">Жылдам</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="shuffle">Сұрақтарды араластыру</span>
+        <input type="checkbox" id="set-shuffle" checked />
+      </div>
+
+      <button class="btn-primary" id="settings-close" type="button" style="margin-top:14px;" data-i18n="close">Жабу</button>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div class="modal-backdrop" id="pause-modal">
+    <div class="modal-card">
+      <h2 data-i18n="paused">Кідіртілді</h2>
+      <button class="btn-primary" id="resume-btn" type="button" data-i18n="resume">Жалғастыру</button>
+      <button class="btn-secondary" id="pause-home-btn" type="button" style="width:100%; margin-top:10px;" data-i18n="home">Басты мәзір</button>
+    </div>
+  </div>
+
+  <script src="default-questions.js"></script>
+  <script src="effects.js"></script>
+  <script src="editor.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

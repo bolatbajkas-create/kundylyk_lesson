@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аламан Бәйге — Интерактивті Ат Жарыс Ойыны</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Дыбыс батырмасы (барлық экранда қолжетімді) -->
+  <button id="btn-sound" class="sound-toggle" title="Дыбысты қосу/өшіру" aria-label="Дыбысты қосу/өшіру">🔊</button>
+
+  <!-- ==================== 1. БАСТЫ ЭКРАН ==================== -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-overlay">
+      <header class="game-header">
+        <div class="badge-pill">ҰЛТТЫҚ ЗИЯТКЕРЛІК ОЙЫН</div>
+        <h1 class="game-title">АЛАМАН БӘЙГЕ</h1>
+        <p id="menu-subject-display" class="subject-subtitle">Пән: Қазақстан тарихы (Үлгі сұрақтар)</p>
+      </header>
+
+      <div class="setup-card">
+        <div class="setup-grid">
+          <!-- Ойын режимі -->
+          <div class="setup-group">
+            <label class="group-label">Ойын режимі:</label>
+            <div class="segmented-control" id="mode-selector">
+              <button type="button" class="seg-btn active" data-mode="teams">👥 Командалық (Сынып)</button>
+              <button type="button" class="seg-btn" data-mode="ai">🤖 Боттарға қарсы (1 ойыншы)</button>
+            </div>
+          </div>
+
+          <!-- Қатысушылар саны -->
+          <div class="setup-group">
+            <label class="group-label">Шабандоздар саны:</label>
+            <div class="segmented-control" id="count-selector">
+              <button type="button" class="seg-btn" data-count="2">2 ат</button>
+              <button type="button" class="seg-btn active" data-count="3">3 ат</button>
+              <button type="button" class="seg-btn" data-count="4">4 ат</button>
+            </div>
+          </div>
+
+          <!-- Мәре қашықтығы -->
+          <div class="setup-group">
+            <label class="group-label">Мәреге дейінгі қадам:</label>
+            <div class="segmented-control" id="steps-selector">
+              <button type="button" class="seg-btn active" data-steps="5">5 қадам (Жылдам)</button>
+              <button type="button" class="seg-btn" data-steps="7">7 қадам (Орташа)</button>
+              <button type="button" class="seg-btn" data-steps="10">10 қадам (Ұзақ)</button>
+            </div>
+          </div>
+
+          <!-- Таймер -->
+          <div class="setup-group">
+            <label class="group-label">Сұрақ уақыты (таймер):</label>
+            <div class="segmented-control" id="timer-selector">
+              <button type="button" class="seg-btn" data-timer="0">Шектеусіз</button>
+              <button type="button" class="seg-btn" data-timer="15">15 сек</button>
+              <button type="button" class="seg-btn active" data-timer="20">20 сек</button>
+              <button type="button" class="seg-btn" data-timer="30">30 сек</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Шабандоздар мен команда атаулары -->
+        <div class="racers-preview" id="racers-inputs"></div>
+
+        <!-- Негізгі батырмалар -->
+        <div class="menu-actions">
+          <button id="btn-start-game" class="btn btn-primary btn-lg">
+            <span>🏁</span> ЖАРЫСТЫ БАСТАУ
+          </button>
+          <button id="btn-open-editor" class="btn btn-secondary btn-lg">
+            <span>✏️</span> Мұғалім редакторы (<span id="question-count-badge">0</span> сұрақ)
+          </button>
+          <a href="../../../oiyndar.html" class="btn btn-ghost" style="text-decoration:none">← Платформаға оралу</a>
+          <button id="btn-open-rules" class="btn btn-ghost">
+            <span>📖</span> Ереже
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ОЙЫН ЭКРАНЫ ==================== -->
+  <section id="screen-game" class="screen">
+    <!-- Жоғарғы панель -->
+    <div class="hud-bar">
+      <div class="hud-left">
+        <button id="btn-back-menu" class="btn btn-small btn-dark">🏠 Мәзір</button>
+        <span id="hud-subject" class="hud-subject">Қазақстан тарихы</span>
+      </div>
+      <div class="hud-center">
+        <div id="turn-indicator" class="turn-badge">Кезек: Қызыл тұлпар</div>
+      </div>
+      <div class="hud-right">
+        <div id="timer-box" class="timer-box hidden">
+          <span>⏱️</span>
+          <span id="timer-text">20</span>с
+        </div>
+        <div class="hud-q-counter">Сұрақ: <span id="hud-q-num">1</span></div>
+      </div>
+    </div>
+
+    <!-- Сұрақ панелі (Аспан/көгал аймағында орналасқан, аттарды жаппайды) -->
+    <div id="question-panel" class="question-panel">
+      <div id="timer-progress-wrap" class="timer-progress-wrap hidden">
+        <div id="timer-progress-bar" class="timer-progress-bar"></div>
+      </div>
+      <div class="question-header">
+        <span id="q-turn-tag" class="q-turn-tag">Қызыл тұлпар жауап береді</span>
+        <span id="q-feedback-msg" class="q-feedback-msg"></span>
+      </div>
+      <h2 id="question-text" class="question-text">Сұрақ жүктелуде...</h2>
+      <div id="options-grid" class="options-grid"></div>
+    </div>
+
+    <!-- Бәйге алаңы -->
+    <div class="race-arena">
+      <!-- Мәре аркасы -->
+      <img src="assets/images/finish_arch.png" alt="Мәре" class="finish-arch" />
+      <div class="finish-line-marker"></div>
+
+      <!-- 4 Шабандоз жолағы -->
+      <div id="tracks-container" class="tracks-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ЖЕҢІМПАЗДАР ТЕРЕЗЕСІ ==================== -->
+  <div id="modal-victory" class="modal hidden">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="modal-card victory-card">
+      <img src="assets/images/trophy.png" alt="Алтын кубок" class="victory-trophy" />
+      <h2 class="victory-title">МӘРЕ! ЖЕҢІМПАЗ АНЫҚТАЛДЫ!</h2>
+      <p id="winner-subtitle" class="winner-subtitle">1-орын: Қызыл тұлпар</p>
+
+      <div id="podium-list" class="podium-list"></div>
+
+      <div class="modal-actions">
+        <button id="btn-play-again" class="btn btn-primary">🔄 Қайта жарысу</button>
+        <button id="btn-victory-menu" class="btn btn-secondary">🏠 Басты мәзірге</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. МҰҒАЛІМ РЕДАКТОРЫ ==================== -->
+  <div id="modal-editor" class="modal hidden">
+    <div class="modal-card editor-card">
+      <div class="editor-header">
+        <div>
+          <h2>✏️ Мұғалім редакторы — Сұрақтар базасы</h2>
+          <p class="editor-hint">Өз пәніңізге сұрақтар қосыңыз. Барлық өзгеріс осы браузерде автоматты түрде сақталады.</p>
+        </div>
+        <button id="btn-close-editor" class="btn btn-dark">✖ Жабу</button>
+      </div>
+
+      <!-- Пән атауы және JSON экспорт/импорт -->
+      <div class="editor-toolbar">
+        <div class="subject-input-wrap">
+          <label for="input-subject-name">Пән / Тақырып атауы:</label>
+          <input type="text" id="input-subject-name" placeholder="Мысалы: Қазақстан тарихы, 7-сынып" />
+        </div>
+        <div class="json-actions">
+          <button id="btn-export-json" class="btn btn-secondary btn-small" title="Сұрақтарды файл ретінде жүктеп, әріптестерге жіберу">
+            💾 Базаны жүктеу (JSON)
+          </button>
+          <label class="btn btn-secondary btn-small file-upload-label" title="Дайын JSON сұрақтар файлын жүктеу">
+            📂 Базаны ашу (JSON)
+            <input type="file" id="input-import-json" accept=".json" hidden />
+          </label>
+          <button id="btn-reset-default" class="btn btn-ghost btn-small" title="Бастапқы үлгі сұрақтарды қайтару">
+            ↺ Үлгі сұрақтар
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <!-- Сол жақ: Сұрақ қосу / өңдеу формасы -->
+        <form id="question-form" class="question-form">
+          <h3 id="form-mode-title">➕ Жаңа сұрақ қосу</h3>
+          <input type="hidden" id="edit-question-index" value="-1" />
+
+          <div class="form-field">
+            <label for="q-input-text">Сұрақ мәтіні:</label>
+            <textarea id="q-input-text" rows="3" placeholder="Сұрақты осында жазыңыз..." required></textarea>
+          </div>
+
+          <div class="options-inputs">
+            <div class="opt-row">
+              <input type="radio" name="correct-opt" value="0" checked title="Дұрыс жауап ретінде белгілеу" />
+              <span class="opt-letter">A</span>
+              <input type="text" id="opt-input-0" placeholder="A нұсқасы" required />
+            </div>
+            <div class="opt-row">
+              <input type="radio" name="correct-opt" value="1" title="Дұрыс жауап ретінде белгілеу" />
+              <span class="opt-letter">B</span>
+              <input type="text" id="opt-input-1" placeholder="B нұсқасы" required />
+            </div>
+            <div class="opt-row">
+              <input type="radio" name="correct-opt" value="2" title="Дұрыс жауап ретінде белгілеу" />
+              <span class="opt-letter">C</span>
+              <input type="text" id="opt-input-2" placeholder="C нұсқасы" required />
+            </div>
+            <div class="opt-row">
+              <input type="radio" name="correct-opt" value="3" title="Дұрыс жауап ретінде белгілеу" />
+              <span class="opt-letter">D</span>
+              <input type="text" id="opt-input-3" placeholder="D нұсқасы" required />
+            </div>
+          </div>
+          <p class="radio-note">* Дұрыс жауаптың сол жағындағы дөңгелекшені белгілеңіз.</p>
+
+          <div class="form-buttons">
+            <button type="submit" id="btn-save-question" class="btn btn-primary">✅ Сұрақты сақтау</button>
+            <button type="button" id="btn-cancel-edit" class="btn btn-ghost hidden">Болдырмау</button>
+          </div>
+        </form>
+
+        <!-- Оң жақ: Барлық сұрақтар тізімі -->
+        <div class="questions-list-panel">
+          <div class="list-header">
+            <h3>📋 Сақталған сұрақтар (<span id="editor-total-count">0</span>)</h3>
+            <input type="text" id="search-questions" placeholder="🔍 Сұрақ іздеу..." />
+          </div>
+          <div id="editor-questions-list" class="editor-questions-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. ОЙЫН ЕРЕЖЕСІ ==================== -->
+  <div id="modal-rules" class="modal hidden">
+    <div class="modal-card rules-card">
+      <h2>📖 «Аламан Бәйге» ойынының ережесі</h2>
+      <ul class="rules-list">
+        <li><strong>Мақсаты:</strong> Сұрақтарға дұрыс жауап беріп, өз тұлпарыңызды мәре сызығына бірінші жеткізу.</li>
+        <li><strong>Командалық режим:</strong> 2, 3 немесе 4 топ кезекпен сұрақтарға жауап береді. Әр дұрыс жауап тұлпарды 1 қадам алға шаптырады.</li>
+        <li><strong>Боттарға қарсы режим:</strong> 1-шабандоз (Қызыл тұлпар) ойыншыға тиесілі, қалған тұлпарларды компьютер басқарады.</li>
+        <li><strong>Пернетақта:</strong> Интерактивті тақтада түртуге немесе пернетақтадағы <code>1, 2, 3, 4</code> батырмаларын басуға болады.</li>
+        <li><strong>Мұғалім редакторы:</strong> Кез келген пән мұғалімі өз сұрақтарын қосып, <code>.json</code> файл ретінде сақтап, басқа мұғалімдермен бөлісе алады.</li>
+      </ul>
+      <div class="modal-actions">
+        <button id="btn-close-rules" class="btn btn-primary">Түсінікті</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

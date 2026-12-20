@@ -359,8 +359,8 @@ function collectionView(collection) {
 function extraView(groups) {
   return groups.map((g) => `<section class="game-month"><h2>${esc(g.name)}</h2><ul class="games">${g.games.map((x) => `
     <li>
-      <span class="when">${x.week}-апта</span>
-      <span class="game-title">${esc(x.title)}</span>
+      ${x.week ? `<span class="when">${x.week}-апта</span>` : ''}
+      <span class="game-title">${esc(x.title)}${x.desc ? `<br><span class="small">${esc(x.desc)}</span>` : ''}</span>
       <a class="btn" href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="Ашу: ${esc(x.title)}">Ашу</a>
     </li>`).join('')}</ul></section>`).join('');
 }

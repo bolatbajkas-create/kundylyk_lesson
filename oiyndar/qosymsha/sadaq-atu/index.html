@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Садақ ату — Командалық интерактивті ойын</title>
+  <style>
+    :root {
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --navy: rgba(15, 23, 52, 0.88);
+      --navy-card: rgba(20, 32, 74, 0.92);
+      --blue-team: #2563eb;
+      --blue-glow: #38bdf8;
+      --red-team: #dc2626;
+      --red-glow: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #fff;
+    }
+
+    /* ==================== 1. START SCREEN ==================== */
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      background: url('assets/images/bg-menu.jpeg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 24px 30px;
+      z-index: 20;
+    }
+
+    .start-top-badge {
+      background: linear-gradient(180deg, rgba(23, 37, 84, 0.92), rgba(15, 23, 42, 0.92));
+      border: 2px solid #fbbf24;
+      border-radius: 999px;
+      padding: 8px 26px;
+      font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fde68a;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      text-transform: uppercase;
+    }
+
+    .start-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-archer {
+      position: absolute;
+      bottom: -10px;
+      height: clamp(230px, 54vh, 490px);
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+    }
+
+    .menu-archer.left { left: 2%; }
+    .menu-archer.right { right: 2%; transform: scaleX(-1); }
+
+    .hero-title-box {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 18px 36px;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.65) 0%, transparent 75%);
+      border-radius: 30px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6.5vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 0 #78350f) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .q-status-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .start-bottom-bar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .menu-btn-secondary {
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid #fbbf24;
+      color: #fde68a;
+      padding: 13px 22px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .menu-btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 41, 59, 0.96);
+    }
+
+    .menu-btn-play {
+      background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%);
+      border: 3px solid #fffbeb;
+      color: #fff;
+      padding: 16px 42px;
+      border-radius: 20px;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(234, 88, 12, 0.55);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .menu-btn-play:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(234, 88, 12, 0.75);
+    }
+
+    /* ==================== 2. GAME ARENA ==================== */
+    #game-screen {
+      position: fixed;
+      inset: 0;
+      background: url('assets/images/bg-game.jpeg') center/cover no-repeat;
+      display: none;
+    }
+
+    .top-arena-bar {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      display: grid;
+      grid-template-columns: 230px 1fr 230px;
+      gap: 14px;
+      align-items: start;
+      z-index: 10;
+    }
+
+    .team-hud {
+      background: var(--navy);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .team-hud.blue { border-color: rgba(56, 189, 248, 0.55); }
+    .team-hud.red { border-color: rgba(248, 113, 113, 0.55); text-align: right; }
+
+    .team-hud.active-turn.blue {
+      border-color: #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+      transform: scale(1.03);
+    }
+
+    .team-hud.active-turn.red {
+      border-color: #f87171;
+      box-shadow: 0 0 24px rgba(248, 113, 113, 0.65);
+      transform: scale(1.03);
+    }
+
+    .team-name-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-hud.blue .team-name-label { color: #7dd3fc; }
+    .team-hud.red .team-name-label { color: #fca5a5; }
+
+    .team-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .team-hud.red .team-score-row { justify-content: flex-end; }
+
+    .team-score-val {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .team-score-unit {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .shot-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .team-hud.red .shot-dots { justify-content: flex-end; }
+
+    .shot-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    .shot-dot.hit {
+      background: #22c55e;
+      border-color: #bbf7d0;
+      color: #fff;
+    }
+
+    .shot-dot.miss {
+      background: #ef4444;
+      border-color: #fecaca;
+      color: #fff;
+    }
+
+    /* QUIZ BOARD */
+    .quiz-board {
+      background: var(--navy-card);
+      backdrop-filter: blur(10px);
+      border: 2.5px solid #fbbf24;
+      border-radius: 20px;
+      padding: 12px 18px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .turn-pill {
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .turn-pill.blue { background: #2563eb; color: #fff; }
+    .turn-pill.red { background: #dc2626; color: #fff; }
+
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fde047;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .timer-pill.urgent {
+      background: rgba(220, 38, 38, 0.85);
+      border-color: #fecaca;
+      color: #fff;
+      animation: pulseUrgent 0.6s infinite alternate;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .quiz-question {
+      text-align: center;
+      font-size: clamp(1.05rem, 1.7vw, 1.38rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.85), rgba(23, 37, 84, 0.95));
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      border-radius: 12px;
+      padding: 9px 14px;
+      color: #fff;
+      font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.14s, border-color 0.14s, background 0.14s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #fde047;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.9), rgba(30, 58, 138, 0.95));
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid #fbbf24;
+      color: #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      border-color: #bbf7d0;
+    }
+
+    .opt-btn.wrong {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      border-color: #fecaca;
+    }
+
+    /* POWER / AIM METER BAR */
+    .power-bar-wrap {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .power-labels {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+
+    .power-track {
+      position: relative;
+      width: 100%;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #22c55e 34%, #facc15 50%, #22c55e 66%, #ef4444 100%);
+      border: 2px solid #fff;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .power-center-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34%;
+      width: 32%;
+      border-left: 2px dashed rgba(255, 255, 255, 0.85);
+      border-right: 2px dashed rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    .power-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 9px;
+      background: #fff;
+      box-shadow: 0 0 10px #000;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .shoot-now-btn {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      border: 2px solid #bbf7d0;
+      color: #fff;
+      padding: 6px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45);
+      transition: transform 0.12s;
+    }
+
+    .shoot-now-btn:hover {
+      transform: scale(1.04);
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ARCHER STAGE ON LEFT */
+    .archer-stage {
+      position: absolute;
+      left: 28px;
+      bottom: 22px;
+      width: clamp(220px, 24vw, 340px);
+      height: clamp(250px, 44vh, 410px);
+      z-index: 6;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .stage-archer-img {
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+      transition: opacity 0.2s ease;
+    }
+
+    .archer-video-box {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: clamp(250px, 27vw, 390px);
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #fbbf24;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      background: #000;
+      display: none;
+      z-index: 8;
+    }
+
+    .archer-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CENTER HIT / MISS BANNER */
+    .result-banner {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      z-index: 15;
+      text-align: center;
+      padding: 16px 36px;
+      border-radius: 22px;
+      display: none;
+      pointer-events: none;
+      animation: popBanner 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    @keyframes popBanner {
+      to { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .result-banner.hit {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.96), rgba(217, 119, 6, 0.96));
+      border: 3px solid #fffbeb;
+      box-shadow: 0 16px 42px rgba(245, 158, 11, 0.65);
+    }
+
+    .result-banner.miss {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.96), rgba(185, 28, 28, 0.96));
+      border: 3px solid #fecaca;
+      box-shadow: 0 16px 42px rgba(220, 38, 38, 0.65);
+    }
+
+    .result-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .result-banner p {
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 800;
+      color: #fffbeb;
+      margin-top: 2px;
+    }
+
+    .bottom-controls {
+      position: absolute;
+      bottom: 12px;
+      right: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 12;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.84);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: rgba(30, 41, 59, 0.95); }
+    .mini-btn.danger { background: rgba(220, 38, 38, 0.85); border-color: #fca5a5; }
+
+    /* ==================== 3. MODALS (EDITOR / RULES / VICTORY) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 40;
+    }
+
+    .modal-box {
+      background: #111827;
+      border: 2px solid #fbbf24;
+      border-radius: 24px;
+      padding: 26px 30px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 12px;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.4rem;
+      color: #fde047;
+    }
+
+    .editor-count-badge {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-left: auto;
+    }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .editor-notice {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .editor-parity-tip {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 130px;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .field-group input, .q-item input, .q-item select {
+      width: 100%;
+      background: #1f2937;
+      border: 1.5px solid #374151;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .field-group input:focus, .q-item input:focus, .q-item select:focus {
+      outline: none;
+      border-color: #fbbf24;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .empty-q-box {
+      text-align: center;
+      padding: 28px 16px;
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .q-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .q-item-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-num-badge {
+      background: #fbbf24;
+      color: #111827;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .q-opts-edit {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* VICTORY MODAL */
+    .victory-card {
+      text-align: center;
+      max-width: 540px;
+    }
+
+    .victory-trophy {
+      width: 95px;
+      height: 95px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+
+    .victory-scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .v-team-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid transparent;
+    }
+
+    .v-team-box.blue { border-color: #38bdf8; }
+    .v-team-box.red { border-color: #f87171; }
+
+    .v-team-box .pts {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fde047;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .top-arena-bar { grid-template-columns: 1fr 1fr; }
+      .quiz-board { grid-column: 1 / -1; order: 3; }
+      .options-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. START SCREEN ==================== -->
+  <div id="start-screen">
+    <div class="start-top-badge">Ұлттық ойын • Екі команда • Викторина</div>
+
+    <div class="start-stage">
+      <img class="menu-archer left" src="assets/images/archer-blue.png" alt="Көк садақшы" />
+
+      <div class="hero-title-box">
+        <div class="hero-title">САДАҚ АТУ</div>
+        <div class="hero-sub">Сұраққа дұрыс жауап беріп, нысананы дәл көзде!</div>
+        <div class="q-status-pill" id="q-status-pill">Дайын сұрақтар саны: 0</div>
+      </div>
+
+      <img class="menu-archer right" src="assets/images/archer-red.png" alt="Қызыл садақшы" />
+    </div>
+
+    <div class="start-bottom-bar">
+      <button class="menu-btn-secondary" onclick="openEditor(false)">⚙️ Сұрақтарды қосу / баптау</button>
+      <button class="menu-btn-play" onclick="tryStartGame()">▶ ОЙЫНДЫ БАСТАУ</button>
+      <a class="menu-btn-secondary" href="../../../oiyndar.html" style="text-decoration:none">← Платформаға оралу</a>
+      <button class="menu-btn-secondary" onclick="openRules()">📜 Ойын ережесі</button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. GAME SCREEN ==================== -->
+  <div id="game-screen">
+    <div class="top-arena-bar">
+      <div class="team-hud blue" id="hud-blue">
+        <div class="team-name-label" id="hud-blue-name">Көк бөрілер</div>
+        <div class="team-score-row">
+          <span class="team-score-val" id="hud-blue-score">0</span>
+          <span class="team-score-unit">ұпай</span>
+        </div>
+        <div class="shot-dots" id="dots-blue"></div>
+      </div>
+
+      <div class="quiz-board">
+        <div class="quiz-meta">
+          <span class="turn-pill blue" id="turn-pill">1-команданың кезегі • 1-сұрақ</span>
+          <span class="timer-pill" id="timer-pill">⏱ 20с</span>
+        </div>
+
+        <div class="quiz-question" id="quiz-question">Сұрақ жүктелуде...</div>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="power-bar-wrap" id="power-bar-wrap">
+          <div class="power-labels">
+            <span>Ақырын (+6)</span>
+            <span>🎯 Орташа • Дәл тигізу (+10)</span>
+            <span>Қатты (+6)</span>
+          </div>
+          <div class="power-track" id="power-track" onclick="lockPowerAndShoot()">
+            <div class="power-center-zone"></div>
+            <div class="power-needle" id="power-needle"></div>
+          </div>
+          <button type="button" class="shoot-now-btn" onclick="lockPowerAndShoot()">🏹 АТУ! (немесе Бос орын)</button>
+        </div>
+      </div>
+
+      <div class="team-hud red" id="hud-red">
+        <div class="team-name-label" id="hud-red-name">Қызыл сұңқарлар</div>
+        <div class="team-score-row">
+          <span class="team-score-val" id="hud-red-score">0</span>
+          <span class="team-score-unit">ұпай</span>
+        </div>
+        <div class="shot-dots" id="dots-red"></div>
+      </div>
+    </div>
+
+    <div class="archer-stage">
+      <img class="stage-archer-img" id="stage-archer-img" src="assets/images/archer-blue.png" alt="Садақшы" />
+      <div class="archer-video-box" id="archer-video-box">
+        <video id="archer-video" playsinline muted preload="auto"></video>
+      </div>
+    </div>
+
+    <canvas id="arenaCanvas"></canvas>
+
+    <div class="result-banner hit" id="result-banner">
+      <h2 id="banner-title">ДӘЛ ТИДІ!!</h2>
+      <p id="banner-sub">Алтын шеңбер • +10 ұпай</p>
+    </div>
+
+    <div class="bottom-controls">
+      <button class="mini-btn" id="sound-btn" onclick="toggleSound()">🔊 Дыбыс: Қосулы</button>
+      <button class="mini-btn danger" onclick="returnToMenu()">✖ Мәзір</button>
+    </div>
+  </div>
+
+  <!-- ==================== 3. QUESTION EDITOR MODAL ==================== -->
+  <div class="modal-backdrop" id="editor-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⚙️ Сұрақтар мен командаларды баптау</h2>
+        <span class="editor-count-badge" id="editor-count-badge">Барлығы: 0 сұрақ</span>
+        <button class="close-x" onclick="closeModal('editor-modal')">✕</button>
+      </div>
+
+      <div class="editor-notice" id="editor-notice">
+        Ойынды бастау үшін алдымен төмендегі <strong>«+ Сұрақ қосу»</strong> батырмасы арқылы өз сұрақтарыңызды енгізіңіз!
+      </div>
+
+      <div class="editor-parity-tip" id="editor-parity-tip">
+        💡 Кеңес: Екі командаға тең мүмкіндік берілуі үшін сұрақтар санын жұп (2, 4, 6, 8...) етіп қосқан дұрыс.
+      </div>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label>1-команда атауы (Көк)</label>
+          <input type="text" id="cfg-blue-name" value="Көк бөрілер" maxlength="32" />
+        </div>
+        <div class="field-group">
+          <label>2-команда атауы (Қызыл)</label>
+          <input type="text" id="cfg-red-name" value="Қызыл сұңқарлар" maxlength="32" />
+        </div>
+        <div class="field-group">
+          <label>Уақыт (секунд)</label>
+          <input type="number" id="cfg-timer" min="5" max="180" value="20" />
+        </div>
+      </div>
+
+      <div class="q-list" id="q-editor-list"></div>
+
+      <div class="editor-toolbar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="menu-btn-secondary" style="padding:10px 16px; font-size:0.92rem;" onclick="addQuestionRow()">+ Сұрақ қосу</button>
+          <button class="mini-btn" onclick="exportQuestionsFile()">📤 Файлға сақтау</button>
+          <button class="mini-btn" onclick="document.getElementById('import-file-input').click()">📥 Файлдан жүктеу</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;" onchange="importQuestionsFile(event)" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="mini-btn danger" onclick="clearAllQuestions()">Тазалау</button>
+          <button class="menu-btn-play" style="padding:10px 24px; font-size:1rem;" onclick="saveEditorSettings()">Сақтау</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. RULES MODAL ==================== -->
+  <div class="modal-backdrop" id="rules-modal">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <h2>📜 Ойын ережесі</h2>
+        <button class="close-x" onclick="closeModal('rules-modal')">✕</button>
+      </div>
+      <div style="line-height:1.75; color:#e2e8f0; font-size:1rem;">
+        <p>1. Ойын басталмас бұрын мұғалім <strong>«Сұрақтарды қосу / баптау»</strong> батырмасы арқылы өз сабағының сұрақтарын енгізеді.</p>
+        <p>2. Екі команда (<strong>Көк</strong> және <strong>Қызыл</strong>) кезекпен экрандағы сұраққа жауап береді (пернетақтада <strong>1–4</strong> немесе <strong>A–D</strong> пернелерін де қолдануға болады).</p>
+        <p>3. <strong>Дұрыс жауап берсе:</strong> көздеу шкаласы ашылады! Шкаланы немесе <strong>«АТУ!»</strong> батырмасын (немесе <strong>Бос орын / Space</strong>) басып жебені атыңыз: ортасына жақын тисе — <strong>+10 ұпай</strong> (Алтын шеңбер), қызыл шеңберге — <strong>+8 ұпай</strong>, көк шеңберге — <strong>+6 ұпай</strong> беріледі.</p>
+        <p>4. <strong>Қате жауап берсе немесе уақыт бітсе:</strong> жебе нысанаға тимейді (<strong>0 ұпай</strong>) және кезек келесі командаға өтеді.</p>
+        <p style="margin-top:10px; color:#fde047;">💡 Дайындаған сұрақтарыңызды <strong>«Файлға сақтау»</strong> арқылы компьютерге жүктеп алып, басқа сыныптарда да қайта жүктей аласыз.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. VICTORY MODAL ==================== -->
+  <div class="modal-backdrop" id="victory-modal">
+    <div class="modal-box victory-card">
+      <img class="victory-trophy" src="assets/images/effect-confetti.png" alt="Жеңіс" />
+      <h2 id="victory-title" style="font-size:1.9rem; color:#fde047;">Жеңімпаз: Көк бөрілер!</h2>
+      <div class="victory-scores">
+        <div class="v-team-box blue">
+          <div id="v-blue-name" style="font-weight:800; color:#7dd3fc;">Көк бөрілер</div>
+          <div class="pts" id="v-blue-score">0 ұпай</div>
+        </div>
+        <div class="v-team-box red">
+          <div id="v-red-name" style="font-weight:800; color:#fca5a5;">Қызыл сұңқарлар</div>
+          <div class="pts" id="v-red-score">0 ұпай</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:center;">
+        <button class="menu-btn-play" style="padding:12px 28px; font-size:1.05rem;" onclick="startGame()">🔄 Қайта ойнау</button>
+        <button class="menu-btn-secondary" onclick="returnToMenu()">🏠 Басты мәзір</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Start completely clean with NO preloaded sample questions
+    let config = {
+      blueName: "Көк бөрілер",
+      redName: "Қызыл сұңқарлар",
+      timerSec: 20,
+      questions: []
+    };
+
+    function normalizeQuestion(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const qText = String(raw.q ?? raw.question ?? '').trim();
+      const rawOpts = Array.isArray(raw.options) ? raw.options : [];
+      const options = [0, 1, 2, 3].map(i => (rawOpts[i] !== undefined && rawOpts[i] !== null) ? String(rawOpts[i]) : '');
+      let ans = 0;
+      if (typeof raw.answer === 'number' && Number.isFinite(raw.answer)) {
+        ans = Math.min(3, Math.max(0, Math.floor(raw.answer)));
+      } else if (typeof raw.answer === 'string') {
+        const trimmed = raw.answer.trim().toUpperCase();
+        const letterIdx = ['A', 'B', 'C', 'D'].indexOf(trimmed);
+        if (letterIdx !== -1) ans = letterIdx;
+        else if (!Number.isNaN(parseInt(trimmed, 10))) {
+          ans = Math.min(3, Math.max(0, parseInt(trimmed, 10)));
+        }
+      }
+      return { q: qText, options, answer: ans };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    try {
+      const saved = localStorage.getItem('sadaq_atu_extra_cfg');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.questions)) {
+          config.blueName = String(parsed.blueName || "Көк бөрілер").trim() || "Көк бөрілер";
+          config.redName = String(parsed.redName || "Қызыл сұңқарлар").trim() || "Қызыл сұңқарлар";
+          config.timerSec = Math.max(5, Math.min(180, parseInt(parsed.timerSec, 10) || 20));
+          config.questions = parsed.questions
+            .map(normalizeQuestion)
+            .filter(item => item && item.q.length > 0)
+            .map(item => ({
+              q: item.q,
+              options: item.options.map((o, i) => o.trim() || ['A', 'B', 'C', 'D'][i]),
+              answer: item.answer
+            }));
+        }
+      }
+    } catch (e) {}
+
+    function refreshStartStatus() {
+      const count = config.questions.length;
+      const pill = document.getElementById('q-status-pill');
+      if (count === 0) {
+        pill.textContent = 'Сұрақтар әлі қосылмаған (0 сұрақ)';
+        pill.style.borderColor = 'rgba(248, 113, 113, 0.7)';
+        pill.style.color = '#fecaca';
+      } else {
+        pill.textContent = `Дайын сұрақтар саны: ${count}`;
+        pill.style.borderColor = 'rgba(74, 222, 128, 0.7)';
+        pill.style.color = '#bbf7d0';
+      }
+    }
+    refreshStartStatus();
+
+    // Preload images
+    const imgs = {};
+    const imageList = {
+      target: 'assets/images/target.png',
+      flagBlue: 'assets/images/flag-blue.png',
+      flagRed: 'assets/images/flag-red.png',
+      arrow: 'assets/images/arrow.png',
+      burst: 'assets/images/effect-burst.png',
+      stars: 'assets/images/effect-stars.png',
+      confetti: 'assets/images/effect-confetti.png'
+    };
+    for (const [k, src] of Object.entries(imageList)) {
+      const im = new Image();
+      im.src = src;
+      imgs[k] = im;
+    }
+
+    const videos = {
+      blue: ['assets/videos/blue-1.mp4'],
+      red: ['assets/videos/red-1.mp4']
+    };
+
+    let state = {
+      turn: 'blue',
+      qIndex: 0,
+      scores: { blue: 0, red: 0 },
+      history: { blue: [], red: [] },
+      videoStep: { blue: 0, red: 0 },
+      timeLeft: 20,
+      timerInterval: null,
+      phase: 'menu',
+      powerPos: 50,
+      powerDir: 1,
+      powerAnimId: null,
+      lastPowerTime: 0,
+      autoShootTimeout: null,
+      shootDelayTimeout: null,
+      nextTurnTimeout: null
+    };
+
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSfx(type) {
+      if (!soundEnabled || !AudioCtx) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.28);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.29);
+          osc.start(now); osc.stop(now + 0.3);
+        } else if (type === 'shoot') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.22);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'bullseye') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.1);
+          osc.frequency.setValueAtTime(1046.5, now + 0.2);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now); osc.stop(now + 0.52);
+        } else if (type === 'tick') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 Дыбыс: Қосулы' : '🔇 Дыбыс: Өшірулі';
+    }
+
+    // Canvas setup
+    const canvas = document.getElementById('arenaCanvas');
+    const ctx = canvas.getContext('2d');
+    let stuckArrows = [];
+    let flyingArrow = null;
+    let hitEffect = null;
+    let floatingScore = null;
+    let renderLoopId = null;
+    let lastRenderTime = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // Calibrated to actual target.png (577x800, bullseye center at norm 0.6075, 0.2493)
+    function getTargetGeometry() {
+      const tx = canvas.width - Math.min(200, canvas.width * 0.16);
+      const ty = canvas.height * 0.67;
+      const th = Math.min(310, canvas.height * 0.44);
+      const tw = th * (577 / 800);
+      const imgLeft = tx - tw / 2;
+      const imgTop = ty - th / 2;
+      const centerX = imgLeft + tw * 0.6075;
+      const centerY = imgTop + th * 0.2493;
+      const radius = tw * 0.36;
+      return { tx, ty, tw, th, centerX, centerY, radius };
+    }
+
+    // Draws arrow anchored at its arrowhead tip (x, y)
+    function drawArrow(x, y, angle, scale = 1) {
+      if (!imgs.arrow || !imgs.arrow.complete) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(-scale, scale);
+      const w = 124;
+      const h = w * (imgs.arrow.height / imgs.arrow.width || 0.116);
+      ctx.drawImage(imgs.arrow, 0, -h / 2, w, h);
+      ctx.restore();
+    }
+
+    function renderLoop(timestamp) {
+      if (!lastRenderTime) lastRenderTime = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastRenderTime) / 1000);
+      lastRenderTime = timestamp;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const { tx, ty, tw, th, centerX, centerY, radius } = getTargetGeometry();
+
+      const flagImg = state.turn === 'blue' ? imgs.flagBlue : imgs.flagRed;
+      if (flagImg && flagImg.complete) {
+        const fh = th * 0.92;
+        const fw = fh * (flagImg.width / flagImg.height || 0.667);
+        ctx.drawImage(flagImg, tx - tw * 0.95, ty - fh * 0.56, fw, fh);
+      }
+
+      if (imgs.target && imgs.target.complete) {
+        ctx.drawImage(imgs.target, tx - tw / 2, ty - th / 2, tw, th);
+      }
+
+      for (const sa of stuckArrows) {
+        const sx = centerX + sa.relX * radius;
+        const sy = centerY + sa.relY * radius;
+        drawArrow(sx, sy, sa.angle, 0.84);
+      }
+
+      if (flyingArrow) {
+        flyingArrow.t += dt * 1.95;
+        const t = Math.min(1, flyingArrow.t);
+        const x = flyingArrow.x0 + (flyingArrow.x1 - flyingArrow.x0) * t;
+        const linearY = flyingArrow.y0 + (flyingArrow.y1 - flyingArrow.y0) * t;
+        const arc = -Math.sin(t * Math.PI) * flyingArrow.arcHeight;
+        const y = linearY + arc;
+
+        const dx = flyingArrow.x1 - flyingArrow.x0;
+        const dy = (flyingArrow.y1 - flyingArrow.y0) - Math.cos(t * Math.PI) * Math.PI * flyingArrow.arcHeight;
+        const angle = Math.atan2(dy, dx);
+
+        drawArrow(x, y, angle, 0.96);
+
+        if (t >= 1) {
+          const cb = flyingArrow.onArrive;
+          flyingArrow = null;
+          if (cb) cb();
+        }
+      }
+
+      if (hitEffect && hitEffect.life > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, hitEffect.life);
+        if (hitEffect.img && hitEffect.img.complete) {
+          ctx.drawImage(hitEffect.img, hitEffect.x - 95, hitEffect.y - 95, 190, 190);
+        }
+        ctx.restore();
+        hitEffect.life -= dt * 1.45;
+      }
+
+      if (floatingScore && floatingScore.life > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, floatingScore.life * 1.4);
+        ctx.font = '900 34px "Segoe UI", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.strokeText(floatingScore.text, floatingScore.x, floatingScore.y);
+        ctx.fillStyle = floatingScore.color;
+        ctx.fillText(floatingScore.text, floatingScore.x, floatingScore.y);
+        ctx.restore();
+        floatingScore.y -= dt * 42;
+        floatingScore.life -= dt * 0.9;
+      }
+
+      renderLoopId = requestAnimationFrame(renderLoop);
+    }
+
+    function stopRenderLoop() {
+      if (renderLoopId !== null) {
+        cancelAnimationFrame(renderLoopId);
+        renderLoopId = null;
+      }
+      lastRenderTime = 0;
+    }
+
+    // ==================== GAME FLOW ====================
+    function tryStartGame() {
+      if (config.questions.length === 0) {
+        openEditor(true);
+        return;
+      }
+      startGame();
+    }
+
+    function startGame() {
+      if (config.questions.length === 0) {
+        openEditor(true);
+        return;
+      }
+      clearTimers();
+      stopRenderLoop();
+      closeModal('victory-modal');
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('game-screen').style.display = 'block';
+      resizeCanvas();
+
+      stuckArrows = [];
+      flyingArrow = null;
+      hitEffect = null;
+      floatingScore = null;
+
+      state = {
+        turn: 'blue',
+        qIndex: 0,
+        scores: { blue: 0, red: 0 },
+        history: { blue: [], red: [] },
+        videoStep: { blue: 0, red: 0 },
+        timeLeft: config.timerSec,
+        timerInterval: null,
+        phase: 'question',
+        powerPos: 50,
+        powerDir: 1,
+        powerAnimId: null,
+        lastPowerTime: 0,
+        autoShootTimeout: null,
+        shootDelayTimeout: null,
+        nextTurnTimeout: null
+      };
+
+      document.getElementById('hud-blue-name').textContent = config.blueName;
+      document.getElementById('hud-red-name').textContent = config.redName;
+
+      updateHUD();
+      loadCurrentQuestion();
+      renderLoopId = requestAnimationFrame(renderLoop);
+    }
+
+    function returnToMenu() {
+      clearTimers();
+      stopRenderLoop();
+      state.phase = 'menu';
+      closeModal('victory-modal');
+      document.getElementById('game-screen').style.display = 'none';
+      document.getElementById('start-screen').style.display = 'flex';
+      refreshStartStatus();
+    }
+
+    function clearTimers() {
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+      if (state.powerAnimId) { cancelAnimationFrame(state.powerAnimId); state.powerAnimId = null; }
+      if (state.autoShootTimeout) { clearTimeout(state.autoShootTimeout); state.autoShootTimeout = null; }
+      if (state.shootDelayTimeout) { clearTimeout(state.shootDelayTimeout); state.shootDelayTimeout = null; }
+      if (state.nextTurnTimeout) { clearTimeout(state.nextTurnTimeout); state.nextTurnTimeout = null; }
+
+      flyingArrow = null;
+      hitEffect = null;
+      floatingScore = null;
+
+      const vid = document.getElementById('archer-video');
+      vid.pause();
+      document.getElementById('archer-video-box').style.display = 'none';
+      document.getElementById('stage-archer-img').style.opacity = '1';
+      document.getElementById('result-banner').style.display = 'none';
+      document.getElementById('power-bar-wrap').style.display = 'none';
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-blue-score').textContent = state.scores.blue;
+      document.getElementById('hud-red-score').textContent = state.scores.red;
+
+      document.getElementById('hud-blue').classList.toggle('active-turn', state.turn === 'blue');
+      document.getElementById('hud-red').classList.toggle('active-turn', state.turn === 'red');
+
+      document.getElementById('stage-archer-img').src =
+        state.turn === 'blue' ? 'assets/images/archer-blue.png' : 'assets/images/archer-red.png';
+
+      const totalQ = config.questions.length;
+      const blueQuota = Math.ceil(totalQ / 2);
+      const redQuota = Math.floor(totalQ / 2);
+      const quotas = { blue: blueQuota, red: redQuota };
+
+      ['blue', 'red'].forEach(team => {
+        const box = document.getElementById(`dots-${team}`);
+        box.innerHTML = '';
+        const count = Math.max(quotas[team], state.history[team].length);
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'shot-dot';
+          const res = state.history[team][i];
+          if (res === 'hit') {
+            dot.classList.add('hit');
+            dot.textContent = '✓';
+          } else if (res === 'miss') {
+            dot.classList.add('miss');
+            dot.textContent = '✕';
+          }
+          box.appendChild(dot);
+        }
+      });
+    }
+
+    function loadCurrentQuestion() {
+      clearTimers();
+      state.phase = 'question';
+      state.timeLeft = config.timerSec;
+
+      const teamName = state.turn === 'blue' ? config.blueName : config.redName;
+      const totalQ = config.questions.length;
+      const turnPill = document.getElementById('turn-pill');
+      turnPill.className = `turn-pill ${state.turn}`;
+      turnPill.textContent = `${teamName} • ${state.qIndex + 1} / ${totalQ}-сұрақ`;
+
+      const qObj = config.questions[state.qIndex];
+      document.getElementById('quiz-question').textContent = qObj.q;
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'opt-letter';
+        letterSpan.textContent = letters[idx];
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.onclick = () => submitAnswer(idx, btn);
+        grid.appendChild(btn);
+      });
+
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (state.phase !== 'question') return;
+        state.timeLeft--;
+        updateTimerDisplay();
+        if (state.timeLeft > 0 && state.timeLeft <= 3) {
+          playSfx('tick');
+        }
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+          const allBtns = document.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          if (allBtns[qObj.answer]) allBtns[qObj.answer].classList.add('correct');
+          playSfx('wrong');
+          handleWrongOrTimeout('Уақыт аяқталды! (0 ұпай)');
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const pill = document.getElementById('timer-pill');
+      pill.textContent = `⏱ ${state.timeLeft}с`;
+      pill.classList.toggle('urgent', state.timeLeft <= 5 && state.phase === 'question');
+    }
+
+    function submitAnswer(chosenIdx, clickedBtn) {
+      if (state.phase !== 'question') return;
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      document.getElementById('timer-pill').classList.remove('urgent');
+
+      const qObj = config.questions[state.qIndex];
+      const allBtns = document.querySelectorAll('.opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (chosenIdx === qObj.answer) {
+        clickedBtn.classList.add('correct');
+        playSfx('correct');
+        startPowerMeter();
+      } else {
+        clickedBtn.classList.add('wrong');
+        if (allBtns[qObj.answer]) allBtns[qObj.answer].classList.add('correct');
+        playSfx('wrong');
+        handleWrongOrTimeout('Қате жауап бердіңіз (0 ұпай)');
+      }
+    }
+
+    function startPowerMeter() {
+      state.phase = 'power';
+      const wrap = document.getElementById('power-bar-wrap');
+      const needle = document.getElementById('power-needle');
+      wrap.style.display = 'flex';
+      state.powerPos = 12;
+      state.powerDir = 1;
+      state.lastPowerTime = 0;
+
+      function animateNeedle(ts) {
+        if (state.phase !== 'power') return;
+        if (!state.lastPowerTime) state.lastPowerTime = ts;
+        const dt = Math.min(0.05, (ts - state.lastPowerTime) / 1000);
+        state.lastPowerTime = ts;
+
+        state.powerPos += state.powerDir * 95 * dt;
+        if (state.powerPos >= 96) { state.powerPos = 96; state.powerDir = -1; }
+        if (state.powerPos <= 4) { state.powerPos = 4; state.powerDir = 1; }
+        needle.style.left = state.powerPos + '%';
+        state.powerAnimId = requestAnimationFrame(animateNeedle);
+      }
+      state.powerAnimId = requestAnimationFrame(animateNeedle);
+
+      state.autoShootTimeout = setTimeout(() => {
+        if (state.phase === 'power') lockPowerAndShoot();
+      }, 3800);
+    }
+
+    function lockPowerAndShoot() {
+      if (state.phase !== 'power') return;
+      state.phase = 'animating';
+      cancelAnimationFrame(state.powerAnimId);
+      state.powerAnimId = null;
+      clearTimeout(state.autoShootTimeout);
+      state.autoShootTimeout = null;
+      document.getElementById('power-bar-wrap').style.display = 'none';
+
+      const distFromCenter = Math.abs(state.powerPos - 50);
+      let pts = 10;
+      let ringText = 'Алтын шеңбер • +10 ұпай';
+      let offsetRatio = 0.08;
+      let fxImg = imgs.confetti;
+
+      if (distFromCenter <= 16) {
+        pts = 10;
+        ringText = 'Алтын шеңбер • +10 ұпай';
+        offsetRatio = 0.08;
+        fxImg = imgs.confetti;
+      } else if (distFromCenter <= 32) {
+        pts = 8;
+        ringText = 'Қызыл шеңбер • +8 ұпай';
+        offsetRatio = 0.36;
+        fxImg = imgs.stars;
+      } else {
+        pts = 6;
+        ringText = 'Көк шеңбер • +6 ұпай';
+        offsetRatio = 0.66;
+        fxImg = imgs.burst;
+      }
+
+      playArcherVideoThenShoot(true, pts, ringText, offsetRatio, fxImg);
+    }
+
+    function handleWrongOrTimeout(reasonText) {
+      state.phase = 'animating';
+      playArcherVideoThenShoot(false, 0, reasonText, 1.35, null);
+    }
+
+    function playArcherVideoThenShoot(isHit, pts, subText, offsetRatio, fxImg) {
+      const team = state.turn;
+      const vidBox = document.getElementById('archer-video-box');
+      const vid = document.getElementById('archer-video');
+      const staticArcher = document.getElementById('stage-archer-img');
+
+      const list = videos[team];
+      const vidSrc = list[state.videoStep[team] % list.length];
+      state.videoStep[team]++;
+
+      vid.src = vidSrc;
+      try { vid.currentTime = 0; } catch (e) {}
+      staticArcher.style.opacity = '0';
+      vidBox.style.display = 'block';
+      vid.play().catch(() => {});
+
+      state.shootDelayTimeout = setTimeout(() => {
+        if (state.phase !== 'animating') return;
+        playSfx('shoot');
+        const { centerX, centerY, radius } = getTargetGeometry();
+        const startX = Math.min(280, canvas.width * 0.23);
+        const startY = canvas.height * 0.68;
+
+        const theta = (Math.random() - 0.5) * Math.PI * 0.85;
+        const spreadX = Math.cos(theta) * radius * offsetRatio * 0.28;
+        const spreadY = Math.sin(theta) * radius * offsetRatio;
+
+        const endX = isHit ? centerX + spreadX : centerX - radius * 0.55;
+        const endY = isHit ? centerY + spreadY : canvas.height * 0.90;
+
+        flyingArrow = {
+          x0: startX,
+          y0: startY,
+          x1: endX,
+          y1: endY,
+          t: 0,
+          arcHeight: isHit ? 75 : 45,
+          onArrive: () => {
+            if (state.phase !== 'animating') return;
+            vid.pause();
+            vidBox.style.display = 'none';
+            staticArcher.style.opacity = '1';
+
+            if (isHit) {
+              playSfx('bullseye');
+              state.scores[team] += pts;
+              state.history[team].push('hit');
+              stuckArrows.push({
+                relX: (endX - centerX) / radius,
+                relY: (endY - centerY) / radius,
+                angle: 0.05
+              });
+              if (stuckArrows.length > 10) stuckArrows.shift();
+              hitEffect = { x: endX, y: endY, img: fxImg, life: 1.0 };
+              floatingScore = {
+                x: centerX,
+                y: centerY - radius * 0.9,
+                text: `+${pts}`,
+                color: pts === 10 ? '#fde047' : (pts === 8 ? '#fca5a5' : '#7dd3fc'),
+                life: 1.1
+              };
+              showBanner(true, pts === 10 ? 'ДӘЛ ТИДІ!!' : 'ЖАРАЙСЫҢ!!', subText);
+            } else {
+              state.history[team].push('miss');
+              floatingScore = {
+                x: centerX,
+                y: centerY - radius * 0.7,
+                text: '0',
+                color: '#f87171',
+                life: 1.0
+              };
+              showBanner(false, 'ТИМЕДІ!!', subText);
+            }
+
+            updateHUD();
+            state.nextTurnTimeout = setTimeout(() => {
+              if (state.phase !== 'animating') return;
+              document.getElementById('result-banner').style.display = 'none';
+              advanceTurn();
+            }, 1900);
+          }
+        };
+      }, 1250);
+    }
+
+    function showBanner(isHit, title, sub) {
+      const banner = document.getElementById('result-banner');
+      banner.className = `result-banner ${isHit ? 'hit' : 'miss'}`;
+      document.getElementById('banner-title').textContent = title;
+      document.getElementById('banner-sub').textContent = sub;
+      banner.style.display = 'block';
+    }
+
+    function advanceTurn() {
+      state.qIndex++;
+
+      if (state.qIndex >= config.questions.length) {
+        showVictory();
+        return;
+      }
+
+      state.turn = state.turn === 'blue' ? 'red' : 'blue';
+      updateHUD();
+      loadCurrentQuestion();
+    }
+
+    function showVictory() {
+      state.phase = 'ended';
+      const bScore = state.scores.blue;
+      const rScore = state.scores.red;
+
+      let title = '🤝 Тең ойын!';
+      if (bScore > rScore) title = `🏆 Жеңімпаз: ${config.blueName}!`;
+      else if (rScore > bScore) title = `🏆 Жеңімпаз: ${config.redName}!`;
+
+      document.getElementById('victory-title').textContent = title;
+      document.getElementById('v-blue-name').textContent = config.blueName;
+      document.getElementById('v-red-name').textContent = config.redName;
+      document.getElementById('v-blue-score').textContent = `${bScore} ұпай`;
+      document.getElementById('v-red-score').textContent = `${rScore} ұпай`;
+
+      document.getElementById('victory-modal').style.display = 'flex';
+    }
+
+    // Keyboard shortcuts for classroom convenience
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+      if (state.phase === 'power' && (e.code === 'Space' || e.code === 'Enter')) {
+        e.preventDefault();
+        lockPowerAndShoot();
+        return;
+      }
+
+      if (state.phase === 'question') {
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined) {
+          const btns = document.querySelectorAll('#options-grid .opt-btn');
+          if (btns[idx] && !btns[idx].disabled) {
+            btns[idx].click();
+          }
+        }
+      }
+    });
+
+    // ==================== TEACHER QUESTION EDITOR ====================
+    let draftQuestions = [];
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    function openRules() {
+      openModal('rules-modal');
+    }
+
+    function updateEditorMeta() {
+      const count = draftQuestions.length;
+      document.getElementById('editor-count-badge').textContent = `Барлығы: ${count} сұрақ`;
+      const parityTip = document.getElementById('editor-parity-tip');
+      parityTip.style.display = (count > 1 && count % 2 !== 0) ? 'block' : 'none';
+    }
+
+    function openEditor(showEmptyAlert = false) {
+      document.getElementById('cfg-blue-name').value = config.blueName;
+      document.getElementById('cfg-red-name').value = config.redName;
+      document.getElementById('cfg-timer').value = config.timerSec;
+      document.getElementById('editor-notice').style.display = showEmptyAlert ? 'block' : 'none';
+
+      draftQuestions = JSON.parse(JSON.stringify(config.questions));
+      if (draftQuestions.length === 0 && showEmptyAlert) {
+        draftQuestions.push({ q: '', options: ['', '', '', ''], answer: 0 });
+      }
+      renderEditorQuestions();
+      openModal('editor-modal');
+    }
+
+    function renderEditorQuestions() {
+      const list = document.getElementById('q-editor-list');
+      list.innerHTML = '';
+      updateEditorMeta();
+
+      if (draftQuestions.length === 0) {
+        list.innerHTML = `
+          <div class="empty-q-box">
+            Әзірге бірде-бір сұрақ енгізілмеген.<br/>
+            Төмендегі <strong>«+ Сұрақ қосу»</strong> батырмасын басып, өз сұрақтарыңызды жазыңыз.
+          </div>
+        `;
+        return;
+      }
+
+      draftQuestions.forEach((rawItem, idx) => {
+        const item = normalizeQuestion(rawItem) || { q: '', options: ['', '', '', ''], answer: 0 };
+        const div = document.createElement('div');
+        div.className = 'q-item';
+        div.innerHTML = `
+          <div class="q-item-top">
+            <span class="q-num-badge">${idx + 1}-сұрақ</span>
+            <input type="text" class="ed-q" value="${escapeHtml(item.q)}" placeholder="Сұрақты осында жазыңыз..." />
+          </div>
+          <div class="q-opts-edit">
+            <input type="text" class="ed-opt0" value="${escapeHtml(item.options[0])}" placeholder="A нұсқасы" />
+            <input type="text" class="ed-opt1" value="${escapeHtml(item.options[1])}" placeholder="B нұсқасы" />
+            <input type="text" class="ed-opt2" value="${escapeHtml(item.options[2])}" placeholder="C нұсқасы" />
+            <input type="text" class="ed-opt3" value="${escapeHtml(item.options[3])}" placeholder="D нұсқасы" />
+          </div>
+          <div class="q-item-bottom">
+            <label style="font-size:0.85rem; color:#fde68a;">
+              Дұрыс жауап:
+              <select class="ed-ans" style="width:auto; margin-left:6px;">
+                <option value="0" ${item.answer === 0 ? 'selected' : ''}>A</option>
+                <option value="1" ${item.answer === 1 ? 'selected' : ''}>B</option>
+                <option value="2" ${item.answer === 2 ? 'selected' : ''}>C</option>
+                <option value="3" ${item.answer === 3 ? 'selected' : ''}>D</option>
+              </select>
+            </label>
+            <button type="button" class="mini-btn danger" onclick="removeQuestionRow(${idx})">Өшіру</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function syncDraftFromDOM() {
+      const items = document.querySelectorAll('#q-editor-list .q-item');
+      if (items.length === 0) return;
+      const result = [];
+      items.forEach(el => {
+        result.push({
+          q: el.querySelector('.ed-q').value,
+          options: [
+            el.querySelector('.ed-opt0').value,
+            el.querySelector('.ed-opt1').value,
+            el.querySelector('.ed-opt2').value,
+            el.querySelector('.ed-opt3').value
+          ],
+          answer: parseInt(el.querySelector('.ed-ans').value, 10) || 0
+        });
+      });
+      draftQuestions = result;
+    }
+
+    function addQuestionRow() {
+      syncDraftFromDOM();
+      draftQuestions.push({
+        q: "",
+        options: ["", "", "", ""],
+        answer: 0
+      });
+      renderEditorQuestions();
+      const list = document.getElementById('q-editor-list');
+      list.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function removeQuestionRow(idx) {
+      syncDraftFromDOM();
+      draftQuestions.splice(idx, 1);
+      renderEditorQuestions();
+    }
+
+    function clearAllQuestions() {
+      syncDraftFromDOM();
+      if (draftQuestions.length === 0) return;
+      if (!confirm('Барлық енгізілген сұрақтарды өшіруге сенімдісіз бе?')) return;
+      draftQuestions = [];
+      renderEditorQuestions();
+    }
+
+    function saveEditorSettings() {
+      syncDraftFromDOM();
+      const validQuestions = draftQuestions
+        .map(item => ({
+          q: item.q.trim(),
+          options: item.options.map((o, i) => o.trim() || ['A', 'B', 'C', 'D'][i]),
+          answer: Math.min(3, Math.max(0, parseInt(item.answer, 10) || 0))
+        }))
+        .filter(item => item.q.length > 0);
+
+      config.blueName = document.getElementById('cfg-blue-name').value.trim() || "Көк бөрілер";
+      config.redName = document.getElementById('cfg-red-name').value.trim() || "Қызыл сұңқарлар";
+      config.timerSec = Math.max(5, Math.min(180, parseInt(document.getElementById('cfg-timer').value, 10) || 20));
+      config.questions = validQuestions;
+
+      try {
+        localStorage.setItem('sadaq_atu_extra_cfg', JSON.stringify(config));
+      } catch (e) {}
+
+      refreshStartStatus();
+      closeModal('editor-modal');
+    }
+
+    function exportQuestionsFile() {
+      syncDraftFromDOM();
+      const cleaned = draftQuestions
+        .map(item => ({
+          q: item.q.trim(),
+          options: item.options.map((o, i) => o.trim() || ['A', 'B', 'C', 'D'][i]),
+          answer: Math.min(3, Math.max(0, parseInt(item.answer, 10) || 0))
+        }))
+        .filter(item => item.q.length > 0);
+
+      if (cleaned.length === 0) {
+        alert('Файлға сақтау үшін алдымен кемінде бір сұрақ енгізіңіз.');
+        return;
+      }
+
+      const payload = {
+        blueName: document.getElementById('cfg-blue-name').value.trim() || "Көк бөрілер",
+        redName: document.getElementById('cfg-red-name').value.trim() || "Қызыл сұңқарлар",
+        timerSec: Math.max(5, Math.min(180, parseInt(document.getElementById('cfg-timer').value, 10) || 20)),
+        questions: cleaned
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sadaq-atu-suraqtar.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importQuestionsFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data && Array.isArray(data.questions)) {
+            const normalized = data.questions
+              .map(normalizeQuestion)
+              .filter(item => item && item.q.length > 0);
+
+            if (normalized.length === 0) {
+              alert('Файл ішінен жарамды сұрақтар табылмады.');
+              return;
+            }
+
+            if (data.blueName) document.getElementById('cfg-blue-name').value = String(data.blueName).trim();
+            if (data.redName) document.getElementById('cfg-red-name').value = String(data.redName).trim();
+            if (data.timerSec) {
+              document.getElementById('cfg-timer').value = Math.max(5, Math.min(180, parseInt(data.timerSec, 10) || 20));
+            }
+            draftQuestions = normalized;
+            renderEditorQuestions();
+          } else {
+            alert('Файл пішімі сәйкес келмейді.');
+          }
+        } catch (err) {
+          alert('JSON файлын оқу кезінде қате шықты.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+  </script>
+</body>
+</html>
