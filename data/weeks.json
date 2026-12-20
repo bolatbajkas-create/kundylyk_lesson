@@ -2256,8 +2256,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Бірлік пен жылы сөз викторинасы",
-    "href": "oiyndar/mamyr-1-viktorina.html",
+    "title": "Бірлік пен жылы сөз",
+    "href": "oiyndar/mamyr-1-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
@@ -2396,8 +2396,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Татуласу мен эмпатия викторинасы",
-    "href": "oiyndar/mamyr-3-viktorina.html",
+    "title": "Татуласу мен эмпатия",
+    "href": "oiyndar/mamyr-3-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
