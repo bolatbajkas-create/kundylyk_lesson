@@ -385,6 +385,7 @@ table.mini { min-width: 0; border-top: 1px solid var(--line); }
   h2 { font-size: 18px; }
   .lead { font-size: 14px; }
   .card { padding: 16px; }
+  body[data-page="kural"] .actions .btn { width: 100%; }
   .facts { grid-template-columns: 1fr; }
   .fold { padding: 0 14px; }
   .fact.wide, .facts.has-safety .fact { grid-column: auto; }
