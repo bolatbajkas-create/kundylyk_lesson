@@ -1906,8 +1906,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Наурыз — ұлттық құндылық",
-    "href": "oiyndar/nauryz-4-apta-oiyny.html",
+    "title": "Отанға қызмет",
+    "href": "oiyndar/nauryz-4-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
@@ -2046,8 +2046,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Табандылық викторинасы",
-    "href": "oiyndar/saur-2-viktorina.html",
+    "title": "Табандылық",
+    "href": "oiyndar/saur-2-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
@@ -2116,8 +2116,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Мамандық пен маман викторинасы",
-    "href": "oiyndar/saur-3-viktorina.html",
+    "title": "Мамандық пен маман",
+    "href": "oiyndar/saur-3-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
@@ -2186,8 +2186,8 @@
    "weekly": null,
    "friday": {
     "kind": "Викторина",
-    "title": "Кітап пен білім викторинасы",
-    "href": "oiyndar/saur-4-viktorina.html",
+    "title": "Кітап пен білім",
+    "href": "oiyndar/saur-4-bilim-saiysy.html",
     "local": true
    },
    "monthly": null
